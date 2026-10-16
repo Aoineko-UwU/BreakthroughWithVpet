@@ -13,6 +13,7 @@
 - `UIStack`：每个层级独立维护窗口栈，`CloseTopUI` 按 Toast、Popup、Modal、Screen 的优先级关闭。
 - `UIAnimation`：窗口打开和关闭的统一动画组件，支持淡入、缩放和四方向滑入；使用DOTween Pro执行。
 - `UIMessageService`：气泡、提示和通知的统一调用入口。
+- `UISafeArea`：将界面内容限制在移动设备安全区内，监听分辨率和屏幕旋转变化。
 
 ## 调用示例
 
@@ -23,6 +24,12 @@ UIMessageService.ShowToast("Saved", 2f);
 ```
 
 业务脚本不应通过 `GameObject.Find`、场景路径或层级引用查找普通UI。需要新增界面时，创建挂载 `UIWindow` 的Prefab，再在 `UIRegistry` 中登记即可。
+
+## 安全区约定
+
+需要适配刘海、圆角和系统手势区域的界面，在根节点下创建 `SafeArea` 容器并挂载 `UISafeArea`。背景遮罩、全屏淡入淡出等装饰可以保留在安全区外；标题、按钮、面板和交互内容应放在 `SafeArea` 内。
+
+`UISafeArea` 使用屏幕像素安全区转换为锚点，不依赖固定分辨率。画布继续使用 `CanvasScaler.ScaleWithScreenSize`，安全区组件只负责内容边界，不改变Canvas和HUD的排序关系。
 
 ## 生命周期约定
 
@@ -36,7 +43,9 @@ UIMessageService.ShowToast("Saved", 2f);
 
 当前已接入全局UI根、注册表、分层栈、基础动画和Toast消息闭环。`Assets/Prefabs/UI/System/Toast.prefab` 已登记为 `Toast` 示例。
 
-主菜单、设置、关于、引导、暂停和结算界面暂未迁移，HUD明确保持独立。下一阶段先制作一个可复用的设置窗口作为迁移样板，再按同一规则迁移其他窗口。
+主菜单已整理为 `UI_Mainmenu`，主菜单设置已整理为 `UI_Settings`；两个预制体均包含 `SafeArea` 容器。设置按钮已经通过 `UIManager.OpenUI("Settings")` 打开，关闭按钮优先走窗口栈，兼容旧场景实例。
+
+关于、引导、难度选择、暂停和结算界面暂未迁移，主菜单其他按钮仍由过渡期的 `MenuManager` 负责。HUD明确保持独立，后续继续按设置窗口的方式逐项迁移。
 
 ## 后续扩展
 
