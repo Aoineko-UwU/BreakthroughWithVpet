@@ -373,17 +373,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &88043040 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 7021350267791836337, guid: 7b43e541e80b5804abb8a9bc9ff0fdfa, type: 3}
-  m_PrefabInstance: {fileID: 520517003448430453}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &104307853
 GameObject:
   m_ObjectHideFlags: 0
@@ -2326,13 +2315,13 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1436391810}
-        m_TargetAssemblyTypeName: MenuManager, Assembly-CSharp
+      - m_Target: {fileID: 1287883310}
+        m_TargetAssemblyTypeName: MainMenuController, Assembly-CSharp
         m_MethodName: OnClickBtn_SelectDif_Eazy
-        m_Mode: 1
+        m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_ObjectArgumentAssemblyTypeName: 
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
@@ -2527,17 +2516,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1827492057}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &324232767 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 6876933667557345123, guid: 7b43e541e80b5804abb8a9bc9ff0fdfa, type: 3}
-  m_PrefabInstance: {fileID: 520517003448430453}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &341008400
 GameObject:
   m_ObjectHideFlags: 0
@@ -3434,39 +3412,6 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!114 &461686785 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 3961147923841398085, guid: 7b43e541e80b5804abb8a9bc9ff0fdfa, type: 3}
-  m_PrefabInstance: {fileID: 520517003448430453}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
---- !u!114 &462761212 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 5304057680604998666, guid: 7b43e541e80b5804abb8a9bc9ff0fdfa, type: 3}
-  m_PrefabInstance: {fileID: 520517003448430453}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
---- !u!114 &462761219 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 6035265557460806803, guid: 7b43e541e80b5804abb8a9bc9ff0fdfa, type: 3}
-  m_PrefabInstance: {fileID: 520517003448430453}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 59db0d0fdcdfe4044a064a4baee248a3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &475752128
 GameObject:
   m_ObjectHideFlags: 0
@@ -3771,13 +3716,13 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1436391810}
-        m_TargetAssemblyTypeName: MenuManager, Assembly-CSharp
+      - m_Target: {fileID: 1287883310}
+        m_TargetAssemblyTypeName: MainMenuController, Assembly-CSharp
         m_MethodName: OnClickBtn_SelectDif_Normal
-        m_Mode: 1
+        m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_ObjectArgumentAssemblyTypeName: 
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
@@ -4544,17 +4489,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 582701068}
   m_CullTransparentMesh: 1
---- !u!114 &583289725 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 6034533709729141083, guid: 7b43e541e80b5804abb8a9bc9ff0fdfa, type: 3}
-  m_PrefabInstance: {fileID: 520517003448430453}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &584420428
 GameObject:
   m_ObjectHideFlags: 0
@@ -4943,13 +4877,13 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1436391810}
-        m_TargetAssemblyTypeName: MenuManager, Assembly-CSharp
+      - m_Target: {fileID: 1287883310}
+        m_TargetAssemblyTypeName: MainMenuController, Assembly-CSharp
         m_MethodName: OnClickBtn_Guide1To2
-        m_Mode: 1
+        m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_ObjectArgumentAssemblyTypeName: 
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
@@ -7561,13 +7495,13 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1436391810}
-        m_TargetAssemblyTypeName: MenuManager, Assembly-CSharp
+      - m_Target: {fileID: 1287883310}
+        m_TargetAssemblyTypeName: MainMenuController, Assembly-CSharp
         m_MethodName: OnClickBtn_CloseGuidePanel
-        m_Mode: 1
+        m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_ObjectArgumentAssemblyTypeName: 
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
@@ -8639,13 +8573,13 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1436391810}
-        m_TargetAssemblyTypeName: MenuManager, Assembly-CSharp
+      - m_Target: {fileID: 1287883310}
+        m_TargetAssemblyTypeName: MainMenuController, Assembly-CSharp
         m_MethodName: OnClickBtn_CloseGuidePanel
-        m_Mode: 1
+        m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_ObjectArgumentAssemblyTypeName: 
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
@@ -8921,6 +8855,7 @@ GameObject:
   - component: {fileID: 1287883308}
   - component: {fileID: 1287883307}
   - component: {fileID: 1287883306}
+  - component: {fileID: 1287883310}
   m_Layer: 5
   m_Name: Canvas_Menu
   m_TagString: Untagged
@@ -9018,6 +8953,26 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!114 &1287883310
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1287883305}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 84a45cca97f33814bbba5ebfa102b03e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  mainMenuView: {fileID: 520517003448430455}
+  cameraTransform: {fileID: 1241940653}
+  fadeBackgroundImage: {fileID: 212177826}
+  vpet: {fileID: 1514842235}
+  aboutPanel: {fileID: 65175897}
+  guidePanel01: {fileID: 150722951}
+  guidePanel02: {fileID: 1837916847}
+  difficultyPanel: {fileID: 115153276}
 --- !u!1 &1307743754
 GameObject:
   m_ObjectHideFlags: 0
@@ -9227,13 +9182,13 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1436391810}
-        m_TargetAssemblyTypeName: MenuManager, Assembly-CSharp
+      - m_Target: {fileID: 1287883310}
+        m_TargetAssemblyTypeName: MainMenuController, Assembly-CSharp
         m_MethodName: OnClickBtn_SelectDif_Close
-        m_Mode: 1
+        m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_ObjectArgumentAssemblyTypeName: 
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
@@ -9844,65 +9799,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac0b09e7857660247b1477e93731de29, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!1 &1436391809
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1436391811}
-  - component: {fileID: 1436391810}
-  m_Layer: 0
-  m_Name: MenuManager
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1436391810
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1436391809}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d5bb883f9b2ed514eafa63a2d67f6347, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  cameraTransform: {fileID: 1241940653}
-  fadeBackgroundImage: {fileID: 212177826}
-  titleImage: {fileID: 1509991437}
-  versionText: {fileID: 88043040}
-  _startBtn01: {fileID: 583289725}
-  _settingBtn02: {fileID: 462761212}
-  _aboutBtn03: {fileID: 324232767}
-  _quitBtn04: {fileID: 461686785}
-  _guideBtn05: {fileID: 2144611040}
-  aboutPanel: {fileID: 65175897}
-  settingPanel: {fileID: 1560567264}
-  guidePanel01: {fileID: 150722951}
-  guidePanel02: {fileID: 1837916847}
-  difficultyPanel: {fileID: 115153276}
-  vpet: {fileID: 1514842235}
---- !u!4 &1436391811
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1436391809}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1436483431
 GameObject:
   m_ObjectHideFlags: 0
@@ -10159,17 +10055,6 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!114 &1509991437 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 1164587063712624130, guid: 7b43e541e80b5804abb8a9bc9ff0fdfa, type: 3}
-  m_PrefabInstance: {fileID: 520517003448430453}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &1514842235
 GameObject:
   m_ObjectHideFlags: 0
@@ -10402,13 +10287,13 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1436391810}
-        m_TargetAssemblyTypeName: MenuManager, Assembly-CSharp
+      - m_Target: {fileID: 1287883310}
+        m_TargetAssemblyTypeName: MainMenuController, Assembly-CSharp
         m_MethodName: OnClickBtn_OpenGuidePanel
-        m_Mode: 1
+        m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_ObjectArgumentAssemblyTypeName: 
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
@@ -10741,13 +10626,13 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1436391810}
-        m_TargetAssemblyTypeName: MenuManager, Assembly-CSharp
+      - m_Target: {fileID: 1287883310}
+        m_TargetAssemblyTypeName: MainMenuController, Assembly-CSharp
         m_MethodName: OnClickBtn_SelectDif_Hard
-        m_Mode: 1
+        m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_ObjectArgumentAssemblyTypeName: 
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
@@ -11009,11 +10894,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 374.99957}
   m_SizeDelta: {x: 0, y: 1370}
   m_Pivot: {x: 0, y: 1}
---- !u!1 &1560567264 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 4232170911423162049, guid: 805512ed81fa1174db6afd90410e4716, type: 3}
-  m_PrefabInstance: {fileID: 2707549595482927007}
-  m_PrefabAsset: {fileID: 0}
 --- !u!224 &1560567265 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 6954103729824846887, guid: 805512ed81fa1174db6afd90410e4716, type: 3}
@@ -11589,13 +11469,13 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1436391810}
-        m_TargetAssemblyTypeName: MenuManager, Assembly-CSharp
+      - m_Target: {fileID: 1287883310}
+        m_TargetAssemblyTypeName: MainMenuController, Assembly-CSharp
         m_MethodName: OnClickBtn_CloseAboutPanel
-        m_Mode: 1
+        m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_ObjectArgumentAssemblyTypeName: 
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
@@ -12917,17 +12797,6 @@ Grid:
   m_CellGap: {x: 0, y: 0, z: 0}
   m_CellLayout: 0
   m_CellSwizzle: 0
---- !u!114 &2144611040 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 3848440697549140171, guid: 7b43e541e80b5804abb8a9bc9ff0fdfa, type: 3}
-  m_PrefabInstance: {fileID: 520517003448430453}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1001 &520517003448430453
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -12941,13 +12810,37 @@ PrefabInstance:
       value: UI_Mainmenu
       objectReference: {fileID: 0}
     - target: {fileID: 3848440697549140171, guid: 7b43e541e80b5804abb8a9bc9ff0fdfa, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3848440697549140171, guid: 7b43e541e80b5804abb8a9bc9ff0fdfa, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3848440697549140171, guid: 7b43e541e80b5804abb8a9bc9ff0fdfa, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 1436391810}
+      objectReference: {fileID: 1287883310}
+    - target: {fileID: 3848440697549140171, guid: 7b43e541e80b5804abb8a9bc9ff0fdfa, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3848440697549140171, guid: 7b43e541e80b5804abb8a9bc9ff0fdfa, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: OnClickBtn_OpenGuidePanel
+      objectReference: {fileID: 0}
+    - target: {fileID: 3848440697549140171, guid: 7b43e541e80b5804abb8a9bc9ff0fdfa, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: MainMenuController, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 3848440697549140171, guid: 7b43e541e80b5804abb8a9bc9ff0fdfa, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 3961147923841398085, guid: 7b43e541e80b5804abb8a9bc9ff0fdfa, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 1436391810}
+      objectReference: {fileID: 0}
     - target: {fileID: 4285955862044485051, guid: 7b43e541e80b5804abb8a9bc9ff0fdfa, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -13031,15 +12924,75 @@ PrefabInstance:
     - target: {fileID: 5304057680604998666, guid: 7b43e541e80b5804abb8a9bc9ff0fdfa, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 462761219}
+      objectReference: {fileID: 0}
     - target: {fileID: 6034533709729141083, guid: 7b43e541e80b5804abb8a9bc9ff0fdfa, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 1436391810}
+      objectReference: {fileID: 0}
+    - target: {fileID: 6189896449513007379, guid: 7b43e541e80b5804abb8a9bc9ff0fdfa, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6189896449513007379, guid: 7b43e541e80b5804abb8a9bc9ff0fdfa, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1287883310}
+    - target: {fileID: 6189896449513007379, guid: 7b43e541e80b5804abb8a9bc9ff0fdfa, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6189896449513007379, guid: 7b43e541e80b5804abb8a9bc9ff0fdfa, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: OnClickBtn_Start
+      objectReference: {fileID: 0}
+    - target: {fileID: 6189896449513007379, guid: 7b43e541e80b5804abb8a9bc9ff0fdfa, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: MainMenuController, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 6229384347286677286, guid: 7b43e541e80b5804abb8a9bc9ff0fdfa, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6229384347286677286, guid: 7b43e541e80b5804abb8a9bc9ff0fdfa, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1287883310}
+    - target: {fileID: 6229384347286677286, guid: 7b43e541e80b5804abb8a9bc9ff0fdfa, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6229384347286677286, guid: 7b43e541e80b5804abb8a9bc9ff0fdfa, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: OnClickBtn_OpenAboutPanel
+      objectReference: {fileID: 0}
+    - target: {fileID: 6229384347286677286, guid: 7b43e541e80b5804abb8a9bc9ff0fdfa, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: MainMenuController, Assembly-CSharp
+      objectReference: {fileID: 0}
     - target: {fileID: 6876933667557345123, guid: 7b43e541e80b5804abb8a9bc9ff0fdfa, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 1436391810}
+      objectReference: {fileID: 0}
+    - target: {fileID: 7910177873776340274, guid: 7b43e541e80b5804abb8a9bc9ff0fdfa, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7910177873776340274, guid: 7b43e541e80b5804abb8a9bc9ff0fdfa, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1287883310}
+    - target: {fileID: 7910177873776340274, guid: 7b43e541e80b5804abb8a9bc9ff0fdfa, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7910177873776340274, guid: 7b43e541e80b5804abb8a9bc9ff0fdfa, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: OnClickBtn_Quit
+      objectReference: {fileID: 0}
+    - target: {fileID: 7910177873776340274, guid: 7b43e541e80b5804abb8a9bc9ff0fdfa, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: MainMenuController, Assembly-CSharp
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -13050,6 +13003,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 4285955862044485051, guid: 7b43e541e80b5804abb8a9bc9ff0fdfa, type: 3}
   m_PrefabInstance: {fileID: 520517003448430453}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &520517003448430455 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2333604725121060794, guid: 7b43e541e80b5804abb8a9bc9ff0fdfa, type: 3}
+  m_PrefabInstance: {fileID: 520517003448430453}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 492f899ef78826942b1f733291a76ec2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!198 &1390526645104748858
 ParticleSystem:
   m_ObjectHideFlags: 0
@@ -17655,7 +17619,7 @@ PrefabInstance:
     - target: {fileID: 1251432971295977202, guid: 805512ed81fa1174db6afd90410e4716, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 1436391810}
+      objectReference: {fileID: 0}
     - target: {fileID: 4232170911423162049, guid: 805512ed81fa1174db6afd90410e4716, type: 3}
       propertyPath: m_Name
       value: UI_Settings
@@ -17787,6 +17751,5 @@ SceneRoots:
   - {fileID: 1514842237}
   - {fileID: 1827492057}
   - {fileID: 1287883309}
-  - {fileID: 1436391811}
   - {fileID: 475752130}
   - {fileID: 929042880}

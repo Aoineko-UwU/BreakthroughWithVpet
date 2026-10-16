@@ -44,8 +44,9 @@ UIMessageService.ShowToast("Saved", 2f);
 当前已接入全局UI根、注册表、分层栈、基础动画和Toast消息闭环。`Assets/Prefabs/UI/System/Toast.prefab` 已登记为 `Toast` 示例。
 
 主菜单已整理为 `UI_Mainmenu`，主菜单设置已整理为 `UI_Settings`；两个预制体均包含 `SafeArea` 容器。设置按钮已经通过 `UIManager.OpenUI("Settings")` 打开，关闭按钮优先走窗口栈，兼容旧场景实例。
+主菜单视图逻辑由 `MainMenuView` 负责，流程逻辑由 `MainMenuController` 负责，旧的 `MenuManager` 已移除。
 
-关于、引导、难度选择、暂停和结算界面暂未迁移，主菜单其他按钮仍由过渡期的 `MenuManager` 负责。HUD明确保持独立，后续继续按设置窗口的方式逐项迁移。
+关于、引导、难度选择、暂停和结算界面暂未迁移，当前由 `MainMenuController` 暂时兼容旧面板调用。HUD明确保持独立，后续继续按设置窗口的方式逐项迁移。
 
 ## 后续扩展
 
