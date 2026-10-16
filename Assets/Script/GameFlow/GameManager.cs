@@ -20,9 +20,6 @@ public class GameManager : Singleton<GameManager>
     [Tooltip("GUI画布组。")]
     [SerializeField] private CanvasGroup GUICanvasGroup;
 
-    [Tooltip("白场过渡图。")]
-    [SerializeField] private Image whiteFade;
-
     [Tooltip("设置面板。")]
     [SerializeField] private GameObject settingPanel;
 
@@ -201,7 +198,6 @@ public class GameManager : Singleton<GameManager>
         GUICanvasGroup.alpha = 0;
 
         resultPanelCGroup.gameObject.SetActive(true);   //结算面板游戏对象默认启动
-        whiteFade.gameObject.SetActive(true);           //白场默认启动
         startText.gameObject.SetActive(false);          //开场文字默认关闭
     }
 
@@ -234,7 +230,7 @@ public class GameManager : Singleton<GameManager>
     IEnumerator FirstStart()
     {
         isAllowPlayerControl = false;           //禁止玩家操作
-        whiteFade.DOFade(0, 2f);                //白场过渡
+        UIManager.FadeFromWhite(2f);            //全局白场过渡
         yield return new WaitForSeconds(1f);    //等待过渡
         cameraScale.StartCameraScale();         //开始镜头缩放效果
         yield return new WaitForSeconds(2.5f);  //等待镜头效果
@@ -253,7 +249,6 @@ public class GameManager : Singleton<GameManager>
 
         startText.DOFade(0, 1f);
         isAllowPlayerControl = true;            //允许玩家操作
-        whiteFade.gameObject.SetActive(false);  //关闭白场过渡GameObject
         GUICanvasGroup.DOFade(1, 1f);           //GUI显现
         vpet.GetComponent<VpetAction>().VpetStateSet(1);   //设置Vpet行走状态
 
@@ -267,11 +262,10 @@ public class GameManager : Singleton<GameManager>
     /// <returns>控制重生过渡等待的协程迭代器。</returns>
     IEnumerator RespawnStart()
     {
-        whiteFade.DOFade(0, 2f);                //白场过渡
+        UIManager.FadeFromWhite(2f);            //全局白场过渡
         yield return new WaitForSeconds(1f);
         GUICanvasGroup.DOFade(1, 1f);           //GUI显现
         yield return new WaitForSeconds(1f);
-        whiteFade.gameObject.SetActive(false);  //关闭白场过渡GameObject
         vpet.GetComponent<VpetAction>().VpetStateSet(1);   //设置Vpet行走状态
     }
 

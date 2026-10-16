@@ -24,6 +24,9 @@ public sealed class UIRoot : MonoBehaviour
     /// <summary>消息层。</summary>
     private RectTransform toastLayer;
 
+    /// <summary>跨场景常驻的全屏过渡层。</summary>
+    private UITransition transition;
+
     #endregion
 
     #region 初始化
@@ -54,6 +57,7 @@ public sealed class UIRoot : MonoBehaviour
         modalLayer = EnsureLayer(modalLayer, "Modal", 10);
         popupLayer = EnsureLayer(popupLayer, "Popup", 20);
         toastLayer = EnsureLayer(toastLayer, "Toast", 30);
+        transition = EnsureTransition(transition);
     }
 
     /// <summary>
@@ -91,6 +95,16 @@ public sealed class UIRoot : MonoBehaviour
         }
     }
 
+    /// <summary>获取跨场景常驻的全屏过渡层。</summary>
+    public UITransition Transition
+    {
+        get
+        {
+            EnsureReady();
+            return transition;
+        }
+    }
+
     /// <summary>创建或复用指定排序值的UI层节点。</summary>
     /// <param name="current">当前缓存的层节点。</param>
     /// <param name="layerName">层节点名称。</param>
@@ -115,6 +129,39 @@ public sealed class UIRoot : MonoBehaviour
         current.anchorMax = Vector2.one;
         current.offsetMin = Vector2.zero;
         current.offsetMax = Vector2.zero;
+        return current;
+    }
+
+    /// <summary>创建或复用全局过渡层，并将其置于所有UI层级之上。</summary>
+    /// <param name="current">当前缓存的过渡层。</param>
+    /// <returns>可用的过渡层组件。</returns>
+    private UITransition EnsureTransition(UITransition current)
+    {
+        bool isNew = false;
+        if (current == null)
+        {
+            Transform child = transform.Find("Transition");
+            current = child != null ? child.GetComponent<UITransition>() : null;
+            if (current == null)
+            {
+                GameObject transitionObject = new GameObject("Transition", typeof(RectTransform), typeof(Image), typeof(UITransition));
+                transitionObject.transform.SetParent(transform, false);
+                current = transitionObject.GetComponent<UITransition>();
+                isNew = true;
+            }
+        }
+
+        RectTransform rectTransform = current.transform as RectTransform;
+        rectTransform.SetSiblingIndex(4);
+        rectTransform.anchorMin = Vector2.zero;
+        rectTransform.anchorMax = Vector2.one;
+        rectTransform.offsetMin = Vector2.zero;
+        rectTransform.offsetMax = Vector2.zero;
+
+        Image image = current.GetComponent<Image>();
+        image.raycastTarget = true;
+        if (isNew)
+            current.Initialize(image, Color.white, 1f);
         return current;
     }
 

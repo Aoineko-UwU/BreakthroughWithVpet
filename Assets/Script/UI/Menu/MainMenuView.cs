@@ -33,12 +33,15 @@ public sealed class MainMenuView : MonoBehaviour
     private void Awake()
     {
         ResolveReferences();
+        SetTitleHidden();
     }
 
     /// <summary>初始化标题、版本文字和按钮的入场状态。</summary>
     public void Initialize()
     {
         ResolveReferences();
+        SetTitleHidden();
+
         foreach (Button button in menuButtons)
         {
             if (button == null)
@@ -122,6 +125,13 @@ public sealed class MainMenuView : MonoBehaviour
     #endregion
 
     #region 引用解析
+
+    /// <summary>将标题设置为入场动画开始前的隐藏状态。</summary>
+    private void SetTitleHidden()
+    {
+        if (titleImage != null)
+            titleImage.color = new Color(1f, 1f, 1f, 0f);
+    }
 
     /// <summary>从主菜单预制体自身解析缺失引用。</summary>
     private void ResolveReferences()

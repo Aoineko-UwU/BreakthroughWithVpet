@@ -96,6 +96,14 @@ public sealed class UIManager : Singleton<UIManager>
         if (existing != null)
             return existing;
 
+        GameObject prefab = Resources.Load<GameObject>("UI/UIManager");
+        if (prefab != null)
+        {
+            UIManager prefabInstance = Instantiate(prefab).GetComponent<UIManager>();
+            if (prefabInstance != null)
+                return prefabInstance;
+        }
+
         return new GameObject(nameof(UIManager)).AddComponent<UIManager>();
     }
 
@@ -159,6 +167,29 @@ public sealed class UIManager : Singleton<UIManager>
     public static UIWindow GetOpenUI(string key)
     {
         return GetOrCreate().GetActiveWindow(key);
+    }
+
+    /// <summary>将全局过渡层淡入白色。</summary>
+    /// <param name="duration">动画时长，单位为秒。</param>
+    /// <param name="onComplete">动画完成后的回调，可为空。</param>
+    public static void FadeToWhite(float duration, Action onComplete = null)
+    {
+        GetOrCreate().uiRoot.Transition.FadeTo(Color.white, duration, onComplete);
+    }
+
+    /// <summary>将全局过渡层从白色淡出到透明。</summary>
+    /// <param name="duration">动画时长，单位为秒。</param>
+    /// <param name="onComplete">动画完成后的回调，可为空。</param>
+    public static void FadeFromWhite(float duration, Action onComplete = null)
+    {
+        GetOrCreate().uiRoot.Transition.FadeFrom(Color.white, duration, onComplete);
+    }
+
+    /// <summary>立即设置全局白场透明度。</summary>
+    /// <param name="alpha">目标透明度，范围为0到1。</param>
+    public static void SetWhiteTransition(float alpha)
+    {
+        GetOrCreate().uiRoot.Transition.SetImmediate(Color.white, alpha);
     }
 
     #endregion

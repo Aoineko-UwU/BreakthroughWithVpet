@@ -1,7 +1,6 @@
 using System.Collections;
 using DG.Tweening;
 using UnityEngine;
-using UnityEngine.UI;
 
 /// <summary>
 /// 主菜单流程控制器
@@ -18,10 +17,6 @@ public sealed class MainMenuController : MonoBehaviour
     /// <summary>菜单过渡使用的摄像机Transform。</summary>
     [Tooltip("菜单入场与进入游戏时移动的摄像机。")]
     [SerializeField] private Transform cameraTransform;
-
-    /// <summary>全屏淡入淡出图像。</summary>
-    [Tooltip("菜单切换过程中的全屏过渡图像。")]
-    [SerializeField] private Image fadeBackgroundImage;
 
     /// <summary>进入游戏时移动的桌宠对象。</summary>
     [Tooltip("进入游戏过渡时播放出发动画并移动的桌宠对象。")]
@@ -46,6 +41,25 @@ public sealed class MainMenuController : MonoBehaviour
     #endregion
 
     #region 初始化与入场
+
+    /// <summary>将主菜单根节点挂载到全局UI根的Screen层。</summary>
+    private void Awake()
+    {
+        UIManager manager = UIManager.GetOrCreate();
+        UIRoot root = manager.GetComponent<UIRoot>();
+        Transform screenLayer = root.GetLayer(UILayer.Screen);
+        if (transform.parent != screenLayer)
+            transform.SetParent(screenLayer, false);
+
+        RectTransform rectTransform = transform as RectTransform;
+        if (rectTransform != null)
+        {
+            rectTransform.anchorMin = Vector2.zero;
+            rectTransform.anchorMax = Vector2.one;
+            rectTransform.offsetMin = Vector2.zero;
+            rectTransform.offsetMax = Vector2.zero;
+        }
+    }
 
     /// <summary>初始化菜单视图、过渡期面板并开始入场动画。</summary>
     private void Start()
@@ -73,9 +87,7 @@ public sealed class MainMenuController : MonoBehaviour
     /// <returns>串联菜单入场等待阶段的协程迭代器。</returns>
     private IEnumerator PlayIntroRoutine()
     {
-        fadeBackgroundImage.gameObject.SetActive(true);
-        fadeBackgroundImage.color = Color.white;
-        fadeBackgroundImage.DOFade(0f, 1.5f);
+        UIManager.FadeFromWhite(1.5f);
 
         cameraTransform.position = new Vector3(cameraTransform.position.x, 7f, cameraTransform.position.z);
         cameraTransform.DOMove(new Vector3(cameraTransform.position.x, 0f, cameraTransform.position.z), 5f);
@@ -158,7 +170,7 @@ public sealed class MainMenuController : MonoBehaviour
         mainMenuView.FadeOut(1f);
 
         yield return new WaitForSeconds(1.2f);
-        fadeBackgroundImage.DOFade(1f, 4f);
+        UIManager.FadeToWhite(4f);
         vpet.transform.DOLocalMoveX(vpet.transform.position.x + 15f, 7f);
 
         yield return new WaitForSeconds(2f);
