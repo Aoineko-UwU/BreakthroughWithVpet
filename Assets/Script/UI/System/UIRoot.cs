@@ -1,0 +1,122 @@
+using UnityEngine;
+using UnityEngine.UI;
+
+/// <summary>
+/// 全局UI根节点
+/// - 创建常驻Canvas与分层容器，统一承载非HUD界面。
+/// </summary>
+public sealed class UIRoot : MonoBehaviour
+{
+    #region Canvas与层级
+
+    /// <summary>UI根Canvas的排序层级，确保普通UI位于游戏HUD之上。</summary>
+    private const int CanvasSortOrder = 1000;
+
+    /// <summary>普通页面层。</summary>
+    private RectTransform screenLayer;
+
+    /// <summary>模态窗口层。</summary>
+    private RectTransform modalLayer;
+
+    /// <summary>浮层层。</summary>
+    private RectTransform popupLayer;
+
+    /// <summary>消息层。</summary>
+    private RectTransform toastLayer;
+
+    #endregion
+
+    #region 初始化
+
+    /// <summary>确保Canvas与所有UI层级已经创建。</summary>
+    public void EnsureReady()
+    {
+        Canvas canvas = GetComponent<Canvas>();
+        if (canvas == null)
+            canvas = gameObject.AddComponent<Canvas>();
+
+        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+        canvas.sortingOrder = CanvasSortOrder;
+
+        CanvasScaler scaler = GetComponent<CanvasScaler>();
+        if (scaler == null)
+            scaler = gameObject.AddComponent<CanvasScaler>();
+
+        scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+        scaler.referenceResolution = new Vector2(1280f, 720f);
+        scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
+        scaler.matchWidthOrHeight = 0.5f;
+
+        if (GetComponent<GraphicRaycaster>() == null)
+            gameObject.AddComponent<GraphicRaycaster>();
+
+        screenLayer = EnsureLayer(screenLayer, "Screen", 0);
+        modalLayer = EnsureLayer(modalLayer, "Modal", 10);
+        popupLayer = EnsureLayer(popupLayer, "Popup", 20);
+        toastLayer = EnsureLayer(toastLayer, "Toast", 30);
+    }
+
+    /// <summary>
+    /// 创建常驻UI根节点。
+    /// </summary>
+    /// <param name="parent">可选的父节点；全局UI根通常不设置父节点。</param>
+    /// <returns>已经完成基础初始化的UI根节点。</returns>
+    public static UIRoot Create(Transform parent = null)
+    {
+        GameObject rootObject = new GameObject(nameof(UIRoot));
+        rootObject.transform.SetParent(parent, false);
+        UIRoot root = rootObject.AddComponent<UIRoot>();
+        root.EnsureReady();
+        return root;
+    }
+
+    /// <summary>根据层级返回对应的界面挂载节点。</summary>
+    /// <param name="layer">目标UI层级。</param>
+    /// <returns>目标层级的Transform。</returns>
+    public Transform GetLayer(UILayer layer)
+    {
+        EnsureReady();
+        switch (layer)
+        {
+            case UILayer.Screen:
+                return screenLayer;
+            case UILayer.Modal:
+                return modalLayer;
+            case UILayer.Popup:
+                return popupLayer;
+            case UILayer.Toast:
+                return toastLayer;
+            default:
+                return modalLayer;
+        }
+    }
+
+    /// <summary>创建或复用指定排序值的UI层节点。</summary>
+    /// <param name="current">当前缓存的层节点。</param>
+    /// <param name="layerName">层节点名称。</param>
+    /// <param name="siblingIndex">层节点顺序。</param>
+    /// <returns>可用的层节点。</returns>
+    private RectTransform EnsureLayer(RectTransform current, string layerName, int siblingIndex)
+    {
+        if (current == null)
+        {
+            Transform child = transform.Find(layerName);
+            current = child as RectTransform;
+            if (current == null)
+            {
+                GameObject layerObject = new GameObject(layerName, typeof(RectTransform));
+                current = layerObject.GetComponent<RectTransform>();
+                current.SetParent(transform, false);
+            }
+        }
+
+        current.SetSiblingIndex(siblingIndex);
+        current.anchorMin = Vector2.zero;
+        current.anchorMax = Vector2.one;
+        current.offsetMin = Vector2.zero;
+        current.offsetMax = Vector2.zero;
+        return current;
+    }
+
+    #endregion
+}

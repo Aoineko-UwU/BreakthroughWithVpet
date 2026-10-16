@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a419a46309d31614489ce3d7b6addf30, type: 3}
+  m_Name: UIRegistry
+  m_EditorClassIdentifier: 
+  registrations:
+  - key: Toast
+    prefab: {fileID: 1464277345897859594, guid: aed48e6b3304c694c9a8b7196b4b5cc8, type: 3}
+    layer: 30
+    instanceMode: 1
+    cacheInstance: 0
+    closeOnSceneChange: 1
