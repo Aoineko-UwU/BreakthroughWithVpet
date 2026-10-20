@@ -15,9 +15,13 @@ public sealed class MainMenuController : MonoBehaviour
     [Tooltip("菜单入场与进入游戏时移动的摄像机。")]
     [SerializeField] private Transform cameraTransform;
 
-    /// <summary>进入游戏时移动的桌宠对象。</summary>
-    [Tooltip("进入游戏过渡时播放出发动画并移动的桌宠对象。")]
-    [SerializeField] private GameObject vpet;
+    /// <summary>进入主菜单时随机选择的环境预制体。</summary>
+    [Tooltip("四套主菜单环境预制体；每次进入菜单随机生成其中一个。")]
+    [SerializeField] private MenuEnvironment[] menuEnvironments;
+
+    /// <summary>菜单演出专用的桌宠预制体。</summary>
+    [Tooltip("与随机环境一同生成的桌宠预制体。")]
+    [SerializeField] private GameObject vpetPrefab;
 
     #endregion
 
@@ -25,6 +29,9 @@ public sealed class MainMenuController : MonoBehaviour
 
     /// <summary>通过UI注册表动态创建的主菜单视图。</summary>
     private MainMenuView mainMenuView;
+
+    /// <summary>本次进入菜单时创建的桌宠。</summary>
+    private GameObject vpet;
 
     /// <summary>进入游戏后阻止重复启动场景过渡。</summary>
     private bool startingGame;
@@ -44,6 +51,9 @@ public sealed class MainMenuController : MonoBehaviour
     {
         Time.timeScale = 1f;
 
+        if (!CreateMenuWorld())
+            return;
+
         UIWindow window = UIManager.OpenUI("MainMenu");
         mainMenuView = window != null ? window.GetComponent<MainMenuView>() : null;
         if (mainMenuView == null)
@@ -55,6 +65,47 @@ public sealed class MainMenuController : MonoBehaviour
         mainMenuView.BindController(this);
         mainMenuView.Initialize();
         StartCoroutine(PlayIntroRoutine());
+    }
+
+    /// <summary>随机创建一套菜单环境，并把桌宠放在当前相机内的安全位置。</summary>
+    /// <returns>环境和桌宠均成功创建时为真。</returns>
+    private bool CreateMenuWorld()
+    {
+        if (menuEnvironments == null || menuEnvironments.Length == 0 || vpetPrefab == null)
+        {
+            Debug.LogError("主菜单缺少环境或桌宠预制体配置。", this);
+            return false;
+        }
+
+        Camera menuCamera = Camera.main;
+        if (menuCamera == null)
+        {
+            Debug.LogError("主菜单缺少主相机，无法定位桌宠。", this);
+            return false;
+        }
+
+        MenuEnvironment selectedEnvironment = menuEnvironments[Random.Range(0, menuEnvironments.Length)];
+        if (selectedEnvironment == null)
+        {
+            Debug.LogError("主菜单环境列表包含空预制体。", this);
+            return false;
+        }
+
+        MenuEnvironment environment = Instantiate(selectedEnvironment);
+        environment.ApplyBackground(menuCamera);
+        vpet = Instantiate(vpetPrefab);
+
+        SpriteRenderer renderer = vpet.GetComponent<SpriteRenderer>();
+        if (renderer == null)
+        {
+            Debug.LogError("菜单桌宠预制体缺少SpriteRenderer。", vpet);
+            Destroy(vpet);
+            Destroy(environment.gameObject);
+            return false;
+        }
+
+        vpet.transform.position = environment.GetSafeSpawnPosition(menuCamera, renderer);
+        return true;
     }
 
     /// <summary>清理本控制器的事件和动画，避免影响全局UI窗口的关闭回调。</summary>
