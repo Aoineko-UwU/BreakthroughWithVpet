@@ -1,0 +1,110 @@
+using System;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+/// <summary>
+/// 菜单难度窗口类
+/// - 显示难度说明并确认选择，通过打开参数通知主菜单进入游戏。
+/// </summary>
+public sealed class MenuDifficultyWindow : UIWindow
+{
+    #region 界面引用
+
+    [Tooltip("按简单、普通、困难顺序排列的选择按钮。")]
+    [SerializeField] private Button[] difficultyButtons;
+
+    [Tooltip("当前选择的难度名称和说明。")]
+    [SerializeField] private TMP_Text description;
+
+    [Tooltip("确认当前难度并进入游戏的按钮。")]
+    [SerializeField] private Button confirmButton;
+
+    /// <summary>本次打开窗口时传入的开始游戏回调。</summary>
+    private Action<GameDifficultyLevel> onConfirmed;
+
+    /// <summary>当前选中的难度。</summary>
+    private GameDifficultyLevel selectedDifficulty;
+
+    /// <summary>是否已经确认，防止重复提交。</summary>
+    private bool confirmed;
+
+    #endregion
+
+    #region 窗口生命周期
+
+    /// <summary>刷新难度并接收开始游戏回调。</summary>
+    /// <param name="data">由主菜单传入的难度确认回调。</param>
+    protected override void OnOpening(object data)
+    {
+        onConfirmed = data as Action<GameDifficultyLevel>;
+        confirmed = false;
+        confirmButton.interactable = onConfirmed != null;
+        SetSelection(GameDifficultySystem.Instance.CurrentDifficulty);
+    }
+
+    /// <summary>等待窗口退场结束后通知流程控制器，并释放场景回调。</summary>
+    protected override void OnClosed()
+    {
+        Action<GameDifficultyLevel> callback = confirmed ? onConfirmed : null;
+        onConfirmed = null;
+        confirmed = false;
+        callback?.Invoke(selectedDifficulty);
+    }
+
+    #endregion
+
+    #region 难度选择
+
+    /// <summary>选择简单难度并展示说明，兼容鼠标与触屏点击。</summary>
+    public void SelectEasy() => SetSelection(GameDifficultyLevel.Easy);
+
+    /// <summary>选择普通难度并展示说明。</summary>
+    public void SelectNormal() => SetSelection(GameDifficultyLevel.Normal);
+
+    /// <summary>选择困难难度并展示说明。</summary>
+    public void SelectHard() => SetSelection(GameDifficultyLevel.Hard);
+
+    /// <summary>确认当前难度并开始关闭窗口。</summary>
+    public void Confirm()
+    {
+        if (State != UIWindowState.Open || confirmed || onConfirmed == null)
+            return;
+
+        confirmed = true;
+        confirmButton.interactable = false;
+        AudioManager.Instance.PlaySound("button_click");
+        CloseSelf();
+    }
+
+    /// <summary>更新说明和选择标记，不依赖指针悬停展示关键信息。</summary>
+    /// <param name="difficulty">需要显示的难度。</param>
+    private void SetSelection(GameDifficultyLevel difficulty)
+    {
+        selectedDifficulty = difficulty;
+        string[] names = { "简单", "普通", "困难" };
+        for (int index = 0; index < difficultyButtons.Length; index++)
+        {
+            TMP_Text label = difficultyButtons[index].GetComponentInChildren<TMP_Text>(true);
+            label.text = index == (int)difficulty ? $"· {names[index]} ·" : names[index];
+        }
+
+        description.text = GetDescription(difficulty);
+    }
+
+    /// <summary>提供实际显示的难度说明，供窗口与编辑器字库预热共同使用。</summary>
+    /// <param name="difficulty">需要说明的难度。</param>
+    /// <returns>该难度的多行说明文本。</returns>
+    public static string GetDescription(GameDifficultyLevel difficulty)
+    {
+        return difficulty switch
+        {
+            GameDifficultyLevel.Easy => "简单\n物品刷新更快\n桌宠生命、恢复与攻击能力提升\n陷阱伤害减少，怪物属性弱化",
+            GameDifficultyLevel.Normal => "普通\n常规的游戏难度\n战斗、道具与环境各方面均衡",
+            GameDifficultyLevel.Hard => "困难\n物品刷新速度变慢\n桌宠生命与战斗能力削弱\n陷阱更具威胁，怪物属性提升",
+            _ => throw new ArgumentOutOfRangeException(nameof(difficulty), difficulty, "未知的游戏难度。")
+        };
+    }
+
+    #endregion
+}

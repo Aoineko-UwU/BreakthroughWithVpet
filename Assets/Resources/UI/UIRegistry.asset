@@ -25,3 +25,21 @@ MonoBehaviour:
     instanceMode: 0
     cacheInstance: 1
     closeOnSceneChange: 1
+  - key: About
+    prefab: {fileID: 3367394281744828839, guid: db64c3858dbc9e547b6843a3f760db90, type: 3}
+    layer: 10
+    instanceMode: 0
+    cacheInstance: 1
+    closeOnSceneChange: 1
+  - key: Guide
+    prefab: {fileID: 1576765652025033085, guid: 9965c90c87377eb4ca049682fd3beb92, type: 3}
+    layer: 10
+    instanceMode: 0
+    cacheInstance: 1
+    closeOnSceneChange: 1
+  - key: Difficulty
+    prefab: {fileID: 7197746413409359991, guid: d1c062bf617a3e1438be146a93b63d6e, type: 3}
+    layer: 10
+    instanceMode: 0
+    cacheInstance: 1
+    closeOnSceneChange: 1

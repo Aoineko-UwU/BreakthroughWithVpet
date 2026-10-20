@@ -56,6 +56,23 @@ public sealed class MainMenuView : MonoBehaviour
             versionText.alpha = 0f;
     }
 
+    /// <summary>页面销毁时释放其标题与按钮动画，防止常驻UI系统留下场景动画。</summary>
+    private void OnDestroy()
+    {
+        if (titleImage != null)
+        {
+            titleImage.DOKill();
+            titleImage.rectTransform.DOKill();
+        }
+        if (versionText != null)
+            versionText.DOKill();
+        foreach (Button button in menuButtons)
+        {
+            if (button != null)
+                button.GetComponent<CanvasGroup>()?.DOKill();
+        }
+    }
+
     #endregion
 
     #region 入场与离场动画

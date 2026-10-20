@@ -124,6 +124,8 @@ public abstract class UIWindow : MonoBehaviour
         canvasGroup.blocksRaycasts = false;
         gameObject.SetActive(false);
         OnClosed();
+        // 缓存窗口不应继续持有本次打开参数中的场景对象或回调。
+        OpenData = null;
         onCompleted?.Invoke();
     }
 
