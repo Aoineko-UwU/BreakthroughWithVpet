@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -8,25 +7,25 @@ using UnityEngine;
 using UnityEngine.TextCore.LowLevel;
 
 /// <summary>
-/// 方舟像素字体资源生成工具
-/// - 在编辑器内按项目字符清单生成 TMP SDF 图集，并以 zpix 补足缺字。
+/// 缝合像素字体资源生成工具
+/// - 在编辑器内按项目字符清单生成 TMP SDF 图集，并保留 zpix 作为未来扩展文本的回退字体。
 /// </summary>
-internal static class ArkPixelFontAssetGenerator
+internal static class FusionPixelFontAssetGenerator
 {
-    private const string SourcePath = "Assets/Font/SourceFonts/ark-pixel-12px-proportional-zh_hans.ttf";
+    private const string SourcePath = "Assets/Font/SourceFonts/fusion-pixel-12px-proportional-zh_hans.ttf";
     private const string CharacterPath = "Assets/Font/GameCharacters.txt";
     private const string FallbackPath = "Assets/Font/TMP/Resources/Fonts & Materials/zpix.asset";
-    private const string AssetPath = "Assets/Font/TMP/Resources/Fonts & Materials/Ark Pixel 12 SDF.asset";
+    private const string AssetPath = "Assets/Font/TMP/Resources/Fonts & Materials/Fusion Pixel 12 SDF.asset";
 
     /// <summary>
-    /// 生成可复用的 Ark Pixel TMP 字体资产，并预置游戏已使用的字符。
+    /// 生成可复用的 Fusion Pixel TMP 字体资产，并预置游戏已使用的字符。
     /// </summary>
-    [MenuItem("Tools/BreakthroughWithVpet/Generate Ark Pixel TMP")]
+    [MenuItem("Tools/BreakthroughWithVpet/Generate Fusion Pixel TMP")]
     private static void Generate()
     {
         if (AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(AssetPath) != null)
         {
-            UnityEngine.Debug.LogWarning("Ark Pixel TMP 字体资产已存在，本工具不会覆盖现有资产。");
+            UnityEngine.Debug.LogWarning("Fusion Pixel TMP 字体资产已存在，本工具不会覆盖现有资产。");
             return;
         }
 
@@ -36,7 +35,7 @@ internal static class ArkPixelFontAssetGenerator
         Shader sdfShader = Shader.Find("TextMeshPro/Distance Field");
         if (source == null || fallback == null || sdfShader == null)
         {
-            UnityEngine.Debug.LogError("Ark Pixel 字体、zpix 回退字体或 TMP SDF Shader 未就绪，生成已中止。");
+            UnityEngine.Debug.LogError("Fusion Pixel 字体、zpix 回退字体或 TMP SDF Shader 未就绪，生成已中止。");
             return;
         }
 
@@ -52,15 +51,15 @@ internal static class ArkPixelFontAssetGenerator
             source, 74, 5, GlyphRenderMode.SDFAA, 2048, 2048, AtlasPopulationMode.Dynamic, false);
         if (fontAsset == null)
         {
-            UnityEngine.Debug.LogError("Ark Pixel TMP 字体资产生成失败，请检查源字体导入设置。");
+            UnityEngine.Debug.LogError("Fusion Pixel TMP 字体资产生成失败，请检查源字体导入设置。");
             return;
         }
 
-        fontAsset.name = "Ark Pixel 12 SDF";
+        fontAsset.name = "Fusion Pixel 12 SDF";
         fontAsset.material.shader = sdfShader;
-        fontAsset.material.name = "Ark Pixel 12 SDF Material";
+        fontAsset.material.name = "Fusion Pixel 12 SDF Material";
         Texture2D atlas = fontAsset.atlasTextures[0];
-        atlas.name = "Ark Pixel 12 SDF Atlas";
+        atlas.name = "Fusion Pixel 12 SDF Atlas";
 
         AssetDatabase.CreateAsset(fontAsset, AssetPath);
         AssetDatabase.AddObjectToAsset(atlas, fontAsset);
@@ -69,13 +68,10 @@ internal static class ArkPixelFontAssetGenerator
         fontAsset.fallbackFontAssetTable = new List<TMP_FontAsset> { fallback };
         fontAsset.TryAddCharacters(characters, out uint[] missing);
 
-        uint[] unexpectedMissing = missing == null
-            ? Array.Empty<uint>()
-            : missing.Where(codepoint => codepoint != 0x8389).ToArray();
-        if (unexpectedMissing.Length > 0)
+        if (missing != null && missing.Length > 0)
         {
-            UnityEngine.Debug.LogError("Ark Pixel 字体生成后仍缺少未预期字符：" +
-                string.Join(", ", unexpectedMissing.Select(codepoint => "U+" + codepoint.ToString("X4"))));
+            UnityEngine.Debug.LogError("Fusion Pixel 字体生成后仍缺少游戏所需字符：" +
+                string.Join(", ", missing.Select(codepoint => "U+" + codepoint.ToString("X4"))));
         }
 
         EditorUtility.SetDirty(fontAsset);
@@ -84,7 +80,7 @@ internal static class ArkPixelFontAssetGenerator
         AssetDatabase.SaveAssets();
         AssetDatabase.Refresh();
 
-        UnityEngine.Debug.Log("Ark Pixel TMP 生成完成；图集字符数：" + fontAsset.characterTable.Count +
+        UnityEngine.Debug.Log("Fusion Pixel TMP 生成完成；图集字符数：" + fontAsset.characterTable.Count +
             "，缺字由 zpix 回退：" + (missing == null ? 0 : missing.Length) + "。", fontAsset);
     }
 
