@@ -2,7 +2,7 @@ GlassUI 通用界面预制体
 
 使用方式
 将预制体拖入现有 Canvas；不附带 Canvas、EventSystem 或场景管理器。
-全部文字使用 Fangzheng Pixel16 SDF，保留主字体材质的当前参数。
+菜单文字使用 Ark Pixel 12 SDF，保留主字体材质的当前参数。
 模板不包含业务事件；使用方在 Inspector 或项目脚本中绑定回调。
 现有场景保留原对象和事件绑定，本轮没有强制转换为模板实例。
 
