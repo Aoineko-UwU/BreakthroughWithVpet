@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 
 /// <summary>
@@ -35,6 +36,12 @@ public sealed class UIManager : Singleton<UIManager>
     /// <summary>当前显示的页面窗口；主菜单可以作为场景页面注册。</summary>
     private UIWindow visiblePage;
 
+    /// <summary>随原场景卸载的首页窗口。</summary>
+    private UIWindow sceneScreen;
+
+    /// <summary>场景首页原本所属的场景。</summary>
+    private Scene sceneScreenOwner;
+
     /// <summary>打开新页面时，被它暂时覆盖的上一页。</summary>
     private readonly Dictionary<UIWindow, UIWindow> coveredPages = new();
 
@@ -54,19 +61,18 @@ public sealed class UIManager : Singleton<UIManager>
     /// <summary>UI管理器跨场景保留。</summary>
     protected override bool PersistAcrossScenes => true;
 
-    /// <summary>游戏启动前自动创建全局UI管理器。</summary>
-    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
-    private static void Bootstrap()
-    {
-        GetOrCreate();
-    }
-
     /// <summary>初始化全局UI根节点、栈和默认注册表。</summary>
     protected override void Awake()
     {
         base.Awake();
         if (Instance != this)
             return;
+
+        // 场景内的重复UIManager会被单例销毁；只为真正存活的实例创建输入事件系统。
+        if (GetComponent<EventSystem>() == null)
+            gameObject.AddComponent<EventSystem>();
+        if (GetComponent<StandaloneInputModule>() == null)
+            gameObject.AddComponent<StandaloneInputModule>();
 
         uiRoot = GetComponent<UIRoot>();
         if (uiRoot == null)
@@ -80,12 +86,14 @@ public sealed class UIManager : Singleton<UIManager>
             registry = Resources.Load<UIRegistry>("UI/UIRegistry");
 
         SceneManager.sceneLoaded += OnSceneLoaded;
+        SceneManager.sceneUnloaded += OnSceneUnloaded;
     }
 
     /// <summary>注销场景事件并关闭所有仍在运行的窗口。</summary>
     protected override void OnDestroy()
     {
         SceneManager.sceneLoaded -= OnSceneLoaded;
+        SceneManager.sceneUnloaded -= OnSceneUnloaded;
         base.OnDestroy();
     }
 
@@ -120,12 +128,18 @@ public sealed class UIManager : Singleton<UIManager>
         GetOrCreate().registry = newRegistry;
     }
 
-    /// <summary>登记当前场景自带的首页，供后续窗口切换时配对退场。</summary>
+    /// <summary>登记当前场景自带的首页，并在原场景卸载时释放它。</summary>
     /// <param name="window">已显示的场景首页。</param>
-    public static void RegisterSceneScreen(UIWindow window)
+    /// <param name="ownerScene">首页原本所属的场景。</param>
+    public static void RegisterSceneScreen(UIWindow window, Scene ownerScene)
     {
         if (window != null)
-            GetOrCreate().visiblePage = window;
+        {
+            UIManager manager = GetOrCreate();
+            manager.visiblePage = window;
+            manager.sceneScreen = window;
+            manager.sceneScreenOwner = ownerScene;
+        }
     }
 
     #endregion
@@ -436,6 +450,25 @@ public sealed class UIManager : Singleton<UIManager>
             if (window.Registration != null && window.Registration.CloseOnSceneChange)
                 CloseWindow(window);
         }
+    }
+
+    /// <summary>原场景卸载后清理被挂到常驻Canvas的场景首页。</summary>
+    /// <param name="scene">本次卸载的场景。</param>
+    private void OnSceneUnloaded(Scene scene)
+    {
+        if (sceneScreen == null || scene != sceneScreenOwner)
+            return;
+
+        UIWindow oldScreen = sceneScreen;
+        sceneScreen = null;
+        sceneScreenOwner = default(Scene);
+        if (visiblePage == oldScreen)
+            visiblePage = null;
+
+        foreach (UIWindow window in coveredPages.Where(pair => pair.Value == oldScreen).Select(pair => pair.Key).ToArray())
+            coveredPages.Remove(window);
+
+        Destroy(oldScreen.gameObject);
     }
 
     #endregion

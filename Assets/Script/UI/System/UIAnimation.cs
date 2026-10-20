@@ -77,6 +77,12 @@ public sealed class UIAnimation : MonoBehaviour
         EnsureInitialized();
     }
 
+    /// <summary>窗口随场景或管理器销毁时终止仍在运行的动画。</summary>
+    private void OnDestroy()
+    {
+        Kill();
+    }
+
     /// <summary>准备窗口的关闭初始状态。</summary>
     internal void PrepareForOpen()
     {

@@ -30,9 +30,6 @@ public sealed class MainMenuController : MonoBehaviour
     /// <summary>进入游戏后阻止重复启动场景过渡。</summary>
     private bool startingGame;
 
-    /// <summary>挂入全局UI根之前所属的菜单场景，用于释放场景页面。</summary>
-    private Scene ownerScene;
-
     /// <summary>控制器持有的摄像机动画。</summary>
     private Tween cameraMotion;
 
@@ -43,18 +40,18 @@ public sealed class MainMenuController : MonoBehaviour
 
     #region 初始化与入场
 
-    /// <summary>将主菜单根节点挂载到全局UI根的Screen层。</summary>
+    /// <summary>将场景中的主菜单页面挂载到全局UI Canvas的Screen层。</summary>
     private void Awake()
     {
-        ownerScene = gameObject.scene;
-        SceneManager.sceneUnloaded += OnSceneUnloaded;
+        Scene ownerScene = gameObject.scene;
         UIManager manager = UIManager.GetOrCreate();
         UIRoot root = manager.GetComponent<UIRoot>();
         Transform screenLayer = root.GetLayer(UILayer.Screen);
-        if (transform.parent != screenLayer)
-            transform.SetParent(screenLayer, false);
+        Transform page = mainMenuView.transform;
+        if (page.parent != screenLayer)
+            page.SetParent(screenLayer, false);
 
-        RectTransform rectTransform = transform as RectTransform;
+        RectTransform rectTransform = page as RectTransform;
         if (rectTransform != null)
         {
             rectTransform.anchorMin = Vector2.zero;
@@ -63,7 +60,7 @@ public sealed class MainMenuController : MonoBehaviour
             rectTransform.offsetMax = Vector2.zero;
         }
 
-        UIManager.RegisterSceneScreen(mainMenuView.GetComponent<UIWindow>());
+        UIManager.RegisterSceneScreen(mainMenuView.GetComponent<UIWindow>(), ownerScene);
     }
 
     /// <summary>初始化菜单视图并开始入场动画。</summary>
@@ -74,18 +71,9 @@ public sealed class MainMenuController : MonoBehaviour
         StartCoroutine(PlayIntroRoutine());
     }
 
-    /// <summary>原菜单场景卸载时释放挂在常驻UI根下的场景页面。</summary>
-    /// <param name="scene">本次被卸载的场景。</param>
-    private void OnSceneUnloaded(Scene scene)
-    {
-        if (scene == ownerScene)
-            Destroy(gameObject);
-    }
-
     /// <summary>清理本控制器的事件和动画，避免影响全局UI窗口的关闭回调。</summary>
     private void OnDestroy()
     {
-        SceneManager.sceneUnloaded -= OnSceneUnloaded;
         cameraMotion?.Kill();
         departureMotion?.Kill();
     }

@@ -7,13 +7,17 @@
 ## 核心结构
 
 - `UIManager`：全局常驻入口，提供 `OpenUI`、`CloseUI`、`CloseTopUI`、`CloseAllUI` 和 `GetOpenUI`。
-- `UIRoot`：运行时创建的常驻Canvas，按 `Screen`、`Modal`、`Popup`、`Toast` 分层。
+- `UIRoot`：管理 `UIManager/Canvas_Global` 下的 `Screen`、`Modal`、`Popup`、`Toast` 和全屏过渡层。
 - `UIRegistry`：ScriptableObject注册表，保存UI Key、Prefab、层级、实例策略和场景切换行为。
 - `UIWindow`：所有窗口的生命周期基类，业务窗口只实现自身内容逻辑。
 - `UIStack`：每个层级独立维护窗口栈，`CloseTopUI` 按 Toast、Popup、Modal、Screen 的优先级关闭。
 - `UIAnimation`：窗口打开和关闭的统一动画组件，支持淡入、缩放和四方向滑入；使用DOTween Pro执行。
 - `UIMessageService`：气泡、提示和通知的统一调用入口。
 - `UISafeArea`：将界面内容限制在移动设备安全区内，监听分辨率和屏幕旋转变化。
+
+主菜单场景显式放置 `UIManager` 根对象，挂载 `UIManager` 与 `UIRoot`；它的子对象 `Canvas_Global` 是跨场景的非HUD画布。管理器启动时创建输入事件系统，避免再次进入主菜单时出现两个 EventSystem。若直接从其他场景进入 Play，`Resources/UI/UIManager.prefab` 作为相同结构的回退入口。不要同时在场景里手动放第二套全局UI画布。
+
+`Menu_Manager` 只挂 `MainMenuController` 等菜单场景专属逻辑。菜单页面保存在 `MenuScreenRoot/UI_Mainmenu`，运行时挂到全局画布的Screen层，离开菜单场景时由UIManager释放。`GameDifficultySystem` 要携带当前难度进入游戏，因此独立成场景根对象并跨场景保留。
 
 ## 调用示例
 

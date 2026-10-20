@@ -12,6 +12,10 @@ public sealed class UIRoot : MonoBehaviour
     /// <summary>UI根Canvas的排序层级，确保普通UI位于游戏HUD之上。</summary>
     private const int CanvasSortOrder = 1000;
 
+    /// <summary>承载所有非HUD窗口的全局Canvas。</summary>
+    [Tooltip("承载全局UI窗口与过渡层的独立Canvas。")]
+    [SerializeField] private Canvas globalCanvas;
+
     /// <summary>普通页面层。</summary>
     private RectTransform screenLayer;
 
@@ -34,24 +38,33 @@ public sealed class UIRoot : MonoBehaviour
     /// <summary>确保Canvas与所有UI层级已经创建。</summary>
     public void EnsureReady()
     {
-        Canvas canvas = GetComponent<Canvas>();
-        if (canvas == null)
-            canvas = gameObject.AddComponent<Canvas>();
+        if (globalCanvas == null)
+        {
+            Transform existing = transform.Find("Canvas_Global");
+            if (existing != null)
+                globalCanvas = existing.GetComponent<Canvas>();
+            if (globalCanvas == null)
+            {
+                GameObject canvasObject = new GameObject("Canvas_Global", typeof(RectTransform), typeof(Canvas));
+                canvasObject.transform.SetParent(transform, false);
+                globalCanvas = canvasObject.GetComponent<Canvas>();
+            }
+        }
 
-        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-        canvas.sortingOrder = CanvasSortOrder;
+        globalCanvas.renderMode = RenderMode.ScreenSpaceOverlay;
+        globalCanvas.sortingOrder = CanvasSortOrder;
 
-        CanvasScaler scaler = GetComponent<CanvasScaler>();
+        CanvasScaler scaler = globalCanvas.GetComponent<CanvasScaler>();
         if (scaler == null)
-            scaler = gameObject.AddComponent<CanvasScaler>();
+            scaler = globalCanvas.gameObject.AddComponent<CanvasScaler>();
 
         scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
         scaler.referenceResolution = new Vector2(1920f, 1080f);
         scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
         scaler.matchWidthOrHeight = 0.5f;
 
-        if (GetComponent<GraphicRaycaster>() == null)
-            gameObject.AddComponent<GraphicRaycaster>();
+        if (globalCanvas.GetComponent<GraphicRaycaster>() == null)
+            globalCanvas.gameObject.AddComponent<GraphicRaycaster>();
 
         screenLayer = EnsureLayer(screenLayer, "Screen", 0);
         modalLayer = EnsureLayer(modalLayer, "Modal", 10);
@@ -114,15 +127,18 @@ public sealed class UIRoot : MonoBehaviour
     {
         if (current == null)
         {
-            Transform child = transform.Find(layerName);
+            Transform child = globalCanvas.transform.Find(layerName);
             current = child as RectTransform;
             if (current == null)
             {
                 GameObject layerObject = new GameObject(layerName, typeof(RectTransform));
                 current = layerObject.GetComponent<RectTransform>();
-                current.SetParent(transform, false);
+                current.SetParent(globalCanvas.transform, false);
             }
         }
+
+        if (current.parent != globalCanvas.transform)
+            current.SetParent(globalCanvas.transform, false);
 
         current.SetSiblingIndex(siblingIndex);
         current.anchorMin = Vector2.zero;
@@ -140,16 +156,19 @@ public sealed class UIRoot : MonoBehaviour
         bool isNew = false;
         if (current == null)
         {
-            Transform child = transform.Find("Transition");
+            Transform child = globalCanvas.transform.Find("Transition");
             current = child != null ? child.GetComponent<UITransition>() : null;
             if (current == null)
             {
                 GameObject transitionObject = new GameObject("Transition", typeof(RectTransform), typeof(Image), typeof(UITransition));
-                transitionObject.transform.SetParent(transform, false);
+                transitionObject.transform.SetParent(globalCanvas.transform, false);
                 current = transitionObject.GetComponent<UITransition>();
                 isNew = true;
             }
         }
+
+        if (current.transform.parent != globalCanvas.transform)
+            current.transform.SetParent(globalCanvas.transform, false);
 
         RectTransform rectTransform = current.transform as RectTransform;
         rectTransform.SetSiblingIndex(4);
