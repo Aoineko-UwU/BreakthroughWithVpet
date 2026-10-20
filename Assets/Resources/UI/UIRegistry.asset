@@ -43,3 +43,9 @@ MonoBehaviour:
     instanceMode: 0
     cacheInstance: 1
     closeOnSceneChange: 1
+  - key: MainMenu
+    prefab: {fileID: 1109187493132404067, guid: 7b43e541e80b5804abb8a9bc9ff0fdfa, type: 3}
+    layer: 0
+    instanceMode: 2
+    cacheInstance: 0
+    closeOnSceneChange: 1

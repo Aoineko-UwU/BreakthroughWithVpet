@@ -25,9 +25,28 @@ public sealed class MainMenuView : MonoBehaviour
     [Tooltip("主菜单预制体中的按钮集合，由视图统一控制淡入和交互。")]
     [SerializeField] private List<Button> menuButtons = new();
 
+    /// <summary>开始游戏按钮。</summary>
+    [Tooltip("调用菜单控制器的开始游戏流程。")]
+    [SerializeField] private Button startButton;
+
+    /// <summary>关于按钮。</summary>
+    [Tooltip("打开关于窗口。")]
+    [SerializeField] private Button aboutButton;
+
+    /// <summary>教程按钮。</summary>
+    [Tooltip("打开教程窗口。")]
+    [SerializeField] private Button guideButton;
+
+    /// <summary>退出按钮。</summary>
+    [Tooltip("退出游戏。")]
+    [SerializeField] private Button quitButton;
+
     #endregion
 
     #region 生命周期
+
+    /// <summary>当前为菜单按钮提供场景流程的控制器。</summary>
+    private MainMenuController boundController;
 
     /// <summary>自动补齐预制体内部引用，避免控制器依赖场景层级路径。</summary>
     private void Awake()
@@ -59,6 +78,7 @@ public sealed class MainMenuView : MonoBehaviour
     /// <summary>页面销毁时释放其标题与按钮动画，防止常驻UI系统留下场景动画。</summary>
     private void OnDestroy()
     {
+        BindController(null);
         if (titleImage != null)
         {
             titleImage.DOKill();
@@ -115,6 +135,38 @@ public sealed class MainMenuView : MonoBehaviour
     #endregion
 
     #region 按钮状态
+
+    /// <summary>将动态生成的主菜单按钮连接到当前菜单场景的流程控制器。</summary>
+    /// <param name="controller">当前菜单控制器；为空时解除已有连接。</param>
+    public void BindController(MainMenuController controller)
+    {
+        if (boundController == controller)
+            return;
+
+        if (boundController != null)
+        {
+            startButton.onClick.RemoveListener(boundController.OnClickBtn_Start);
+            aboutButton.onClick.RemoveListener(boundController.OnClickBtn_OpenAboutPanel);
+            guideButton.onClick.RemoveListener(boundController.OnClickBtn_OpenGuidePanel);
+            quitButton.onClick.RemoveListener(boundController.OnClickBtn_Quit);
+        }
+
+        boundController = controller;
+        if (controller == null)
+            return;
+
+        if (startButton == null || aboutButton == null || guideButton == null || quitButton == null)
+        {
+            Debug.LogError("主菜单预制体缺少流程按钮引用。", this);
+            boundController = null;
+            return;
+        }
+
+        startButton.onClick.AddListener(controller.OnClickBtn_Start);
+        aboutButton.onClick.AddListener(controller.OnClickBtn_OpenAboutPanel);
+        guideButton.onClick.AddListener(controller.OnClickBtn_OpenGuidePanel);
+        quitButton.onClick.AddListener(controller.OnClickBtn_Quit);
+    }
 
     /// <summary>统一设置主菜单按钮的交互状态。</summary>
     /// <param name="isInteractable">是否允许按钮响应点击。</param>

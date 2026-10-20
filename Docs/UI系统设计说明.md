@@ -17,7 +17,7 @@
 
 主菜单场景显式放置 `UIManager` 根对象，挂载 `UIManager` 与 `UIRoot`；它的子对象 `Canvas_Global` 是跨场景的非HUD画布。管理器启动时创建输入事件系统，避免再次进入主菜单时出现两个 EventSystem。若直接从其他场景进入 Play，`Resources/UI/UIManager.prefab` 作为相同结构的回退入口。不要同时在场景里手动放第二套全局UI画布。
 
-`Menu_Manager` 只挂 `MainMenuController` 等菜单场景专属逻辑。菜单页面保存在 `MenuScreenRoot/UI_Mainmenu`，运行时挂到全局画布的Screen层，离开菜单场景时由UIManager释放。`GameDifficultySystem` 要携带当前难度进入游戏，因此独立成场景根对象并跨场景保留。
+`Menu_Manager` 只挂 `MainMenuController` 等菜单场景专属逻辑。主菜单预制体以 `MainMenu` Key 注册在 `UIRegistry` 的Screen层，由 `Menu_Manager` 启动时调用 `UIManager.OpenUI("MainMenu")` 动态创建；场景不再保留固定页面实例。开始、关于、教程和退出按钮在生成后连接当前菜单控制器。切换场景时，UIManager按注册项关闭并销毁主菜单页面。`GameDifficultySystem` 要携带当前难度进入游戏，因此独立成场景根对象并跨场景保留。
 
 ## 调用示例
 
@@ -74,7 +74,7 @@ UIMessageService.ShowToast("Saved", 2f);
 
 当前已接入全局UI根、注册表、分层栈、基础动画和Toast消息闭环。`Assets/Prefabs/UI/System/Toast.prefab` 已登记为 `Toast` 示例。
 
-主菜单已整理为 `UI_Mainmenu`，主菜单设置已整理为 `UI_Settings`；两个预制体均包含 `SafeArea` 容器。设置按钮已经通过 `UIManager.OpenUI("Settings")` 打开，关闭按钮优先走窗口栈，兼容旧场景实例。
+主菜单已整理为 `UI_Mainmenu`，主菜单设置已整理为 `UI_Settings`；两个预制体均包含 `SafeArea` 容器。两者都通过注册表动态生成，设置按钮使用 `UIManager.OpenUI("Settings")`，关闭按钮优先走窗口栈。
 主菜单视图逻辑由 `MainMenuView` 负责，流程逻辑由 `MainMenuController` 负责，旧的 `MenuManager` 已移除。
 
 关于、教程和难度选择通过注册Key `About`、`Guide`、`Difficulty` 打开，对应 `UI_About`、`UI_Guide`、`UI_Difficulty` 预制体。三个窗口沿用设置窗口的GlassUI面板、标题材质、关闭按钮，以及普通按钮预制体。主菜单控制器只负责打开入口和进入游戏的流程，窗口不保存场景对象引用。
@@ -83,7 +83,7 @@ UIMessageService.ShowToast("Saved", 2f);
 
 三个窗口的内容容器使用 `UIContentFit` 在 `UISafeArea` 内等比适配设计尺寸。窗口根保持单位缩放，内容缩放与窗口滑入滑出分开控制，不额外附加Canvas或全屏有色输入遮罩。
 
-菜单场景退出时释放其挂入全局UI根的旧场景首页；动画清理限定在菜单自身，不会终止其他窗口的DOTween动画。暂停、结算界面和游戏HUD不属于这次菜单迁移。
+菜单场景退出时，主菜单注册窗口按 `closeOnSceneChange` 关闭并销毁；动画清理限定在菜单自身，不会终止其他窗口的DOTween动画。暂停、结算界面和游戏HUD不属于这次菜单迁移。
 
 ### 迁移与维护
 

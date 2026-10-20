@@ -49,8 +49,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bfec15b1b01044e4fa42d2582492aa04, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  m_Name:
+  m_EditorClassIdentifier:
 --- !u!1 &1109187493132404067
 GameObject:
   m_ObjectHideFlags: 0
@@ -155,6 +155,10 @@ MonoBehaviour:
   - {fileID: 6229384347286677286}
   - {fileID: 7910177873776340274}
   - {fileID: 3848440697549140171}
+  startButton: {fileID: 6189896449513007379}
+  aboutButton: {fileID: 6229384347286677286}
+  guideButton: {fileID: 3848440697549140171}
+  quitButton: {fileID: 7910177873776340274}
 --- !u!1 &1167882586398040427
 GameObject:
   m_ObjectHideFlags: 0
@@ -203,8 +207,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b0b493059a8725041824a628068d581d, type: 3}
-  m_Name:
-  m_EditorClassIdentifier:
+  m_Name: 
+  m_EditorClassIdentifier: 
   designSize: {x: 1920, y: 1080}
   preferredScale: 1
   margin: 0

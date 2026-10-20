@@ -33,14 +33,8 @@ public sealed class UIManager : Singleton<UIManager>
     /// <summary>按Key缓存可复用的关闭窗口。</summary>
     private readonly Dictionary<string, UIWindow> cachedWindows = new(StringComparer.Ordinal);
 
-    /// <summary>当前显示的页面窗口；主菜单可以作为场景页面注册。</summary>
+    /// <summary>当前显示的页面窗口。</summary>
     private UIWindow visiblePage;
-
-    /// <summary>随原场景卸载的首页窗口。</summary>
-    private UIWindow sceneScreen;
-
-    /// <summary>场景首页原本所属的场景。</summary>
-    private Scene sceneScreenOwner;
 
     /// <summary>打开新页面时，被它暂时覆盖的上一页。</summary>
     private readonly Dictionary<UIWindow, UIWindow> coveredPages = new();
@@ -86,14 +80,12 @@ public sealed class UIManager : Singleton<UIManager>
             registry = Resources.Load<UIRegistry>("UI/UIRegistry");
 
         SceneManager.sceneLoaded += OnSceneLoaded;
-        SceneManager.sceneUnloaded += OnSceneUnloaded;
     }
 
     /// <summary>注销场景事件并关闭所有仍在运行的窗口。</summary>
     protected override void OnDestroy()
     {
         SceneManager.sceneLoaded -= OnSceneLoaded;
-        SceneManager.sceneUnloaded -= OnSceneUnloaded;
         base.OnDestroy();
     }
 
@@ -126,20 +118,6 @@ public sealed class UIManager : Singleton<UIManager>
     public static void SetRegistry(UIRegistry newRegistry)
     {
         GetOrCreate().registry = newRegistry;
-    }
-
-    /// <summary>登记当前场景自带的首页，并在原场景卸载时释放它。</summary>
-    /// <param name="window">已显示的场景首页。</param>
-    /// <param name="ownerScene">首页原本所属的场景。</param>
-    public static void RegisterSceneScreen(UIWindow window, Scene ownerScene)
-    {
-        if (window != null)
-        {
-            UIManager manager = GetOrCreate();
-            manager.visiblePage = window;
-            manager.sceneScreen = window;
-            manager.sceneScreenOwner = ownerScene;
-        }
     }
 
     #endregion
@@ -452,24 +430,6 @@ public sealed class UIManager : Singleton<UIManager>
         }
     }
 
-    /// <summary>原场景卸载后清理被挂到常驻Canvas的场景首页。</summary>
-    /// <param name="scene">本次卸载的场景。</param>
-    private void OnSceneUnloaded(Scene scene)
-    {
-        if (sceneScreen == null || scene != sceneScreenOwner)
-            return;
-
-        UIWindow oldScreen = sceneScreen;
-        sceneScreen = null;
-        sceneScreenOwner = default(Scene);
-        if (visiblePage == oldScreen)
-            visiblePage = null;
-
-        foreach (UIWindow window in coveredPages.Where(pair => pair.Value == oldScreen).Select(pair => pair.Key).ToArray())
-            coveredPages.Remove(window);
-
-        Destroy(oldScreen.gameObject);
-    }
 
     #endregion
 }

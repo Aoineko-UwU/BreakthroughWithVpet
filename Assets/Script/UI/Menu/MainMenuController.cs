@@ -11,10 +11,6 @@ public sealed class MainMenuController : MonoBehaviour
 {
     #region 流程配置
 
-    /// <summary>主菜单视图预制体。</summary>
-    [Tooltip("主菜单预制体上的MainMenuView组件。")]
-    [SerializeField] private MainMenuView mainMenuView;
-
     /// <summary>菜单过渡使用的摄像机Transform。</summary>
     [Tooltip("菜单入场与进入游戏时移动的摄像机。")]
     [SerializeField] private Transform cameraTransform;
@@ -26,6 +22,9 @@ public sealed class MainMenuController : MonoBehaviour
     #endregion
 
     #region 流程状态
+
+    /// <summary>通过UI注册表动态创建的主菜单视图。</summary>
+    private MainMenuView mainMenuView;
 
     /// <summary>进入游戏后阻止重复启动场景过渡。</summary>
     private bool startingGame;
@@ -40,33 +39,20 @@ public sealed class MainMenuController : MonoBehaviour
 
     #region 初始化与入场
 
-    /// <summary>将场景中的主菜单页面挂载到全局UI Canvas的Screen层。</summary>
-    private void Awake()
-    {
-        Scene ownerScene = gameObject.scene;
-        UIManager manager = UIManager.GetOrCreate();
-        UIRoot root = manager.GetComponent<UIRoot>();
-        Transform screenLayer = root.GetLayer(UILayer.Screen);
-        Transform page = mainMenuView.transform;
-        if (page.parent != screenLayer)
-            page.SetParent(screenLayer, false);
-
-        RectTransform rectTransform = page as RectTransform;
-        if (rectTransform != null)
-        {
-            rectTransform.anchorMin = Vector2.zero;
-            rectTransform.anchorMax = Vector2.one;
-            rectTransform.offsetMin = Vector2.zero;
-            rectTransform.offsetMax = Vector2.zero;
-        }
-
-        UIManager.RegisterSceneScreen(mainMenuView.GetComponent<UIWindow>(), ownerScene);
-    }
-
-    /// <summary>初始化菜单视图并开始入场动画。</summary>
+    /// <summary>通过UI注册表创建主菜单页面，绑定按钮后开始入场动画。</summary>
     private void Start()
     {
         Time.timeScale = 1f;
+
+        UIWindow window = UIManager.OpenUI("MainMenu");
+        mainMenuView = window != null ? window.GetComponent<MainMenuView>() : null;
+        if (mainMenuView == null)
+        {
+            Debug.LogError("主菜单注册项必须指向带有MainMenuView的预制体。", this);
+            return;
+        }
+
+        mainMenuView.BindController(this);
         mainMenuView.Initialize();
         StartCoroutine(PlayIntroRoutine());
     }
@@ -74,6 +60,8 @@ public sealed class MainMenuController : MonoBehaviour
     /// <summary>清理本控制器的事件和动画，避免影响全局UI窗口的关闭回调。</summary>
     private void OnDestroy()
     {
+        if (mainMenuView != null)
+            mainMenuView.BindController(null);
         cameraMotion?.Kill();
         departureMotion?.Kill();
     }
