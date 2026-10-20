@@ -59,6 +59,8 @@ public sealed class MainMenuController : MonoBehaviour
             rectTransform.offsetMin = Vector2.zero;
             rectTransform.offsetMax = Vector2.zero;
         }
+
+        UIManager.RegisterSceneScreen(mainMenuView.GetComponent<UIWindow>());
     }
 
     /// <summary>初始化菜单视图、过渡期面板并开始入场动画。</summary>

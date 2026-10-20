@@ -32,6 +32,12 @@ public sealed class UIManager : Singleton<UIManager>
     /// <summary>按Key缓存可复用的关闭窗口。</summary>
     private readonly Dictionary<string, UIWindow> cachedWindows = new(StringComparer.Ordinal);
 
+    /// <summary>当前显示的页面窗口；主菜单可以作为场景页面注册。</summary>
+    private UIWindow visiblePage;
+
+    /// <summary>打开新页面时，被它暂时覆盖的上一页。</summary>
+    private readonly Dictionary<UIWindow, UIWindow> coveredPages = new();
+
     /// <summary>按优先级排列的UI层级，CloseTopUI会从上到下检查。</summary>
     private static readonly UILayer[] ClosePriority =
     {
@@ -112,6 +118,14 @@ public sealed class UIManager : Singleton<UIManager>
     public static void SetRegistry(UIRegistry newRegistry)
     {
         GetOrCreate().registry = newRegistry;
+    }
+
+    /// <summary>登记当前场景自带的首页，供后续窗口切换时配对退场。</summary>
+    /// <param name="window">已显示的场景首页。</param>
+    public static void RegisterSceneScreen(UIWindow window)
+    {
+        if (window != null)
+            GetOrCreate().visiblePage = window;
     }
 
     #endregion
@@ -247,6 +261,18 @@ public sealed class UIManager : Singleton<UIManager>
 
         RegisterActiveWindow(window);
         stacks[registration.Layer].Push(window);
+        if (registration.Layer == UILayer.Screen || registration.Layer == UILayer.Modal)
+        {
+            if (visiblePage != null && visiblePage != window)
+            {
+                coveredPages[window] = visiblePage;
+                UIAnimation previousAnimation = visiblePage.GetComponent<UIAnimation>();
+                if (previousAnimation != null)
+                    previousAnimation.PlayCoveredLeft();
+            }
+
+            visiblePage = window;
+        }
         window.BeginOpen(data, null);
         return window;
     }
@@ -259,6 +285,18 @@ public sealed class UIManager : Singleton<UIManager>
         if (window == null || !IsManagedWindow(window) || window.State == UIWindowState.Closing)
             return false;
 
+        if (visiblePage == window)
+        {
+            coveredPages.TryGetValue(window, out UIWindow previous);
+            visiblePage = previous;
+            if (previous != null)
+            {
+                UIAnimation previousAnimation = previous.GetComponent<UIAnimation>();
+                if (previousAnimation != null)
+                    previousAnimation.PlayRestoreFromLeft();
+            }
+        }
+
         window.BeginClose(() => OnWindowClosed(window));
         return true;
     }
@@ -269,6 +307,8 @@ public sealed class UIManager : Singleton<UIManager>
     {
         if (window == null)
             return;
+
+        coveredPages.Remove(window);
 
         stacks[window.Layer].Remove(window);
         if (activeWindows.TryGetValue(window.UIKey, out List<UIWindow> windows))

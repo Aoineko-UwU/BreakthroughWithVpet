@@ -35,7 +35,7 @@ public sealed class UIAnimation : MonoBehaviour
     [SerializeField] private float closedScale = 0.92f;
 
     /// <summary>滑入动画的偏移量。</summary>
-    [Tooltip("滑入方向的距离，单位为UI坐标。")]
+    [Tooltip("纵向滑动距离；横向滑动至少移动一个UI层宽度。")]
     [Min(0f)]
     [SerializeField] private float slideDistance = 80f;
 
@@ -54,6 +54,9 @@ public sealed class UIAnimation : MonoBehaviour
 
     /// <summary>窗口原始锚点位置。</summary>
     private Vector2 originalAnchoredPosition;
+
+    /// <summary>预制体原有缩放，避免动画结束后改变设计尺寸。</summary>
+    private Vector3 originalScale;
 
     /// <summary>根节点CanvasGroup。</summary>
     private CanvasGroup canvasGroup;
@@ -116,12 +119,39 @@ public sealed class UIAnimation : MonoBehaviour
             currentSequence.Kill();
             currentSequence = null;
         }
+    }
 
-        if (rectTransform != null)
+    /// <summary>将被新页面覆盖的窗口向左移出并淡出。</summary>
+    internal void PlayCoveredLeft()
+    {
+        EnsureInitialized();
+        Kill();
+        canvasGroup.interactable = false;
+        canvasGroup.blocksRaycasts = false;
+        currentSequence = DOTween.Sequence().SetUpdate(true);
+        currentSequence.Join(rectTransform.DOAnchorPos(originalAnchoredPosition + Vector2.left * GetScreenWidth(), 0.32f));
+        currentSequence.Join(canvasGroup.DOFade(0f, 0.32f));
+        currentSequence.SetEase(Ease.InOutCubic).OnComplete(() => currentSequence = null);
+    }
+
+    /// <summary>将被覆盖的窗口从左侧移回并淡入。</summary>
+    internal void PlayRestoreFromLeft()
+    {
+        EnsureInitialized();
+        Kill();
+        rectTransform.anchoredPosition = originalAnchoredPosition + Vector2.left * GetScreenWidth();
+        canvasGroup.alpha = 0f;
+        canvasGroup.interactable = false;
+        canvasGroup.blocksRaycasts = false;
+        currentSequence = DOTween.Sequence().SetUpdate(true);
+        currentSequence.Join(rectTransform.DOAnchorPos(originalAnchoredPosition, 0.32f));
+        currentSequence.Join(canvasGroup.DOFade(1f, 0.32f));
+        currentSequence.SetEase(Ease.OutCubic).OnComplete(() =>
         {
-            rectTransform.anchoredPosition = originalAnchoredPosition;
-            rectTransform.localScale = Vector3.one;
-        }
+            currentSequence = null;
+            canvasGroup.interactable = true;
+            canvasGroup.blocksRaycasts = true;
+        });
     }
 
     #endregion
@@ -143,6 +173,7 @@ public sealed class UIAnimation : MonoBehaviour
             canvasGroup = gameObject.AddComponent<CanvasGroup>();
 
         originalAnchoredPosition = rectTransform.anchoredPosition;
+        originalScale = rectTransform.localScale;
         initialized = true;
     }
 
@@ -163,7 +194,7 @@ public sealed class UIAnimation : MonoBehaviour
         }
 
         Vector2 targetPosition = opening ? originalAnchoredPosition : GetClosedPosition(style);
-        Vector3 targetScale = opening ? Vector3.one : GetClosedScale(style);
+        Vector3 targetScale = opening ? originalScale : GetClosedScale(style);
         float targetAlpha = opening ? 1f : 0f;
 
         currentSequence = DOTween.Sequence().SetUpdate(true);
@@ -192,7 +223,7 @@ public sealed class UIAnimation : MonoBehaviour
     private void ApplyFinalState(UIAnimationStyle style, bool opening)
     {
         rectTransform.anchoredPosition = opening ? originalAnchoredPosition : GetClosedPosition(style);
-        rectTransform.localScale = opening ? Vector3.one : GetClosedScale(style);
+        rectTransform.localScale = opening ? originalScale : GetClosedScale(style);
         canvasGroup.alpha = opening ? 1f : 0f;
         canvasGroup.interactable = opening;
         canvasGroup.blocksRaycasts = opening;
@@ -207,10 +238,10 @@ public sealed class UIAnimation : MonoBehaviour
         switch (style)
         {
             case UIAnimationStyle.SlideFromLeft:
-                offset = Vector2.left * slideDistance;
+                offset = Vector2.left * GetScreenWidth();
                 break;
             case UIAnimationStyle.SlideFromRight:
-                offset = Vector2.right * slideDistance;
+                offset = Vector2.right * GetScreenWidth();
                 break;
             case UIAnimationStyle.SlideFromTop:
                 offset = Vector2.up * slideDistance;
@@ -229,8 +260,16 @@ public sealed class UIAnimation : MonoBehaviour
     private Vector3 GetClosedScale(UIAnimationStyle style)
     {
         return style == UIAnimationStyle.Scale || style == UIAnimationStyle.FadeScale
-            ? Vector3.one * closedScale
-            : Vector3.one;
+            ? originalScale * closedScale
+            : originalScale;
+    }
+
+    /// <summary>返回所属UI层的宽度，作为横向进退场距离。</summary>
+    /// <returns>至少为配置滑动距离的UI坐标宽度。</returns>
+    private float GetScreenWidth()
+    {
+        RectTransform parent = rectTransform.parent as RectTransform;
+        return parent != null ? Mathf.Max(slideDistance, parent.rect.width) : slideDistance;
     }
 
     /// <summary>判断指定样式是否包含位移动画。</summary>
