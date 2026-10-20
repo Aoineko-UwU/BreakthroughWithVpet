@@ -154,17 +154,13 @@ public sealed class MainMenuView : MonoBehaviour
     private void ResolveReferences()
     {
         if (titleImage == null)
-            titleImage = transform.Find("SafeArea/Image_Title")?.GetComponent<Image>();
+            titleImage = transform.Find("SafeArea/Content/Image_Title")?.GetComponent<Image>();
 
         if (versionText == null)
             versionText = transform.Find("SafeArea/Text_Version")?.GetComponent<TMP_Text>();
 
         if (menuButtons.Count == 0)
-        {
-            Transform menuRoot = transform.Find("SafeArea/01-Menu");
-            if (menuRoot != null)
-                menuButtons = menuRoot.GetComponentsInChildren<Button>(true).ToList();
-        }
+            menuButtons = GetComponentsInChildren<Button>(true).ToList();
     }
 
     /// <summary>获取按钮上的CanvasGroup，没有时补齐用于淡入淡出。</summary>
