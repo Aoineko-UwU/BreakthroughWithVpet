@@ -139,8 +139,8 @@ TextureImporter:
       name: Desert_01_BranchCactus
       rect:
         serializedVersion: 2
-        x: 0
-        y: 484
+        x: 8
+        y: 308
         width: 152
         height: 236
       alignment: 9
@@ -160,8 +160,8 @@ TextureImporter:
       name: Desert_02_BarrelCacti
       rect:
         serializedVersion: 2
-        x: 0
-        y: 332
+        x: 424
+        y: 392
         width: 172
         height: 152
       alignment: 9
@@ -181,8 +181,8 @@ TextureImporter:
       name: Desert_03_DryGrass
       rect:
         serializedVersion: 2
-        x: 0
-        y: 92
+        x: 188
+        y: 120
         width: 136
         height: 104
       alignment: 9
@@ -202,8 +202,8 @@ TextureImporter:
       name: Desert_04_DeadTree
       rect:
         serializedVersion: 2
-        x: 172
-        y: 332
+        x: 424
+        y: 232
         width: 136
         height: 152
       alignment: 9
@@ -223,8 +223,8 @@ TextureImporter:
       name: Desert_05_AdobeShelter
       rect:
         serializedVersion: 2
-        x: 152
-        y: 484
+        x: 168
+        y: 360
         width: 248
         height: 184
       alignment: 9
@@ -244,8 +244,8 @@ TextureImporter:
       name: Desert_06_SandstonePillar
       rect:
         serializedVersion: 2
-        x: 308
-        y: 332
+        x: 604
+        y: 392
         width: 124
         height: 152
       alignment: 9
@@ -265,8 +265,8 @@ TextureImporter:
       name: Desert_07_SandstoneSlab
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
+        x: 8
+        y: 8
         width: 172
         height: 92
       alignment: 9
@@ -286,8 +286,8 @@ TextureImporter:
       name: Desert_08_DeadWood
       rect:
         serializedVersion: 2
-        x: 264
-        y: 0
+        x: 304
+        y: 24
         width: 136
         height: 88
       alignment: 9
@@ -307,8 +307,8 @@ TextureImporter:
       name: Desert_09_ClothMarker
       rect:
         serializedVersion: 2
-        x: 400
-        y: 484
+        x: 568
+        y: 244
         width: 88
         height: 140
       alignment: 9
@@ -328,8 +328,8 @@ TextureImporter:
       name: Desert_10_WaterJars
       rect:
         serializedVersion: 2
-        x: 136
-        y: 92
+        x: 332
+        y: 120
         width: 124
         height: 104
       alignment: 9
@@ -349,8 +349,8 @@ TextureImporter:
       name: Desert_11_Skull
       rect:
         serializedVersion: 2
-        x: 400
-        y: 0
+        x: 328
+        y: 280
         width: 88
         height: 72
       alignment: 9
@@ -370,8 +370,8 @@ TextureImporter:
       name: Desert_12_Tumbleweed
       rect:
         serializedVersion: 2
-        x: 260
-        y: 92
+        x: 188
+        y: 8
         width: 108
         height: 104
       alignment: 9
@@ -391,8 +391,8 @@ TextureImporter:
       name: Desert_13_SandstoneSpikes
       rect:
         serializedVersion: 2
-        x: 172
-        y: 0
+        x: 464
+        y: 132
         width: 92
         height: 92
       alignment: 9
@@ -412,8 +412,8 @@ TextureImporter:
       name: Desert_14_CactusBarrier
       rect:
         serializedVersion: 2
-        x: 304
-        y: 196
+        x: 8
+        y: 108
         width: 172
         height: 116
       alignment: 9
@@ -433,8 +433,8 @@ TextureImporter:
       name: Desert_15_HangingSandstone
       rect:
         serializedVersion: 2
-        x: 152
-        y: 196
+        x: 168
+        y: 232
         width: 152
         height: 120
       alignment: 9
@@ -454,8 +454,8 @@ TextureImporter:
       name: Desert_16_FloatingIsland
       rect:
         serializedVersion: 2
-        x: 0
-        y: 196
+        x: 568
+        y: 100
         width: 152
         height: 136
       alignment: 9
@@ -467,6 +467,132 @@ TextureImporter:
       bones: []
       spriteID: eb9dccddb6ccc9147b8af00e3a901623
       internalID: -544757659
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desert_17_ColumnCactus
+      rect:
+        serializedVersion: 2
+        x: 664
+        y: 300
+        width: 52
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.047619048}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a54e26acbc3351e7beb0bd23fd2d0c64
+      internalID: 21320000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desert_18_RoundCactus
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 232
+        width: 72
+        height: 68
+      alignment: 9
+      pivot: {x: 0.5, y: 0.058823529}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5cb8b7c459335025af85c3de95afcb62
+      internalID: 21320002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desert_19_SparseDryGrass
+      rect:
+        serializedVersion: 2
+        x: 664
+        y: 248
+        width: 44
+        height: 44
+      alignment: 9
+      pivot: {x: 0.5, y: 0.090909091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: caaba5286fd558798e72cfff1fe7a777
+      internalID: 21320004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desert_20_ForkedDryBranch
+      rect:
+        serializedVersion: 2
+        x: 464
+        y: 68
+        width: 76
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428571}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 55a1a2b9f5a1591ab58818f288ed485c
+      internalID: 21320006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desert_21_FlatSandstone
+      rect:
+        serializedVersion: 2
+        x: 632
+        y: 48
+        width: 96
+        height: 44
+      alignment: 9
+      pivot: {x: 0.5, y: 0.090909091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bdde846d162c5bcdba0c8a82c1e31ddd
+      internalID: 21320008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desert_22_FanDryGrass
+      rect:
+        serializedVersion: 2
+        x: 548
+        y: 36
+        width: 76
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428571}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d2d5e68386a655848d74a5e8d1e4399a
+      internalID: 21320010
       vertices: []
       indices: 
       edges: []
@@ -498,6 +624,12 @@ TextureImporter:
       Desert_14_CactusBarrier: 1129948452
       Desert_15_HangingSandstone: -758278755
       Desert_16_FloatingIsland: -544757659
+      Desert_17_ColumnCactus: 21320000
+      Desert_18_RoundCactus: 21320002
+      Desert_19_SparseDryGrass: 21320004
+      Desert_20_ForkedDryBranch: 21320006
+      Desert_21_FlatSandstone: 21320008
+      Desert_22_FanDryGrass: 21320010
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -139,8 +139,8 @@ TextureImporter:
       name: Mountain_01_WindPine
       rect:
         serializedVersion: 2
-        x: 160
-        y: 344
+        x: 176
+        y: 316
         width: 180
         height: 188
       alignment: 9
@@ -160,8 +160,8 @@ TextureImporter:
       name: Mountain_02_AiryLarch
       rect:
         serializedVersion: 2
-        x: 0
-        y: 344
+        x: 8
+        y: 272
         width: 160
         height: 232
       alignment: 9
@@ -181,8 +181,8 @@ TextureImporter:
       name: Mountain_03_DwarfShrub
       rect:
         serializedVersion: 2
-        x: 152
-        y: 0
+        x: 400
+        y: 12
         width: 136
         height: 88
       alignment: 9
@@ -202,8 +202,8 @@ TextureImporter:
       name: Mountain_04_EdelweissBellflower
       rect:
         serializedVersion: 2
-        x: 392
-        y: 0
+        x: 300
+        y: 8
         width: 88
         height: 80
       alignment: 9
@@ -223,8 +223,8 @@ TextureImporter:
       name: Mountain_05_StoneShelter
       rect:
         serializedVersion: 2
-        x: 340
-        y: 344
+        x: 364
+        y: 352
         width: 248
         height: 152
       alignment: 9
@@ -244,8 +244,8 @@ TextureImporter:
       name: Mountain_06_SplitMonolith
       rect:
         serializedVersion: 2
-        x: 272
-        y: 204
+        x: 176
+        y: 172
         width: 124
         height: 136
       alignment: 9
@@ -265,8 +265,8 @@ TextureImporter:
       name: Mountain_07_StratifiedOutcrop
       rect:
         serializedVersion: 2
-        x: 396
-        y: 204
+        x: 540
+        y: 220
         width: 200
         height: 124
       alignment: 9
@@ -286,8 +286,8 @@ TextureImporter:
       name: Mountain_08_AlpineReeds
       rect:
         serializedVersion: 2
-        x: 260
-        y: 88
+        x: 308
+        y: 96
         width: 84
         height: 104
       alignment: 9
@@ -307,8 +307,8 @@ TextureImporter:
       name: Mountain_09_SlateCairn
       rect:
         serializedVersion: 2
-        x: 288
-        y: 0
+        x: 8
+        y: 60
         width: 104
         height: 80
       alignment: 9
@@ -328,8 +328,8 @@ TextureImporter:
       name: Mountain_10_TrailMarker
       rect:
         serializedVersion: 2
-        x: 0
-        y: 204
+        x: 620
+        y: 364
         width: 104
         height: 140
       alignment: 9
@@ -349,8 +349,8 @@ TextureImporter:
       name: Mountain_11_BrokenPineLimb
       rect:
         serializedVersion: 2
-        x: 344
-        y: 88
+        x: 400
+        y: 108
         width: 116
         height: 92
       alignment: 9
@@ -370,8 +370,8 @@ TextureImporter:
       name: Mountain_12_HollowStump
       rect:
         serializedVersion: 2
-        x: 0
-        y: 88
+        x: 8
+        y: 148
         width: 124
         height: 116
       alignment: 9
@@ -391,8 +391,8 @@ TextureImporter:
       name: Mountain_13_RockRidge
       rect:
         serializedVersion: 2
-        x: 124
-        y: 88
+        x: 540
+        y: 108
         width: 136
         height: 104
       alignment: 9
@@ -412,8 +412,8 @@ TextureImporter:
       name: Mountain_14_HangingOverhang
       rect:
         serializedVersion: 2
-        x: 104
-        y: 204
+        x: 364
+        y: 208
         width: 168
         height: 136
       alignment: 9
@@ -433,8 +433,8 @@ TextureImporter:
       name: Mountain_15_Scree
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
+        x: 140
+        y: 76
         width: 152
         height: 88
       alignment: 9
@@ -454,8 +454,8 @@ TextureImporter:
       name: Mountain_16_MeadowCushion
       rect:
         serializedVersion: 2
-        x: 480
-        y: 0
+        x: 544
+        y: 28
         width: 96
         height: 72
       alignment: 9
@@ -467,6 +467,132 @@ TextureImporter:
       bones: []
       spriteID: 50be2fce66ea2de40bbea7ff498f605e
       internalID: -2032588325
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mountain_17_WhiteFlowerSprig
+      rect:
+        serializedVersion: 2
+        x: 308
+        y: 264
+        width: 44
+        height: 44
+      alignment: 9
+      pivot: {x: 0.5, y: 0.090909091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f0d86a46e5255d8a85609e027368c742
+      internalID: 21320000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mountain_18_MeadowReeds
+      rect:
+        serializedVersion: 2
+        x: 684
+        y: 120
+        width: 52
+        height: 92
+      alignment: 9
+      pivot: {x: 0.5, y: 0.043478261}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4946699275a95f1da1bb01836147be62
+      internalID: 21320002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mountain_19_LowFlowerShrub
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 8
+        width: 80
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.066666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1a93f5eff7a05bae83f360e8b0b043eb
+      internalID: 21320004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mountain_20_MeadowStones
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 8
+        width: 88
+        height: 44
+      alignment: 9
+      pivot: {x: 0.5, y: 0.090909091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eedad793dfa15214aabff4704cc33bd2
+      internalID: 21320006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mountain_21_ShortStonePillar
+      rect:
+        serializedVersion: 2
+        x: 684
+        y: 28
+        width: 52
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.047619048}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d21d85168c24560db0d48b06ebabe987
+      internalID: 21320008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mountain_22_PurpleFlowerTuft
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 16
+        width: 60
+        height: 52
+      alignment: 9
+      pivot: {x: 0.5, y: 0.076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ffde1477ffa5530592d9a2ef5aa781fb
+      internalID: 21320010
       vertices: []
       indices: 
       edges: []
@@ -498,6 +624,12 @@ TextureImporter:
       Mountain_14_HangingOverhang: 508696236
       Mountain_15_Scree: 418053117
       Mountain_16_MeadowCushion: -2032588325
+      Mountain_17_WhiteFlowerSprig: 21320000
+      Mountain_18_MeadowReeds: 21320002
+      Mountain_19_LowFlowerShrub: 21320004
+      Mountain_20_MeadowStones: 21320006
+      Mountain_21_ShortStonePillar: 21320008
+      Mountain_22_PurpleFlowerTuft: 21320010
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

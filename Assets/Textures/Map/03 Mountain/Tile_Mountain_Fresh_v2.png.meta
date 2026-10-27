@@ -140,7 +140,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 4
-        y: 220
+        y: 128
         width: 16
         height: 16
       alignment: 0
@@ -161,7 +161,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 24
-        y: 220
+        y: 128
         width: 16
         height: 16
       alignment: 0
@@ -182,7 +182,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 44
-        y: 220
+        y: 128
         width: 16
         height: 16
       alignment: 0
@@ -203,7 +203,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 4
-        y: 200
+        y: 108
         width: 16
         height: 16
       alignment: 0
@@ -224,7 +224,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 24
-        y: 200
+        y: 108
         width: 16
         height: 16
       alignment: 0
@@ -245,7 +245,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 44
-        y: 200
+        y: 108
         width: 16
         height: 16
       alignment: 0
@@ -266,7 +266,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 4
-        y: 180
+        y: 88
         width: 16
         height: 16
       alignment: 0
@@ -287,7 +287,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 24
-        y: 180
+        y: 88
         width: 16
         height: 16
       alignment: 0
@@ -308,7 +308,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 44
-        y: 180
+        y: 88
         width: 16
         height: 16
       alignment: 0
@@ -325,11 +325,389 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
+      name: meadow_top_B
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 128
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d13be7f42a3d55d39c00b1b3f3584322
+      internalID: 21300150
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: meadow_center_B
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 108
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a8d38f39bbd35a2280ad0ee46f66ab3b
+      internalID: 21300154
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: meadow_slope_45_up
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 64
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 63f7bf17c08f5712967593a7d577f229
+      internalID: 21300054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: meadow_slope_45_up_B
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 24
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 97c28e59d9985679a6577a754f14b867
+      internalID: 21310000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: meadow_slope_fill_up
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 64
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c7b6cfd6f6ee5b30abbb7d89857a9801
+      internalID: 21300058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: meadow_slope_fill_up_B
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 24
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7a1634ceca985f41b7f23ced19fd8733
+      internalID: 21310002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: meadow_slope_45_down
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 64
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: db837950c9c959a4a1b4c9756eb67a30
+      internalID: 21300060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: meadow_slope_45_down_B
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 24
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 939b282e60b95b3fa0290b72837bcdde
+      internalID: 21310004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: meadow_slope_fill_down
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 64
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 38c66727cfc35755ac1b1cb3c371f678
+      internalID: 21300062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: meadow_slope_fill_down_B
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 24
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 76c17b7e5ac256aa8d79fb66a99e007b
+      internalID: 21310006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: meadow_slope_26_up_0
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 44
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 504ca7208d765a7c8c270e0b0e95879d
+      internalID: 21300066
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: meadow_slope_26_up_0_B
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 4
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e9a8a9beaf765342a46715d7324184c8
+      internalID: 21310008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: meadow_slope_26_up_1
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 44
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4ad28409aee35b0384e047a99ed70426
+      internalID: 21300068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: meadow_slope_26_up_1_B
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 4
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 53d4b8776af8557888eb7717a60a6760
+      internalID: 21310010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: meadow_slope_26_down_0
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 44
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: af8c89bfe50750e4ba6adf080e542784
+      internalID: 21300070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: meadow_slope_26_down_0_B
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 4
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f9cd704b36c35b389c139e36b71da77c
+      internalID: 21310012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: meadow_slope_26_down_1
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 44
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6938611e1dc253f0ab30c49774b699f5
+      internalID: 21300072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: meadow_slope_26_down_1_B
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 4
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a4ccb9584b4652819976d4c8a91b4ddf
+      internalID: 21310014
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
       name: granite_top_left
       rect:
         serializedVersion: 2
-        x: 68
-        y: 220
+        x: 84
+        y: 128
         width: 16
         height: 16
       alignment: 0
@@ -349,8 +727,8 @@ TextureImporter:
       name: granite_top
       rect:
         serializedVersion: 2
-        x: 88
-        y: 220
+        x: 104
+        y: 128
         width: 16
         height: 16
       alignment: 0
@@ -370,8 +748,8 @@ TextureImporter:
       name: granite_top_right
       rect:
         serializedVersion: 2
-        x: 108
-        y: 220
+        x: 124
+        y: 128
         width: 16
         height: 16
       alignment: 0
@@ -391,8 +769,8 @@ TextureImporter:
       name: granite_left
       rect:
         serializedVersion: 2
-        x: 68
-        y: 200
+        x: 84
+        y: 108
         width: 16
         height: 16
       alignment: 0
@@ -412,8 +790,8 @@ TextureImporter:
       name: granite_center
       rect:
         serializedVersion: 2
-        x: 88
-        y: 200
+        x: 104
+        y: 108
         width: 16
         height: 16
       alignment: 0
@@ -433,8 +811,8 @@ TextureImporter:
       name: granite_right
       rect:
         serializedVersion: 2
-        x: 108
-        y: 200
+        x: 124
+        y: 108
         width: 16
         height: 16
       alignment: 0
@@ -454,8 +832,8 @@ TextureImporter:
       name: granite_bottom_left
       rect:
         serializedVersion: 2
-        x: 68
-        y: 180
+        x: 84
+        y: 88
         width: 16
         height: 16
       alignment: 0
@@ -475,8 +853,8 @@ TextureImporter:
       name: granite_bottom
       rect:
         serializedVersion: 2
-        x: 88
-        y: 180
+        x: 104
+        y: 88
         width: 16
         height: 16
       alignment: 0
@@ -496,8 +874,8 @@ TextureImporter:
       name: granite_bottom_right
       rect:
         serializedVersion: 2
-        x: 108
-        y: 180
+        x: 124
+        y: 88
         width: 16
         height: 16
       alignment: 0
@@ -514,11 +892,53 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
+      name: granite_top_B
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 128
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5e9032bc60c95125956c93df542de6a7
+      internalID: 21300158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: granite_center_B
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 108
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b96ade84a1765ea3bf6c18997e939c8c
+      internalID: 21300162
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
       name: scree_top_left
       rect:
         serializedVersion: 2
-        x: 132
-        y: 220
+        x: 164
+        y: 128
         width: 16
         height: 16
       alignment: 0
@@ -538,8 +958,8 @@ TextureImporter:
       name: scree_top
       rect:
         serializedVersion: 2
-        x: 152
-        y: 220
+        x: 184
+        y: 128
         width: 16
         height: 16
       alignment: 0
@@ -559,8 +979,8 @@ TextureImporter:
       name: scree_top_right
       rect:
         serializedVersion: 2
-        x: 172
-        y: 220
+        x: 204
+        y: 128
         width: 16
         height: 16
       alignment: 0
@@ -580,8 +1000,8 @@ TextureImporter:
       name: scree_left
       rect:
         serializedVersion: 2
-        x: 132
-        y: 200
+        x: 164
+        y: 108
         width: 16
         height: 16
       alignment: 0
@@ -601,8 +1021,8 @@ TextureImporter:
       name: scree_center
       rect:
         serializedVersion: 2
-        x: 152
-        y: 200
+        x: 184
+        y: 108
         width: 16
         height: 16
       alignment: 0
@@ -622,8 +1042,8 @@ TextureImporter:
       name: scree_right
       rect:
         serializedVersion: 2
-        x: 172
-        y: 200
+        x: 204
+        y: 108
         width: 16
         height: 16
       alignment: 0
@@ -643,8 +1063,8 @@ TextureImporter:
       name: scree_bottom_left
       rect:
         serializedVersion: 2
-        x: 132
-        y: 180
+        x: 164
+        y: 88
         width: 16
         height: 16
       alignment: 0
@@ -664,8 +1084,8 @@ TextureImporter:
       name: scree_bottom
       rect:
         serializedVersion: 2
-        x: 152
-        y: 180
+        x: 184
+        y: 88
         width: 16
         height: 16
       alignment: 0
@@ -685,8 +1105,8 @@ TextureImporter:
       name: scree_bottom_right
       rect:
         serializedVersion: 2
-        x: 172
-        y: 180
+        x: 204
+        y: 88
         width: 16
         height: 16
       alignment: 0
@@ -703,11 +1123,11 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: meadow_steep_up_1_0
+      name: scree_top_B
       rect:
         serializedVersion: 2
-        x: 20
-        y: 156
+        x: 224
+        y: 128
         width: 16
         height: 16
       alignment: 0
@@ -717,18 +1137,18 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 63f7bf17c08f5712967593a7d577f229
-      internalID: 21300054
+      spriteID: 731089e12316590b92c87567641bc36b
+      internalID: 21300166
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: meadow_steep_up_0_1
+      name: scree_center_B
       rect:
         serializedVersion: 2
-        x: 4
-        y: 140
+        x: 224
+        y: 108
         width: 16
         height: 16
       alignment: 0
@@ -738,186 +1158,18 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: e0b7d649bf93561c9cdf9820fc929d73
-      internalID: 21300056
+      spriteID: a53899a85a5f50a580711a6ca616c411
+      internalID: 21300170
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: meadow_steep_up_1_1
+      name: scree_slope_45_up
       rect:
         serializedVersion: 2
-        x: 20
-        y: 140
-        width: 16
-        height: 16
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c7b6cfd6f6ee5b30abbb7d89857a9801
-      internalID: 21300058
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: meadow_steep_down_0_0
-      rect:
-        serializedVersion: 2
-        x: 40
-        y: 156
-        width: 16
-        height: 16
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: db837950c9c959a4a1b4c9756eb67a30
-      internalID: 21300060
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: meadow_steep_down_0_1
-      rect:
-        serializedVersion: 2
-        x: 40
-        y: 140
-        width: 16
-        height: 16
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 38c66727cfc35755ac1b1cb3c371f678
-      internalID: 21300062
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: meadow_steep_down_1_1
-      rect:
-        serializedVersion: 2
-        x: 56
-        y: 140
-        width: 16
-        height: 16
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d6fcdcd09d465ac780cfb1b7e267d176
-      internalID: 21300064
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: meadow_shallow_up_0_0
-      rect:
-        serializedVersion: 2
-        x: 76
-        y: 156
-        width: 16
-        height: 16
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 504ca7208d765a7c8c270e0b0e95879d
-      internalID: 21300066
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: meadow_shallow_up_1_0
-      rect:
-        serializedVersion: 2
-        x: 92
-        y: 156
-        width: 16
-        height: 16
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 4ad28409aee35b0384e047a99ed70426
-      internalID: 21300068
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: meadow_shallow_down_0_0
-      rect:
-        serializedVersion: 2
-        x: 112
-        y: 156
-        width: 16
-        height: 16
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: af8c89bfe50750e4ba6adf080e542784
-      internalID: 21300070
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: meadow_shallow_down_1_0
-      rect:
-        serializedVersion: 2
-        x: 128
-        y: 156
-        width: 16
-        height: 16
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 6938611e1dc253f0ab30c49774b699f5
-      internalID: 21300072
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: scree_steep_up_1_0
-      rect:
-        serializedVersion: 2
-        x: 20
-        y: 120
+        x: 164
+        y: 64
         width: 16
         height: 16
       alignment: 0
@@ -934,11 +1186,11 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: scree_steep_up_0_1
+      name: scree_slope_45_up_B
       rect:
         serializedVersion: 2
-        x: 4
-        y: 104
+        x: 164
+        y: 24
         width: 16
         height: 16
       alignment: 0
@@ -948,18 +1200,18 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 7f4656429a675c169ab943cce8699cca
-      internalID: 21300076
+      spriteID: 1de59eaaa35f59358f8b109abddbefc8
+      internalID: 21310016
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: scree_steep_up_1_1
+      name: scree_slope_fill_up
       rect:
         serializedVersion: 2
-        x: 20
-        y: 104
+        x: 184
+        y: 64
         width: 16
         height: 16
       alignment: 0
@@ -976,11 +1228,32 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: scree_steep_down_0_0
+      name: scree_slope_fill_up_B
       rect:
         serializedVersion: 2
-        x: 40
-        y: 120
+        x: 184
+        y: 24
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d96862188655577fbc659b21f9bb8f54
+      internalID: 21310018
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: scree_slope_45_down
+      rect:
+        serializedVersion: 2
+        x: 204
+        y: 64
         width: 16
         height: 16
       alignment: 0
@@ -997,11 +1270,32 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: scree_steep_down_0_1
+      name: scree_slope_45_down_B
       rect:
         serializedVersion: 2
-        x: 40
-        y: 104
+        x: 204
+        y: 24
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 25ab508bfe975f22b8ebcde40af552f1
+      internalID: 21310020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: scree_slope_fill_down
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 64
         width: 16
         height: 16
       alignment: 0
@@ -1018,11 +1312,11 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: scree_steep_down_1_1
+      name: scree_slope_fill_down_B
       rect:
         serializedVersion: 2
-        x: 56
-        y: 104
+        x: 224
+        y: 24
         width: 16
         height: 16
       alignment: 0
@@ -1032,18 +1326,18 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 47272e9760225314b0c06d40666e8420
-      internalID: 21300084
+      spriteID: 07e53e23128e546b8fb8d20915b9c062
+      internalID: 21310022
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: scree_shallow_up_0_0
+      name: scree_slope_26_up_0
       rect:
         serializedVersion: 2
-        x: 76
-        y: 120
+        x: 164
+        y: 44
         width: 16
         height: 16
       alignment: 0
@@ -1060,11 +1354,32 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: scree_shallow_up_1_0
+      name: scree_slope_26_up_0_B
       rect:
         serializedVersion: 2
-        x: 92
-        y: 120
+        x: 164
+        y: 4
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 68f07f0cb8c45e3694802c8b80b73f21
+      internalID: 21310024
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: scree_slope_26_up_1
+      rect:
+        serializedVersion: 2
+        x: 184
+        y: 44
         width: 16
         height: 16
       alignment: 0
@@ -1081,11 +1396,32 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: scree_shallow_down_0_0
+      name: scree_slope_26_up_1_B
       rect:
         serializedVersion: 2
-        x: 112
-        y: 120
+        x: 184
+        y: 4
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 45e889e00eef5c7b9c6fb49fa428ea05
+      internalID: 21310026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: scree_slope_26_down_0
+      rect:
+        serializedVersion: 2
+        x: 204
+        y: 44
         width: 16
         height: 16
       alignment: 0
@@ -1102,11 +1438,32 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: scree_shallow_down_1_0
+      name: scree_slope_26_down_0_B
       rect:
         serializedVersion: 2
-        x: 128
-        y: 120
+        x: 204
+        y: 4
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 402e1de929455bfa8bdab519e0a8f697
+      internalID: 21310028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: scree_slope_26_down_1
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 44
         width: 16
         height: 16
       alignment: 0
@@ -1123,11 +1480,11 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: meadow_inner_top_left
+      name: scree_slope_26_down_1_B
       rect:
         serializedVersion: 2
-        x: 4
-        y: 84
+        x: 224
+        y: 4
         width: 16
         height: 16
       alignment: 0
@@ -1137,155 +1494,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: cd1c93399d765a99af0468192275ffbd
-      internalID: 21300094
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: meadow_inner_top_right
-      rect:
-        serializedVersion: 2
-        x: 24
-        y: 84
-        width: 16
-        height: 16
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: ddea12bd60845292a61449ac40a5d8c3
-      internalID: 21300096
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: meadow_inner_bottom_left
-      rect:
-        serializedVersion: 2
-        x: 44
-        y: 84
-        width: 16
-        height: 16
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1436985703c05bba85ae05f7a04bcf86
-      internalID: 21300098
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: meadow_inner_bottom_right
-      rect:
-        serializedVersion: 2
-        x: 64
-        y: 84
-        width: 16
-        height: 16
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c68167b81e9b5f6baacde833a988dbb7
-      internalID: 21300100
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: granite_inner_top_left
-      rect:
-        serializedVersion: 2
-        x: 84
-        y: 84
-        width: 16
-        height: 16
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 38c44f2ce9ee5eaea9bada1a09b655c7
-      internalID: 21300102
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: granite_inner_top_right
-      rect:
-        serializedVersion: 2
-        x: 104
-        y: 84
-        width: 16
-        height: 16
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f1eabb0272b75a17933be77a48dae334
-      internalID: 21300104
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: granite_inner_bottom_left
-      rect:
-        serializedVersion: 2
-        x: 124
-        y: 84
-        width: 16
-        height: 16
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 21064810127a5ee5be0774c68fa72510
-      internalID: 21300106
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: granite_inner_bottom_right
-      rect:
-        serializedVersion: 2
-        x: 144
-        y: 84
-        width: 16
-        height: 16
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c0a770c17cd25fdfa680fb66bf619ad1
-      internalID: 21300108
+      spriteID: 4d3a73626a445c92b18c4c4b7cb64af3
+      internalID: 21310030
       vertices: []
       indices: 
       edges: []
@@ -1294,8 +1504,8 @@ TextureImporter:
       name: water_surface_A
       rect:
         serializedVersion: 2
-        x: 4
-        y: 60
+        x: 84
+        y: 64
         width: 16
         height: 16
       alignment: 0
@@ -1315,8 +1525,8 @@ TextureImporter:
       name: water_surface_B
       rect:
         serializedVersion: 2
-        x: 24
-        y: 60
+        x: 104
+        y: 64
         width: 16
         height: 16
       alignment: 0
@@ -1336,8 +1546,8 @@ TextureImporter:
       name: water_body_A
       rect:
         serializedVersion: 2
-        x: 4
-        y: 40
+        x: 84
+        y: 44
         width: 16
         height: 16
       alignment: 0
@@ -1357,8 +1567,8 @@ TextureImporter:
       name: water_body_B
       rect:
         serializedVersion: 2
-        x: 24
-        y: 40
+        x: 104
+        y: 44
         width: 16
         height: 16
       alignment: 0
@@ -1378,8 +1588,8 @@ TextureImporter:
       name: water_depth_transition
       rect:
         serializedVersion: 2
-        x: 44
-        y: 40
+        x: 144
+        y: 44
         width: 16
         height: 16
       alignment: 0
@@ -1395,573 +1605,6 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
-    - serializedVersion: 2
-      name: pillar_0
-      rect:
-        serializedVersion: 2
-        x: 196
-        y: 188
-        width: 32
-        height: 48
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e601f0ca842f53c79ee35178bd616a85
-      internalID: 21300120
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: flowers_0
-      rect:
-        serializedVersion: 2
-        x: 232
-        y: 220
-        width: 16
-        height: 16
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 62b8571d74ac50faa8cccf86e5775c54
-      internalID: 21300122
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: grass_0
-      rect:
-        serializedVersion: 2
-        x: 232
-        y: 184
-        width: 16
-        height: 32
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 461cc77e3d535856b4f50151cc9497ac
-      internalID: 21300124
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: bush_0
-      rect:
-        serializedVersion: 2
-        x: 164
-        y: 140
-        width: 32
-        height: 32
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 59bc9bc8943550658cfdf2fd0a90d9a3
-      internalID: 21300126
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: grass_1
-      rect:
-        serializedVersion: 2
-        x: 200
-        y: 124
-        width: 32
-        height: 48
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 5c39f1b058715724aa38795849db5190
-      internalID: 21300128
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: pillar_1
-      rect:
-        serializedVersion: 2
-        x: 236
-        y: 124
-        width: 16
-        height: 48
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a786f9ac17115e28abc480493f7eb64a
-      internalID: 21300130
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: rock_0
-      rect:
-        serializedVersion: 2
-        x: 164
-        y: 104
-        width: 32
-        height: 32
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b7bf68fb1f5a5f518484c8fe6fc361b2
-      internalID: 21300132
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: flowers_1
-      rect:
-        serializedVersion: 2
-        x: 164
-        y: 68
-        width: 32
-        height: 32
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 02b8ab25897859f08e461f7142312262
-      internalID: 21300134
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: rock_1
-      rect:
-        serializedVersion: 2
-        x: 200
-        y: 104
-        width: 32
-        height: 16
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f230c166008750d1af9b41ecb8bb7710
-      internalID: 21300136
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: flowers_2
-      rect:
-        serializedVersion: 2
-        x: 200
-        y: 68
-        width: 48
-        height: 32
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 50a79852877d5b7ba11baaaaacf43e09
-      internalID: 21300138
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: grass_2
-      rect:
-        serializedVersion: 2
-        x: 84
-        y: 28
-        width: 32
-        height: 48
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 699a3a4548215907877534d7d775fa2d
-      internalID: 21300140
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: bush_1
-      rect:
-        serializedVersion: 2
-        x: 120
-        y: 28
-        width: 32
-        height: 32
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 5ecf78f1441158f7b5877cc42f267b8b
-      internalID: 21300142
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: rock_2
-      rect:
-        serializedVersion: 2
-        x: 156
-        y: 28
-        width: 32
-        height: 32
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1fc490d34b4d563faf3021f056f96324
-      internalID: 21300144
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: pillar_2
-      rect:
-        serializedVersion: 2
-        x: 192
-        y: 32
-        width: 32
-        height: 32
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: cb87613c68d25b05a234716decfa9105
-      internalID: 21300146
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: flowers_3
-      rect:
-        serializedVersion: 2
-        x: 228
-        y: 44
-        width: 16
-        height: 16
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 44f2958c541d57b78797a836a6f31003
-      internalID: 21300148
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: meadow_top_variant_0
-      rect:
-        serializedVersion: 2
-        x: 4
-        y: 8
-        width: 16
-        height: 16
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d13be7f42a3d55d39c00b1b3f3584322
-      internalID: 21300150
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: meadow_top_variant_1
-      rect:
-        serializedVersion: 2
-        x: 24
-        y: 8
-        width: 16
-        height: 16
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: f4f813ff36a85dfc966bb5bd5e430d75
-      internalID: 21300152
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: meadow_center_variant_0
-      rect:
-        serializedVersion: 2
-        x: 44
-        y: 8
-        width: 16
-        height: 16
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a8d38f39bbd35a2280ad0ee46f66ab3b
-      internalID: 21300154
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: meadow_center_variant_1
-      rect:
-        serializedVersion: 2
-        x: 64
-        y: 8
-        width: 16
-        height: 16
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 92fcf72d3af0519cbc1f197f170eec79
-      internalID: 21300156
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: granite_top_variant_0
-      rect:
-        serializedVersion: 2
-        x: 84
-        y: 8
-        width: 16
-        height: 16
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 5e9032bc60c95125956c93df542de6a7
-      internalID: 21300158
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: granite_top_variant_1
-      rect:
-        serializedVersion: 2
-        x: 104
-        y: 8
-        width: 16
-        height: 16
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 96f80c07e3c858c9a1dd5629b36bc59b
-      internalID: 21300160
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: granite_center_variant_0
-      rect:
-        serializedVersion: 2
-        x: 124
-        y: 8
-        width: 16
-        height: 16
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b96ade84a1765ea3bf6c18997e939c8c
-      internalID: 21300162
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: granite_center_variant_1
-      rect:
-        serializedVersion: 2
-        x: 144
-        y: 8
-        width: 16
-        height: 16
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 41b9a47aad235dbebf7f374c9f2d9910
-      internalID: 21300164
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: scree_top_variant_0
-      rect:
-        serializedVersion: 2
-        x: 164
-        y: 8
-        width: 16
-        height: 16
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 731089e12316590b92c87567641bc36b
-      internalID: 21300166
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: scree_top_variant_1
-      rect:
-        serializedVersion: 2
-        x: 184
-        y: 8
-        width: 16
-        height: 16
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: e37ddf8c5ddb5f3dae1f7809f480df0f
-      internalID: 21300168
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: scree_center_variant_0
-      rect:
-        serializedVersion: 2
-        x: 204
-        y: 8
-        width: 16
-        height: 16
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a53899a85a5f50a580711a6ca616c411
-      internalID: 21300170
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: scree_center_variant_1
-      rect:
-        serializedVersion: 2
-        x: 224
-        y: 8
-        width: 16
-        height: 16
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 91b1e25676dc5d5aa9d23f7c79eb0403
-      internalID: 21300172
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
     outline: []
     physicsShape: []
     bones: []
@@ -1973,88 +1616,71 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     nameFileIdTable:
-      bush_0: 21300126
-      bush_1: 21300142
-      flowers_0: 21300122
-      flowers_1: 21300134
-      flowers_2: 21300138
-      flowers_3: 21300148
       granite_bottom: 21300032
       granite_bottom_left: 21300030
       granite_bottom_right: 21300034
       granite_center: 21300026
-      granite_center_variant_0: 21300162
-      granite_center_variant_1: 21300164
-      granite_inner_bottom_left: 21300106
-      granite_inner_bottom_right: 21300108
-      granite_inner_top_left: 21300102
-      granite_inner_top_right: 21300104
+      granite_center_B: 21300162
       granite_left: 21300024
       granite_right: 21300028
       granite_top: 21300020
+      granite_top_B: 21300158
       granite_top_left: 21300018
       granite_top_right: 21300022
-      granite_top_variant_0: 21300158
-      granite_top_variant_1: 21300160
-      grass_0: 21300124
-      grass_1: 21300128
-      grass_2: 21300140
       meadow_bottom: 21300014
       meadow_bottom_left: 21300012
       meadow_bottom_right: 21300016
       meadow_center: 21300008
-      meadow_center_variant_0: 21300154
-      meadow_center_variant_1: 21300156
-      meadow_inner_bottom_left: 21300098
-      meadow_inner_bottom_right: 21300100
-      meadow_inner_top_left: 21300094
-      meadow_inner_top_right: 21300096
+      meadow_center_B: 21300154
       meadow_left: 21300006
       meadow_right: 21300010
-      meadow_shallow_down_0_0: 21300070
-      meadow_shallow_down_1_0: 21300072
-      meadow_shallow_up_0_0: 21300066
-      meadow_shallow_up_1_0: 21300068
-      meadow_steep_down_0_0: 21300060
-      meadow_steep_down_0_1: 21300062
-      meadow_steep_down_1_1: 21300064
-      meadow_steep_up_0_1: 21300056
-      meadow_steep_up_1_0: 21300054
-      meadow_steep_up_1_1: 21300058
+      meadow_slope_26_down_0: 21300070
+      meadow_slope_26_down_0_B: 21310012
+      meadow_slope_26_down_1: 21300072
+      meadow_slope_26_down_1_B: 21310014
+      meadow_slope_26_up_0: 21300066
+      meadow_slope_26_up_0_B: 21310008
+      meadow_slope_26_up_1: 21300068
+      meadow_slope_26_up_1_B: 21310010
+      meadow_slope_45_down: 21300060
+      meadow_slope_45_down_B: 21310004
+      meadow_slope_45_up: 21300054
+      meadow_slope_45_up_B: 21310000
+      meadow_slope_fill_down: 21300062
+      meadow_slope_fill_down_B: 21310006
+      meadow_slope_fill_up: 21300058
+      meadow_slope_fill_up_B: 21310002
       meadow_top: 21300002
+      meadow_top_B: 21300150
       meadow_top_left: 21300000
       meadow_top_right: 21300004
-      meadow_top_variant_0: 21300150
-      meadow_top_variant_1: 21300152
-      pillar_0: 21300120
-      pillar_1: 21300130
-      pillar_2: 21300146
-      rock_0: 21300132
-      rock_1: 21300136
-      rock_2: 21300144
       scree_bottom: 21300050
       scree_bottom_left: 21300048
       scree_bottom_right: 21300052
       scree_center: 21300044
-      scree_center_variant_0: 21300170
-      scree_center_variant_1: 21300172
+      scree_center_B: 21300170
       scree_left: 21300042
       scree_right: 21300046
-      scree_shallow_down_0_0: 21300090
-      scree_shallow_down_1_0: 21300092
-      scree_shallow_up_0_0: 21300086
-      scree_shallow_up_1_0: 21300088
-      scree_steep_down_0_0: 21300080
-      scree_steep_down_0_1: 21300082
-      scree_steep_down_1_1: 21300084
-      scree_steep_up_0_1: 21300076
-      scree_steep_up_1_0: 21300074
-      scree_steep_up_1_1: 21300078
+      scree_slope_26_down_0: 21300090
+      scree_slope_26_down_0_B: 21310028
+      scree_slope_26_down_1: 21300092
+      scree_slope_26_down_1_B: 21310030
+      scree_slope_26_up_0: 21300086
+      scree_slope_26_up_0_B: 21310024
+      scree_slope_26_up_1: 21300088
+      scree_slope_26_up_1_B: 21310026
+      scree_slope_45_down: 21300080
+      scree_slope_45_down_B: 21310020
+      scree_slope_45_up: 21300074
+      scree_slope_45_up_B: 21310016
+      scree_slope_fill_down: 21300082
+      scree_slope_fill_down_B: 21310022
+      scree_slope_fill_up: 21300078
+      scree_slope_fill_up_B: 21310018
       scree_top: 21300038
+      scree_top_B: 21300166
       scree_top_left: 21300036
       scree_top_right: 21300040
-      scree_top_variant_0: 21300166
-      scree_top_variant_1: 21300168
       water_body_A: 21300114
       water_body_B: 21300116
       water_depth_transition: 21300118

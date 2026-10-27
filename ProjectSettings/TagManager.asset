@@ -53,11 +53,17 @@ TagManager:
   - name: Background
     uniqueID: 2591071423
     locked: 0
-  - name: BackgroundProp
+  - name: EnvAtlas
     uniqueID: 1570116133
     locked: 0
-  - name: EnvironmentTile
+  - name: EnvTiles
     uniqueID: 2110361031
+    locked: 0
+  - name: FrontEnvAtlas
+    uniqueID: 2036160679
+    locked: 0
+  - name: FrontEnvTiles
+    uniqueID: 2130866531
     locked: 0
   - name: Vpet
     uniqueID: 3151657849
@@ -65,7 +71,7 @@ TagManager:
   - name: Enemy
     uniqueID: 1798788945
     locked: 0
-  - name: Item
+  - name: Prop
     uniqueID: 714612405
     locked: 0
   - name: Water

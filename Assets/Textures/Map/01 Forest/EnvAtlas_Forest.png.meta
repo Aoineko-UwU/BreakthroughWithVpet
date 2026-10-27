@@ -139,8 +139,8 @@ TextureImporter:
       name: Forest_01_RootTree
       rect:
         serializedVersion: 2
-        x: 0
-        y: 192
+        x: 316
+        y: 176
         width: 200
         height: 220
       alignment: 9
@@ -160,8 +160,8 @@ TextureImporter:
       name: Forest_02_RootCottage
       rect:
         serializedVersion: 2
-        x: 408
-        y: 192
+        x: 8
+        y: 180
         width: 248
         height: 204
       alignment: 9
@@ -181,8 +181,8 @@ TextureImporter:
       name: Forest_03_MossBoulder
       rect:
         serializedVersion: 2
-        x: 104
-        y: 72
+        x: 8
+        y: 68
         width: 136
         height: 104
       alignment: 9
@@ -202,8 +202,8 @@ TextureImporter:
       name: Forest_04_Fern
       rect:
         serializedVersion: 2
-        x: 224
-        y: 0
+        x: 636
+        y: 24
         width: 88
         height: 68
       alignment: 9
@@ -223,8 +223,8 @@ TextureImporter:
       name: Forest_05_Sapling
       rect:
         serializedVersion: 2
-        x: 0
-        y: 72
+        x: 524
+        y: 52
         width: 104
         height: 120
       alignment: 9
@@ -244,8 +244,8 @@ TextureImporter:
       name: Forest_06_HollowStump
       rect:
         serializedVersion: 2
-        x: 240
-        y: 72
+        x: 152
+        y: 80
         width: 104
         height: 92
       alignment: 9
@@ -265,8 +265,8 @@ TextureImporter:
       name: Forest_07_Mushrooms
       rect:
         serializedVersion: 2
-        x: 312
-        y: 0
+        x: 656
+        y: 500
         width: 76
         height: 56
       alignment: 9
@@ -286,8 +286,8 @@ TextureImporter:
       name: Forest_08_HollowLog
       rect:
         serializedVersion: 2
-        x: 480
-        y: 72
+        x: 264
+        y: 88
         width: 136
         height: 80
       alignment: 9
@@ -307,8 +307,8 @@ TextureImporter:
       name: Forest_09_Shrub
       rect:
         serializedVersion: 2
-        x: 344
-        y: 72
+        x: 544
+        y: 404
         width: 136
         height: 88
       alignment: 9
@@ -328,8 +328,8 @@ TextureImporter:
       name: Forest_10_WoodCrate
       rect:
         serializedVersion: 2
-        x: 136
-        y: 0
+        x: 636
+        y: 100
         width: 88
         height: 72
       alignment: 9
@@ -349,8 +349,8 @@ TextureImporter:
       name: Forest_11_BrambleTrap
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
+        x: 264
+        y: 8
         width: 136
         height: 72
       alignment: 9
@@ -370,8 +370,8 @@ TextureImporter:
       name: Forest_12_HangingRoots
       rect:
         serializedVersion: 2
-        x: 512
-        y: 412
+        x: 544
+        y: 500
         width: 104
         height: 128
       alignment: 9
@@ -391,8 +391,8 @@ TextureImporter:
       name: Forest_13_Birch
       rect:
         serializedVersion: 2
-        x: 152
-        y: 412
+        x: 168
+        y: 392
         width: 140
         height: 236
       alignment: 9
@@ -412,8 +412,8 @@ TextureImporter:
       name: Forest_14_Willow
       rect:
         serializedVersion: 2
-        x: 200
-        y: 192
+        x: 524
+        y: 180
         width: 208
         height: 216
       alignment: 9
@@ -433,8 +433,8 @@ TextureImporter:
       name: Forest_15_Fir
       rect:
         serializedVersion: 2
-        x: 0
-        y: 412
+        x: 8
+        y: 392
         width: 152
         height: 236
       alignment: 9
@@ -454,8 +454,8 @@ TextureImporter:
       name: Forest_16_HollowOldOak
       rect:
         serializedVersion: 2
-        x: 292
-        y: 412
+        x: 316
+        y: 404
         width: 220
         height: 224
       alignment: 9
@@ -467,6 +467,132 @@ TextureImporter:
       bones: []
       spriteID: 3a5b49122a9044e44818e420456205e3
       internalID: 415780917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Forest_17_AmberMushroom
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 16
+        width: 40
+        height: 44
+      alignment: 9
+      pivot: {x: 0.5, y: 0.090909091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 29f905cc7cb454c6b5e67baacddea8a2
+      internalID: 21320000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Forest_18_ThreeMushrooms
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 12
+        width: 68
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.066666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 93f28adb4a8350c9838301821959e86c
+      internalID: 21320002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Forest_19_BracedCrate
+      rect:
+        serializedVersion: 2
+        x: 656
+        y: 564
+        width: 72
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.062500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c209a1bb58915170a0b9166c5b803e60
+      internalID: 21320004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Forest_20_LowFern
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 112
+        width: 80
+        height: 56
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428571}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5f176af49ed75821a3b7f99bdd22d851
+      internalID: 21320006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Forest_21_CutStump
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 52
+        width: 80
+        height: 52
+      alignment: 9
+      pivot: {x: 0.5, y: 0.076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 882af574e2ba50cf944e2e2d2c5aab62
+      internalID: 21320008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Forest_22_MossPebbles
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 16
+        width: 88
+        height: 44
+      alignment: 9
+      pivot: {x: 0.5, y: 0.090909091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a3b8dd1e351456c7a0b7b86997db8620
+      internalID: 21320010
       vertices: []
       indices: 
       edges: []
@@ -498,6 +624,12 @@ TextureImporter:
       Forest_14_Willow: -1898946812
       Forest_15_Fir: -328003606
       Forest_16_HollowOldOak: 415780917
+      Forest_17_AmberMushroom: 21320000
+      Forest_18_ThreeMushrooms: 21320002
+      Forest_19_BracedCrate: 21320004
+      Forest_20_LowFern: 21320006
+      Forest_21_CutStump: 21320008
+      Forest_22_MossPebbles: 21320010
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
