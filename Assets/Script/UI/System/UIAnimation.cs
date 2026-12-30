@@ -83,6 +83,16 @@ public sealed class UIAnimation : MonoBehaviour
         Kill();
     }
 
+    /// <summary>先关闭射线再同步重置按钮，防止过渡途中短暂闪出悬停底图。</summary>
+    private void LockInput()
+    {
+        canvasGroup.blocksRaycasts = false;
+        canvasGroup.interactable = false;
+        foreach (var item in GetComponentsInChildren<ButtonHover>(false)) item.ResetFeedback();
+        var speech = GetComponentInChildren<CampSpeech>();
+        if (speech) speech.Hide();
+    }
+
     /// <summary>准备窗口的关闭初始状态。</summary>
     internal void PrepareForOpen()
     {
@@ -91,8 +101,7 @@ public sealed class UIAnimation : MonoBehaviour
         rectTransform.anchoredPosition = GetClosedPosition(openStyle);
         rectTransform.localScale = GetClosedScale(openStyle);
         canvasGroup.alpha = openStyle == UIAnimationStyle.None ? 1f : 0f;
-        canvasGroup.interactable = false;
-        canvasGroup.blocksRaycasts = false;
+        LockInput();
     }
 
     /// <summary>
@@ -112,8 +121,7 @@ public sealed class UIAnimation : MonoBehaviour
     internal void PlayClose(Action onCompleted)
     {
         EnsureInitialized();
-        canvasGroup.interactable = false;
-        canvasGroup.blocksRaycasts = false;
+        LockInput();
         Play(closeStyle, closeDuration, closeEase, false, onCompleted);
     }
 
@@ -132,8 +140,7 @@ public sealed class UIAnimation : MonoBehaviour
     {
         EnsureInitialized();
         Kill();
-        canvasGroup.interactable = false;
-        canvasGroup.blocksRaycasts = false;
+        LockInput();
         currentSequence = DOTween.Sequence().SetUpdate(true);
         currentSequence.Join(rectTransform.DOAnchorPos(originalAnchoredPosition + Vector2.left * GetScreenWidth(), 0.32f));
         currentSequence.Join(canvasGroup.DOFade(0f, 0.32f));
@@ -147,8 +154,7 @@ public sealed class UIAnimation : MonoBehaviour
         Kill();
         rectTransform.anchoredPosition = originalAnchoredPosition + Vector2.left * GetScreenWidth();
         canvasGroup.alpha = 0f;
-        canvasGroup.interactable = false;
-        canvasGroup.blocksRaycasts = false;
+        LockInput();
         currentSequence = DOTween.Sequence().SetUpdate(true);
         currentSequence.Join(rectTransform.DOAnchorPos(originalAnchoredPosition, 0.32f));
         currentSequence.Join(canvasGroup.DOFade(1f, 0.32f));

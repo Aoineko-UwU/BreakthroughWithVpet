@@ -37,6 +37,21 @@ public sealed class ButtonHover : MonoBehaviour, IPointerEnterHandler, IPointerE
         tween = transform.DOScale(rest * amount, .12f).SetEase(Ease.OutCubic).SetUpdate(true).OnKill(() => tween = null);
     }
 
+    /// <summary>窗口退场前同步清掉选中、按下、悬停和颜色过渡。</summary>
+    public void ResetFeedback()
+    {
+        if (!button) return;
+        tween?.Kill();
+        transform.localScale = rest;
+        var events = EventSystem.current;
+        if (events && events.currentSelectedGameObject == gameObject && !events.alreadySelecting)
+            events.SetSelectedGameObject(null);
+        button.OnPointerExit(null);
+        if (events) button.OnPointerUp(new PointerEventData(events));
+        if (button.targetGraphic && button.transition == Selectable.Transition.ColorTint)
+            button.targetGraphic.CrossFadeColor(button.colors.normalColor * button.colors.colorMultiplier, 0, true, true);
+    }
+
     private void OnDisable()
     {
         tween?.Kill();

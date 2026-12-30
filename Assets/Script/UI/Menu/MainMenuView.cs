@@ -7,6 +7,8 @@ using UnityEngine.UI;
 /// <summary>布局保存在 UI_Mainmenu。这里仅处理菜单演出、输入和场景回调。</summary>
 public sealed class MainMenuView : MonoBehaviour
 {
+    [Tooltip("桌宠的营地对话框")]
+    [SerializeField] private CampSpeech speech;
     [SerializeField] private Image titleImage;
     [SerializeField] private TMP_Text versionText;
     [SerializeField] private CanvasGroup menuBarGroup;
@@ -23,6 +25,13 @@ public sealed class MainMenuView : MonoBehaviour
     private bool ready;
 
     public bool AcceptsSkyInput => ready && window.interactable && window.blocksRaycasts;
+
+    /// <summary>把角色的屏幕位置交给安全区内的对白框。</summary>
+    /// <param name="point">桌宠在当前相机中的屏幕坐标</param>
+    public void ShowPetLine(Vector2 point)
+    {
+        if (AcceptsSkyInput) speech.Show(point);
+    }
 
     private void Awake()
     {
@@ -68,6 +77,7 @@ public sealed class MainMenuView : MonoBehaviour
     public void PlayIntro()
     {
         sequence?.Kill();
+        speech.Hide();
         AllowInput(false);
         UIManager.Instance.GetComponent<UIRoot>().Transition.FadeFrom(new Color32(33, 37, 66, 255), .51f);
         titleGroup.alpha = menuBarGroup.alpha = versionText.alpha = 0;

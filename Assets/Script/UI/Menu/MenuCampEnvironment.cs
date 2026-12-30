@@ -37,7 +37,7 @@ public sealed class MenuCampEnvironment : MonoBehaviour
     private Vector2 grabOffset;
     private float grabbedNoon;
     private Vector3[] cloudOrigins;
-    private Vector3 fireOrigin, sleeperScale, tentScale, shadowScale;
+    private Vector3 fireOrigin, fireScale, sleeperScale, tentScale, shadowScale;
     private float sleepingY, tentY;
     private readonly Mote[] motes = new Mote[62];
     private struct Mote
@@ -57,6 +57,7 @@ public sealed class MenuCampEnvironment : MonoBehaviour
         cloudOrigins = new Vector3[clouds.Length];
         for (int i = 0; i < clouds.Length; i++) cloudOrigins[i] = clouds[i].transform.localPosition;
         fireOrigin = fire.transform.localPosition;
+        fireScale = fire.transform.localScale;
         petRenderer = sleeper.GetComponent<SpriteRenderer>();
         petLighting = new MaterialPropertyBlock();
         sleeperScale = sleeper.localScale;
@@ -84,7 +85,7 @@ public sealed class MenuCampEnvironment : MonoBehaviour
         GroundedScale(sleeper, sleeperScale, sleepingY, -76, scale);
         GroundedScale(tent.transform, tentScale, tentY, -76, scale);
         shadow.transform.localScale = Vector3.Scale(shadowScale, scale);
-        GroundedScale(fire.transform, Vector3.one, fireOrigin.y, -76, scale);
+        GroundedScale(fire.transform, fireScale, fireOrigin.y, -76, scale);
         lastAspect = aspect;
     }
 
@@ -105,7 +106,16 @@ public sealed class MenuCampEnvironment : MonoBehaviour
         if (departing || !menu || !menu.AcceptsSkyInput)
             dragging = false;
         else if (Input.GetMouseButtonDown(0))
-            BeginDrag(Input.mousePosition);
+        {
+            Vector2 pointer = Input.mousePosition;
+            if (GameViewport.Contains(pointer))
+            {
+                // 同一按下事件优先交给天体，睡袋的透明留白不能触发对白。
+                BeginDrag(pointer);
+                if (!dragging && HitsSleepingPet(pointer))
+                    menu.ShowPetLine(viewCamera.WorldToScreenPoint(sleeper.position));
+            }
+        }
         else if (dragging)
         {
             if (Input.GetMouseButton(0) || Input.GetMouseButtonUp(0))
@@ -144,6 +154,18 @@ public sealed class MenuCampEnvironment : MonoBehaviour
         dragging = false;
         shadow.enabled = false;
         sleeper.GetComponent<Animator>().Play("Wake", 0, 0);
+    }
+
+    /// <summary>在睡袋和头部的两个椭圆内判断点击，坐标跟随角色实际缩放。</summary>
+    /// <param name="pointer">屏幕像素位置</param>
+    /// <returns>是否命中睡姿的可见轮廓</returns>
+    private bool HitsSleepingPet(Vector2 pointer)
+    {
+        Vector2 local = ToCamp(pointer) - (Vector2)sleeper.localPosition;
+        local /= (Vector2)sleeper.localScale;
+        var blanket = (local - new Vector2(-.88f, -3.22f)) / new Vector2(3.84f, 1.56f);
+        var face = (local - new Vector2(2.68f, -2.53f)) / new Vector2(1.9f, 2.04f);
+        return blanket.sqrMagnitude <= 1 || face.sqrMagnitude <= 1;
     }
 
     private void OnApplicationFocus(bool focused)
