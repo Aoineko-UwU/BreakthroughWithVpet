@@ -92,7 +92,7 @@ public sealed class VpetState_Dance : VpetStateBase
             return;
 
         setAllowEat(false);
-        health.isVpetInvincible = true;
+        health.Effects.Set(VpetStat.Protection, EffectSource.Dance, add: 1);
 
         if (!isDancing)
         {
@@ -145,7 +145,7 @@ public sealed class VpetState_Dance : VpetStateBase
         AudioManager.Instance.PlayBGM(GameManager.Instance.CurrentMapConfig.bgmAddress);
         setAllowEat(true);
         isDancing = false;
-        health.isVpetInvincible = false;
+        health.Effects.Remove(VpetStat.Protection, EffectSource.Dance);
     }
 
     #endregion

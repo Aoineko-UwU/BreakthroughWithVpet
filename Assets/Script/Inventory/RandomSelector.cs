@@ -4,7 +4,7 @@ using UnityEngine;
 
 /// <summary>
 /// 随机事件选择类
-/// - 按预置权重抽取食物和扭蛋事件编号。
+/// - 按预置权重抽取扭蛋事件编号。
 /// </summary>
 public class RandomSelector : Singleton<RandomSelector>
 {
@@ -25,26 +25,7 @@ public class RandomSelector : Singleton<RandomSelector>
         public float probability;
     }
 
-    /// <summary>食物随机事件组，组编号为 1；每个条目使用相对权重。</summary>
-    private List<RandomEvent> eatEffect = new List<RandomEvent>()
-    {
-        //事件1： 回复生命
-        new RandomEvent() { eventIndex = 1, probability = 25f },
-        //事件2： 瞬间死亡
-        new RandomEvent() { eventIndex = 2, probability = 5f },
-        //事件3： 移动加速
-        new RandomEvent() { eventIndex = 3, probability = 15f },
-        //事件4： 普通攻击伤害增加
-        new RandomEvent() { eventIndex = 4, probability = 15f },
-        //事件5： 扣除生命
-        new RandomEvent() { eventIndex = 5, probability = 10f },
-        //事件6： 瞬移
-        new RandomEvent() { eventIndex = 6, probability = 15f },
-        //事件7： 瞬间爆炸
-        new RandomEvent() { eventIndex = 7, probability = 15f }
-    };
-
-    /// <summary>扭蛋随机事件组，组编号为 2；每个条目使用相对权重。</summary>
+    /// <summary>扭蛋随机事件组，每个条目使用相对权重。</summary>
     private List<RandomEvent> gachaEvent = new List<RandomEvent>()
     {
         //事件1： 生成数个可拾取的随机物品
@@ -66,27 +47,10 @@ public class RandomSelector : Singleton<RandomSelector>
     /// <summary>
     /// 按事件组的相对权重抽取一个事件编号。
     /// </summary>
-    /// <param name="eventGroupIndex">事件组编号：1 为进食事件，2 为扭蛋事件。</param>
-    /// <returns>抽中的事件编号；组编号未知或未命中任何条目时返回 0。</returns>
-    public int EventRandomSelector(int eventGroupIndex)
+    /// <returns>扭蛋事件编号，配置为空时返回零</returns>
+    public int DrawGacha()
     {
-        List<RandomEvent> eventGroups = new List<RandomEvent>();
-        switch (eventGroupIndex)
-        {
-            case 1:
-                eventGroups = eatEffect;
-                break;
-
-            case 2:
-                eventGroups = gachaEvent;
-                break;
-
-            default:
-                Debug.Log("未知的事件参数");
-                break;
-        }
-
-        //若已选取到事件组
+        var eventGroups = gachaEvent;
         if (eventGroups.Count >0)
         {
             // 累加所有事件的相对权重，无需将总和固定为一百。

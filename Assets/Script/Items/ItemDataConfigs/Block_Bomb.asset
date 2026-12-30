@@ -17,3 +17,5 @@ MonoBehaviour:
   prefab: {fileID: 4161262268187644636, guid: 9ab3fd48a41d06a4db2e63f124684816, type: 3}
   entitySprite: {fileID: 21300000, guid: f1ed8e720b0fdb84eb1bfc4c12bd3082, type: 3}
   entityScale: 0.5
+  placement: 0
+  foodEffects: []

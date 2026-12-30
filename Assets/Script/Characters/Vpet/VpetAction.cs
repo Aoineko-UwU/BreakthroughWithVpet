@@ -24,8 +24,6 @@ public class VpetAction : MonoBehaviour
     [Tooltip("伤害Buff粒子")]
     [SerializeField] private GameObject attackUpParticle;
 
-    [Tooltip("一拳状态")]
-    [SerializeField] private GameObject onePunchState;
 
     [Tooltip("敌人层")]
     [SerializeField] private LayerMask enemyLayer;
@@ -74,8 +72,8 @@ public class VpetAction : MonoBehaviour
         // 协作对象只执行显式调用，不引入额外的 Unity 生命周期顺序。
         environmentSensor = new VpetEnvironmentSensor(body, capsule);
         rigMotion = new VpetRigMotion(body, floatingForce, capsule);
-        attack = new VpetAttack();
-        effect = new VpetEffect();
+        effect = health.Effects;
+        attack = new VpetAttack(effect);
         figureCanvas = GameObject.FindGameObjectWithTag("FigureCanvas");
 
         // 先创建状态对象，再创建状态机；回调捕获的状态机引用会在下一步完成赋值。
@@ -101,7 +99,6 @@ public class VpetAction : MonoBehaviour
             _animatorEatenItem,
             eatenItemSprite,
             health,
-            attack,
             effect,
             environmentSensor,
             rigMotion,
@@ -119,7 +116,6 @@ public class VpetAction : MonoBehaviour
             figureCanvas,
             speedUpParticle,
             attackUpParticle,
-            onePunchState,
             onePunchEffect,
             bombPrefab);
 
@@ -150,6 +146,7 @@ public class VpetAction : MonoBehaviour
 
         stateMachine = new VpetStateMachine(
             VpetState.Idle,
+            new VpetState_Idle(_animatorVpet),
             new VpetState_Walking(_animatorVpet, environmentSensor, rigMotion, effect),
             new VpetState_Climb(_animatorVpet, rigMotion),
             fallState,
@@ -292,6 +289,7 @@ public class VpetAction : MonoBehaviour
     /// </summary>
     private void TimerWork()
     {
+        effect.Tick(Time.deltaTime);
         attack.Tick(Time.deltaTime);
         if (isAllowFallCheckTimer) fallConfirmTimer -= Time.deltaTime;
     }
@@ -459,7 +457,6 @@ public class VpetAction : MonoBehaviour
                 // 一拳状态只在实际找到敌人生命系统后消耗，保持旧调用顺序。
                 if (attack.ApplyNormalAttack(enemyHealth, transform.position))
                 {
-                    onePunchState.SetActive(false);  //关闭Effect状态图
                     AudioManager.Instance.PlaySound("OnePunch");
                     CameraShake.Instance.ShakeScreen();
                 }

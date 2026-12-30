@@ -17,14 +17,15 @@ public sealed class VpetAttack
     /// <summary>普通攻击距离下次可发起的剩余时间。</summary>
     private float normalAttackTimer;
 
-    /// <summary>攻击增益对普通攻击伤害的修正倍率。</summary>
-    private float damageMultiplier = 1f;
+    /// <summary>与运动、生命和进食共享的增益记录</summary>
+    private readonly VpetEffect effects;
 
-    /// <summary>攻击增益对普通攻击冷却的修正倍率。</summary>
-    private float cooldownMultiplier = 1f;
-
-    /// <summary>下一次命中敌人的普通攻击是否使用一拳伤害。</summary>
-    public bool HasOnePunch { get; private set; }
+    /// <summary>关联当前桌宠的属性修正</summary>
+    /// <param name="effects">当前桌宠独立持有的增益集合</param>
+    public VpetAttack(VpetEffect effects)
+    {
+        this.effects = effects;
+    }
 
     /// <summary>跳舞范围攻击的冷却，单位为秒。</summary>
     private float danceAttackTimer;
@@ -66,34 +67,6 @@ public sealed class VpetAttack
         danceAttackTimer -= deltaTime;
     }
 
-    /// <summary>
-    /// 设置或清除普通攻击的临时伤害和冷却修正。
-    /// </summary>
-    /// <param name="newDamageMultiplier">应用于基础伤害的倍率。</param>
-    /// <param name="newCooldownMultiplier">应用于基础冷却的倍率。</param>
-    public void SetTemporaryModifiers(float newDamageMultiplier, float newCooldownMultiplier)
-    {
-        damageMultiplier = newDamageMultiplier;
-        cooldownMultiplier = newCooldownMultiplier;
-    }
-
-    /// <summary>
-    /// 恢复普通攻击的默认伤害和冷却修正倍率。
-    /// </summary>
-    public void ClearTemporaryModifiers()
-    {
-        damageMultiplier = 1f;
-        cooldownMultiplier = 1f;
-    }
-
-    /// <summary>
-    /// 赋予下一次实际命中敌人的普通攻击一拳状态。
-    /// </summary>
-    public void GrantOnePunch()
-    {
-        HasOnePunch = true;
-    }
-
     #endregion
 
     #region 普通攻击
@@ -112,7 +85,7 @@ public sealed class VpetAttack
     /// </summary>
     public void StartNormalAttackCooldown()
     {
-        normalAttackTimer = baseCooldown * cooldownMultiplier;
+        normalAttackTimer = effects.Value(VpetStat.Cooldown, baseCooldown);
     }
 
     /// <summary>
@@ -123,16 +96,17 @@ public sealed class VpetAttack
     /// <returns>本次是否消耗了一拳状态，供入口决定对应表现。</returns>
     public bool ApplyNormalAttack(EnemyHealthSystem enemy, Vector3 origin)
     {
-        bool consumedOnePunch = HasOnePunch;
+        float damage = effects.Value(VpetStat.Damage, baseDamage);
+        float power = effects.Value(VpetStat.OnePunch);
+        bool consumedOnePunch = effects.Remove(VpetStat.OnePunch, EffectSource.Food);
         if (consumedOnePunch)
         {
-            HasOnePunch = false;
-            enemy.TakeDamage(DamageInfo.FromSource(baseDamage * 999f * damageMultiplier,
+            enemy.TakeDamage(DamageInfo.FromSource(damage * power,
                 DamageSourceType.VpetAttack, origin, enemy.transform.position, 25f));
         }
         else
         {
-            enemy.TakeDamage(DamageInfo.FromSource(baseDamage * damageMultiplier,
+            enemy.TakeDamage(DamageInfo.FromSource(damage,
                 DamageSourceType.VpetAttack, origin, enemy.transform.position, 5f));
         }
 

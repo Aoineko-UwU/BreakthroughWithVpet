@@ -42,20 +42,22 @@ public class Enemy02_Bat : MonoBehaviour
     #region 生命周期
 
     /// <summary>
-    /// 缓存刚体和桌宠对象引用。
+    /// 缓存刚体引用。
     /// </summary>
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
 
-        vpet = GameObject.FindGameObjectWithTag("Vpet");  //获取桌宠的游戏对象
     }
 
     /// <summary>
     /// 记录初始移动参数、朝向与巡逻范围，再加载难度配置。
     /// </summary>
-    private void Start()
+    private void OnEnable()
     {
+        vpet = GameObject.FindGameObjectWithTag("Vpet");
+        isAllowAudioPlay = true;
+        audioTimer = 0;
         currentSpeed = moveSpeed;
         faceDir = transform.localScale.x;
         pointA = new Vector3(transform.position.x - pointRange, transform.position.y); //设置PointA

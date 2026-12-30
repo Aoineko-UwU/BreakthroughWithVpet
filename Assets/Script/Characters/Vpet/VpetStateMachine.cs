@@ -122,7 +122,7 @@ public sealed class VpetStateMachine
     #region 初始化与切换
 
     /// <summary>
-    /// 注册全部桌宠状态处理器，并以指定状态作为初始状态；初始化时不触发进入回调。
+    /// 注册全部桌宠状态处理器，并以指定状态作为初始状态；初始待机同步站立表现。
     /// </summary>
     /// <param name="initialState">状态机的初始状态。</param>
     /// <param name="overrides">用于替换默认处理器的状态实现，可为空。</param>
@@ -145,6 +145,7 @@ public sealed class VpetStateMachine
         }
 
         CurrentState = initialState;
+        if (initialState == VpetState.Idle) handlers[initialState].OnEnter();
     }
 
     /// <summary>

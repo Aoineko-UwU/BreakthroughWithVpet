@@ -18,6 +18,9 @@ public class MapProgressBar : Singleton<MapProgressBar>
     /// <summary>滑动条。</summary>
     private Slider slider;
 
+    /// <summary>上次同步的位置，忽略不足一个地表像素的微小变化</summary>
+    private float lastX = float.NegativeInfinity;
+
     #endregion
 
     #region 地图进度与到达标记
@@ -51,7 +54,11 @@ public class MapProgressBar : Singleton<MapProgressBar>
             return;
 
         MapConfig map = GameManager.Instance.CurrentMapConfig;
-        float currentX = vpet.position.x;       //获取桌宠X轴位置
+        float currentX = vpet.position.x;
+        if (Mathf.Abs(currentX - lastX) < 1f / 16f && currentX > map.progressStartX && currentX < map.progressEndX)
+            return;
+        if (currentX == lastX) return;
+        lastX = currentX;
         float progress = Mathf.InverseLerp(map.progressStartX, map.progressEndX, currentX);
 
         slider.value = progress;    //赋予value

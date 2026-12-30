@@ -60,20 +60,23 @@ public class Enemy03_Bear : MonoBehaviour
     #region 初始化与行为更新
 
     /// <summary>
-    /// 缓存刚体、动画器和桌宠对象。
+    /// 缓存刚体和动画器。
     /// </summary>
     void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
-        vpet = GameObject.FindGameObjectWithTag("Vpet");
     }
 
     /// <summary>
     /// 初始化难度数值、随机移动方向、初始朝向及巡逻边界。
     /// </summary>
-    void Start()
+    void OnEnable()
     {
+        vpet = GameObject.FindGameObjectWithTag("Vpet");
+        isWalking = isStop = isAllowAudioPlay = false;
+        isAllowStopTimerWork = true;
+        currentSpeed = randomStopTimer = audioTimer = 0;
         InitValueBasedDifficulty();                 //数值初始化
         moveDir = (Random.value < 0.5f) ? -1 : 1;   //初始化时给个随机方向
         faceDir = transform.localScale.x;           //默认面向方向

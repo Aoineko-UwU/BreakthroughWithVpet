@@ -6,7 +6,7 @@ using UnityEngine;
 /// 炸弹方块类
 /// - 管理炸弹自损引信、触发爆炸、范围推力和对方块及敌人的伤害。
 /// </summary>
-public class Item_Block_bomb : MonoBehaviour, IDamageable
+public class Item_Block_bomb : MonoBehaviour, IDamageable, IPoolLifecycle
 {
     #region 配置与运行状态
 
@@ -39,17 +39,48 @@ public class Item_Block_bomb : MonoBehaviour, IDamageable
     #region 引信初始化与更新
 
     /// <summary>
-    /// 初始化生命、自损计时、血条与飘字画布，启动闪烁反馈及引信音效。
+    /// 首次实例化时保存满血宽度
     /// </summary>
+    private void Awake()
+    {
+        oringinWidth = healthBar.size.x;
+    }
+
+    /// <summary>已点燃或正在爆炸时阻止重复启动</summary>
+    private bool armed, detonated;
+
+    /// <summary>兼容直接放入场景的炸弹</summary>
     private void Start()
     {
+        if (!armed) OnRent();
+    }
+
+    /// <summary>恢复本次生命、刚体、画布与引信，重新播放闪烁和音效</summary>
+    public void OnRent()
+    {
+        armed = true;
+        detonated = false;
+        if (TryGetComponent<Rigidbody2D>(out var body))
+        {
+            body.velocity = Vector2.zero;
+            body.angularVelocity = 0;
+        }
         figureCanvas = GameObject.FindGameObjectWithTag("FigureCanvas");    //获取伤害数字Canvas
         currentHealth = health;           //生命值初始化
         hurtTimer = hurtCD;               //计时器初始化
-        oringinWidth = healthBar.size.x;  //记录初始宽度
+        healthBar.size = new Vector2(oringinWidth, healthBar.size.y);
         StartCoroutine(SelfHurtEffect()); //开启自损
 
         AudioManager.Instance.PlaySound("bomb_fuse");
+    }
+
+    /// <summary>熄灭引信并清除上一次瞬爆和受击状态</summary>
+    public void OnReturn()
+    {
+        StopAllCoroutines();
+        armed = isInstanctlyExplode = false;
+        figureCanvas = null;
+        GetComponent<SpriteRenderer>().color = Color.white;
     }
 
     /// <summary>
@@ -62,6 +93,7 @@ public class Item_Block_bomb : MonoBehaviour, IDamageable
         {
             isInstanctlyExplode = false;
             Explode();
+            return;
         }
 
         //血条更新
@@ -114,6 +146,8 @@ public class Item_Block_bomb : MonoBehaviour, IDamageable
     /// </summary>
     private void Explode()
     {
+        if (detonated) return;
+        detonated = true;
         CameraShake.Instance.ShakeScreen();     //屏幕晃动
         AudioManager.Instance.PlaySound("bomb_explode");                        //播放音效
         ObjectPoolManager.GetOrCreate().Spawn(particlePrefab, transform.position, Quaternion.identity); //生成粒子
@@ -143,7 +177,7 @@ public class Item_Block_bomb : MonoBehaviour, IDamageable
                     collider.transform.position, Vector2.zero));
 
             Item_Block_bomb bomb = collider.GetComponent<Item_Block_bomb>();
-            if (bomb != null)
+            if (bomb != null && bomb != this)
                 bomb.TakeDamage(new DamageInfo(explosionDamageToBlock, DamageSourceType.Bomb,
                     collider.transform.position, Vector2.zero));
 
@@ -153,22 +187,12 @@ public class Item_Block_bomb : MonoBehaviour, IDamageable
                     transform.position, enemy.transform.position, 25f));
         }
 
-        // 销毁炸弹对象
-        Destroy(gameObject);
+        if (!ObjectPoolManager.TryRelease(gameObject)) Destroy(gameObject);
     }
 
     #endregion
 
     #region 受击反馈与接触引爆
-
-    /// <summary>
-    /// 兼容旧受伤入口，将伤害数值转成统一伤害信息。
-    /// </summary>
-    /// <param name="damage">本次扣除的生命值。</param>
-    public void GetHurt(float damage)
-    {
-        TakeDamage(new DamageInfo(damage, DamageSourceType.Unknown, transform.position, Vector2.zero));
-    }
 
     /// <summary>
     /// 接收炸弹伤害；保留生命直接递减且由更新流程触发爆炸的原有行为。

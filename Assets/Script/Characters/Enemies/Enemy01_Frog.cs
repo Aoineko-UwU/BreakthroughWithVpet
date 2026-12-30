@@ -51,20 +51,24 @@ public class Enemy01_Frog : MonoBehaviour
     #region 生命周期
 
     /// <summary>
-    /// 缓存动画器、刚体及桌宠对象引用。
+    /// 缓存动画器和刚体。
     /// </summary>
     private void Awake()
     {
         animator = GetComponent<Animator>();
         rb = GetComponent<Rigidbody2D>();
-        vpet = GameObject.FindGameObjectWithTag("Vpet");  //获取桌宠的游戏对象
     }
 
     /// <summary>
     /// 记录初始朝向和巡逻边界，按难度设置伤害并随机选择跳跃间隔。
     /// </summary>
-    private void Start()
+    private void OnEnable()
     {
+        vpet = GameObject.FindGameObjectWithTag("Vpet");
+        isVpetInRange = isAllowCheckFall = false;
+        isAllowTimerWork = isAttacking = isGrounded = hasFallGround = isAllowAudioPlay = true;
+        jumpTimer = frogYellTimer = 0;
+        jumpDir = Vector2.right;
         faceDir = transform.localScale.x;
         pointA = new Vector3(transform.position.x - pointRange, transform.position.y); //设置PointA
         pointB = new Vector3(transform.position.x + pointRange, transform.position.y); //设置PointB

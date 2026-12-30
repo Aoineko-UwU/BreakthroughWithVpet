@@ -130,7 +130,7 @@ public class SpawnPoint : MonoBehaviour
     {
         float rand = Random.Range(minSpawnRange, maxSpawnRange);                            //获取随机重生范围
         Vector2 randPos = new Vector2(transform.position.x + rand, transform.position.y);   //设定重生位置
-        currentEnemy = Instantiate(Enemy, randPos, Quaternion.identity, parent);            //生成
+        currentEnemy = ObjectPoolManager.GetOrCreate().Spawn(Enemy, randPos, Quaternion.identity, parent);            //生成
         currentEnemy.GetComponent<EnemyHealthSystem>().SetParentSpawnPoint(this);           //设置对象的重生点父类
     }
 
@@ -138,12 +138,18 @@ public class SpawnPoint : MonoBehaviour
 
     #region 离场重置
 
-    /// <summary>
-    /// 延迟半秒清除生成与重生标记，供敌人远距离自动销毁时重新开放首次生成流程。
-    /// </summary>
-    public void DelayResetRespawnState()
+    /// <summary>在敌人被复用前解除出生点引用，离得过远时沿用短延迟重置</summary>
+    /// <param name="enemy">结束本次租用的敌人实例</param>
+    /// <param name="distant">是否因离开激活范围而回收</param>
+    public void Detach(GameObject enemy, bool distant)
     {
-        Invoke("ResetRespawn", 0.5f);
+        if (enemy != currentEnemy) return;
+        currentEnemy = null;
+        if (!distant) return;
+        isEnemySpawned = false;
+        isRespawn = true;
+        respawnTimer = float.PositiveInfinity;
+        Invoke(nameof(ResetRespawn), .5f);
     }
 
     /// <summary>

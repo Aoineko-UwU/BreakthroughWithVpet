@@ -142,7 +142,7 @@ public class DragController : Singleton<DragController>
     }
 
     /// <summary>当前选中物是否允许旋转</summary>
-    public bool CanRotate => isSelected && currentItemData != null && currentItemData.itemID <= 49;
+    public bool CanRotate => isSelected && currentItemData != null && currentItemData.placement == ItemPlacement.Place;
 
     /// <summary>按放置规则旋转选中物</summary>
     public void RotateSelection()
@@ -160,7 +160,7 @@ public class DragController : Singleton<DragController>
     }
 
     /// <summary>
-    /// 对编号不大于 49 的预览进行非触发碰撞体重叠检测并着色，其他编号默认允许放置。
+    /// 对放置类预览做非触发碰撞体重叠检测并着色，投掷类跳过放置检测。
     /// </summary>
     private void CheckPlaceItem()
     {
@@ -170,7 +170,7 @@ public class DragController : Singleton<DragController>
         if (previewItem != null && currentItemData != null)
         {
             //仅当物品为放置类物品时执行放置允许判断
-            if (currentItemData.itemID <= 49)
+            if (currentItemData.placement == ItemPlacement.Place)
             {
                 PolygonCollider2D collider = previewItem.GetComponent<PolygonCollider2D>();     //获取previewItem碰撞箱
 
@@ -231,11 +231,14 @@ public class DragController : Singleton<DragController>
 
         if (isAllowPlaceItem)
         {
-            if (currentItemData.itemID <= 49)
+            if (currentItemData.placement == ItemPlacement.Place)
             {
                 // 创建物品的场景实例
                 Quaternion itemRotation = previewItem.transform.rotation;   //获取当前预览物品的旋转值
-                var prefab = Instantiate(currentItemData.prefab, previewItem.transform.position, itemRotation);         //实例创建
+                var source = currentItemData.prefab;
+                var prefab = source.TryGetComponent<IPoolLifecycle>(out _)
+                    ? ObjectPoolManager.GetOrCreate().Spawn(source, previewItem.transform.position, itemRotation)
+                    : Instantiate(source, previewItem.transform.position, itemRotation);
                 prefab.transform.localScale = new Vector2(currentItemData.entityScale, currentItemData.entityScale);    //更新缩放值
                                                                                                                         //执行物品栏删除并清除预览实例
                 inv.RemoveAt(itemIndex);
@@ -243,7 +246,7 @@ public class DragController : Singleton<DragController>
                 CancelDrag();
             }
             //若为传送珍珠
-            else if (currentItemData.itemID == 50)
+            else if (currentItemData.placement == ItemPlacement.Throw)
             {
                 //处理点击投掷效果
                 Vector3 mouseWorldPosition = Camera.main.ScreenToWorldPoint(Input.mousePosition);   //获取鼠标坐标

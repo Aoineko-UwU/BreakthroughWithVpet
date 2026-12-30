@@ -105,15 +105,6 @@ public class Item_Block : MonoBehaviour, IDamageable
     }
 
     /// <summary>
-    /// 兼容旧受伤入口，将伤害数值转成统一伤害信息。
-    /// </summary>
-    /// <param name="damage">本次扣除的生命值。</param>
-    public void GetHurt(float damage)
-    {
-        TakeDamage(new DamageInfo(damage, DamageSourceType.Unknown, transform.position, Vector2.zero));
-    }
-
-    /// <summary>
     /// 接收方块伤害，生命最低归零，保持原有飘字与受击变色反馈。
     /// </summary>
     /// <param name="damage">本次伤害信息。</param>

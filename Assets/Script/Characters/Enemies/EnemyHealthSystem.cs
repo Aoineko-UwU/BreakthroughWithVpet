@@ -5,9 +5,9 @@ using UnityEngine;
 
 /// <summary>
 /// 敌人生命系统类
-/// - 管理敌人生命、受击与死亡表现，并在远离桌宠时自动销毁。
+/// - 管理敌人生命、受击与死亡表现，并在远离桌宠时回收到对象池。
 /// </summary>
-public class EnemyHealthSystem : MonoBehaviour, IDamageable
+public class EnemyHealthSystem : MonoBehaviour, IDamageable, IPoolLifecycle
 {
     #region 配置与运行状态
 
@@ -43,33 +43,58 @@ public class EnemyHealthSystem : MonoBehaviour, IDamageable
     #region 初始化与状态更新
 
     /// <summary>
-    /// 缓存桌宠、刚体、精灵和飘字画布，并初始化难度生命倍率与血条。
+    /// 记录首次实例化时的血条宽度与组件引用
     /// </summary>
+    private void Awake()
+    {
+        sprite = GetComponent<SpriteRenderer>();
+        rb = GetComponent<Rigidbody2D>();
+        oringinWidth = healthBar.size.x;
+    }
+
+    /// <summary>手工放入场景的敌人也执行一次出生初始化</summary>
     private void Start()
     {
-        vpet = GameObject.FindGameObjectWithTag("Vpet");                    //获取桌宠的游戏对象
-        sprite = GetComponent<SpriteRenderer>();                            //获取精灵渲染
-        rb = GetComponent<Rigidbody2D>();                                   //获取刚体
-        figureCanvas = GameObject.FindGameObjectWithTag("FigureCanvas");    //获取数字Canvas层
+        if (!vpet) OnRent();
+    }
 
-        InitValueBasedDifficulty();         //初始化数值
+    /// <summary>清理上次死亡、伤害和远距离离场状态，并读取本局难度</summary>
+    public void OnRent()
+    {
+        isDead = false;
+        destroyTimer = destroyInterval;
+        sprite.color = Color.white;
+        rb.velocity = Vector2.zero;
+        rb.angularVelocity = 0;
+        vpet = GameObject.FindGameObjectWithTag("Vpet");
+        figureCanvas = GameObject.FindGameObjectWithTag("FigureCanvas");
+        InitValueBasedDifficulty();
+        SetSpawnHealth(health);
+    }
 
-        InitHealth();   //初始化生命
-
+    /// <summary>中止死亡补间和受伤协程，断开本局引用</summary>
+    public void OnReturn()
+    {
+        StopAllCoroutines();
+        transform.DOKill();
+        if (parentSpawnPoint) parentSpawnPoint.Detach(gameObject, !isDead);
+        parentSpawnPoint = null;
+        vpet = figureCanvas = null;
     }
 
     /// <summary>
-    /// 存活时更新血条、离场销毁及死亡判定；死亡后维持红色显示。
+    /// 存活时更新血条、检查离场和死亡条件，死亡后维持红色显示。
     /// </summary>
     private void Update()
     {
         if (isDead)
-            sprite.color = sprite.color = new Color(1f, 0, 0, 1f);      //更改精灵颜色
+            sprite.color = new Color(1f, 0, 0, 1f);      //更改精灵颜色
         else
         {
             //血条更新
             healthBar.size = new Vector2(oringinWidth * (currentHealth / totalHealth), healthBar.size.y);
-            SelfDestroy();  //自摧毁逻辑
+            SelfDestroy();
+            if (!gameObject.activeSelf) return;
             HealthCheck();  //生命监测
         }
     }
@@ -93,13 +118,14 @@ public class EnemyHealthSystem : MonoBehaviour, IDamageable
     private float totalHealth;
 
     /// <summary>
-    /// 记录血条宽度，将基础生命乘以难度倍率并向上取整，作为最大与当前生命。
+    /// 将本次基础生命乘以难度倍率并向上取整，作为最大与当前生命。
     /// </summary>
-    private void InitHealth()
+    /// <param name="baseHealth">本次生成的基础生命值，不覆盖预制体配置</param>
+    public void SetSpawnHealth(float baseHealth)
     {
-        oringinWidth = healthBar.size.x;  //记录初始宽度
-        totalHealth = Mathf.Ceil(health * healthMultiplier);//生命值初始化
+        totalHealth = Mathf.Ceil(baseHealth * healthMultiplier);
         currentHealth = totalHealth;
+        healthBar.size = new Vector2(oringinWidth, healthBar.size.y);
     }
 
     /// <summary>
@@ -110,21 +136,9 @@ public class EnemyHealthSystem : MonoBehaviour, IDamageable
         if (currentHealth <= 0 && !isDead)
         {
             StartCoroutine(Dead());
-            StopCoroutine(HurtEffect());
             AudioManager.Instance.PlaySound3D("Enemy_die", transform.position);
             isDead = true;
         }
-    }
-
-    /// <summary>
-    /// 兼容旧受伤入口，将来源位置与击退冲量转成统一伤害信息。
-    /// </summary>
-    /// <param name="damage">本次扣除的生命值。</param>
-    /// <param name="pos">伤害来源的世界坐标，用于计算击退方向。</param>
-    /// <param name="force">沿远离来源方向施加的击退冲量大小。</param>
-    public void GetHurt(float damage , Vector3 pos, float force)
-    {
-        TakeDamage(DamageInfo.FromSource(damage, DamageSourceType.Unknown, pos, transform.position, force));
     }
 
     /// <summary>
@@ -164,7 +178,7 @@ public class EnemyHealthSystem : MonoBehaviour, IDamageable
     }
 
     /// <summary>
-    /// 朝桌宠相对方向播放翻转动画，延迟销毁敌人并生成配置的死亡粒子。
+    /// 朝桌宠相对方向播放翻转动画，延迟生成死亡粒子后归还敌人。
     /// </summary>
     /// <returns>控制死亡延迟的协程迭代器。</returns>
     IEnumerator Dead()
@@ -175,10 +189,10 @@ public class EnemyHealthSystem : MonoBehaviour, IDamageable
         else
             transform.DORotate(Vector3.forward * -180, 0.5f);              //旋转动画
 
-        yield return new WaitForSeconds(1f);                        //1s后销毁
-        Destroy(gameObject);
+        yield return new WaitForSeconds(1f);                        //死亡动作结束后回收
         if (particlePrefab != null)
             ObjectPoolManager.GetOrCreate().Spawn(particlePrefab, transform.position, Quaternion.identity); //生成粒子
+        if (!ObjectPoolManager.TryRelease(gameObject)) Destroy(gameObject);
     }
 
     #endregion
@@ -229,7 +243,7 @@ public class EnemyHealthSystem : MonoBehaviour, IDamageable
     private SpawnPoint parentSpawnPoint;
 
     /// <summary>
-    /// 连续远离桌宠达到等待时长后销毁自身，并请求出生点延迟重置生成标记。
+    /// 连续远离桌宠达到等待时长后回收自身，并请求出生点延迟重置生成标记。
     /// </summary>
     private void SelfDestroy()
     {
@@ -244,10 +258,7 @@ public class EnemyHealthSystem : MonoBehaviour, IDamageable
         //摧毁计时结束后摧毁本游戏对象
         if (destroyTimer <= 0)
         {
-            if (parentSpawnPoint != null)
-                parentSpawnPoint.DelayResetRespawnState();    //重置重生状态
-
-            Destroy(gameObject);
+            if (!ObjectPoolManager.TryRelease(gameObject)) Destroy(gameObject);
         }
 
     }

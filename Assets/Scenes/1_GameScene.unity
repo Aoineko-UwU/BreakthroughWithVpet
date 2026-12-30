@@ -45930,6 +45930,7 @@ GameObject:
   - component: {fileID: 2127163880}
   - component: {fileID: 2127163879}
   - component: {fileID: 2127163881}
+  - component: {fileID: 427133396485921}
   - component: {fileID: 2127163882}
   m_Layer: 3
   m_Name: Vpet
@@ -46075,7 +46076,6 @@ MonoBehaviour:
   winParticle: {fileID: 2577062381161610579, guid: 603f88c8995ced24cbc415a3fd5d25c4, type: 3}
   speedUpParticle: {fileID: 4325560933615000142, guid: 0ae53e5752778f04abbf47530cdf53a3, type: 3}
   attackUpParticle: {fileID: 7791688580447824482, guid: 9cd713f3478a9084894ba6315bc7ca69, type: 3}
-  onePunchState: {fileID: 853606288}
   enemyLayer:
     serializedVersion: 2
     m_Bits: 64
@@ -46136,16 +46136,28 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4afd4a73b6386e54b821241f2e1a76d0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isVpetDead: 0
+--- !u!114 &427133396485921
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2127163873}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7af8f6e64120ede961741cca6f3e37b7, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
   _sliderHealthBar: {fileID: 1993900182}
   _sliderHealthFill: {fileID: 657482224}
   _stateAvatar: {fileID: 1776260531}
   _healthy: {fileID: 21300000, guid: e1947cced742ddb4ca6e721f02a07828, type: 3}
   _normal: {fileID: 21300000, guid: 310a0c614666bec4ebf7a7af0839177a, type: 3}
   _bad: {fileID: 21300000, guid: 5bd09bc2e30843c4d86585fb3b303579, type: 3}
-  isVpetDead: 0
   vpetSpriteRenderer: {fileID: 2127163875}
-  isVpetInvincible: 0
   figureTextPrefab: {fileID: 1643227711384629807, guid: 259ded4450088d64e8dfc07c22b6b3a4, type: 3}
+  onePunchState: {fileID: 853606288}
 --- !u!247 &2127163882
 ConstantForce2D:
   m_ObjectHideFlags: 0

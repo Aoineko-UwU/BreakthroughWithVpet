@@ -1,6 +1,20 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
+
+/// <summary>
+/// 玩法对象回收协议
+/// - 租出时重置本次游戏状态，归还前解除外部引用和运行中的表现
+/// </summary>
+public interface IPoolLifecycle
+{
+    /// <summary>在对象激活并完成定位后初始化本次租用</summary>
+    void OnRent();
+
+    /// <summary>归还到闲置队列前清理本次租用</summary>
+    void OnReturn();
+}
 
 /// <summary>
 /// 通用对象池管理类
@@ -45,6 +59,27 @@ public sealed class ObjectPoolManager : Singleton<ObjectPoolManager>
         GameObject root = new GameObject("PooledObjects");
         root.transform.SetParent(transform);
         poolRoot = root.transform;
+        SceneManager.sceneUnloaded += ForgetDestroyed;
+    }
+
+    /// <summary>解除场景回调并清空单例</summary>
+    protected override void OnDestroy()
+    {
+        SceneManager.sceneUnloaded -= ForgetDestroyed;
+        base.OnDestroy();
+    }
+
+    /// <summary>清除随关卡销毁的活动实例，避免常驻池保留无效键</summary>
+    /// <param name="scene">刚卸载的关卡场景</param>
+    private void ForgetDestroyed(Scene scene)
+    {
+        foreach (var obj in new List<GameObject>(instanceSources.Keys))
+        {
+            if (obj) continue;
+            rentedInstances.Remove(obj);
+            rentalIds.Remove(obj);
+            instanceSources.Remove(obj);
+        }
     }
 
     /// <summary>
@@ -113,12 +148,17 @@ public sealed class ObjectPoolManager : Singleton<ObjectPoolManager>
         else
         {
             Transform instanceTransform = instance.transform;
-            instanceTransform.SetParent(parent);
+            instanceTransform.SetParent(parent, false);
+            // 从常驻池取出的无父节点对象必须归当前场景所有。
+            if (!parent && instance.scene != SceneManager.GetActiveScene())
+                SceneManager.MoveGameObjectToScene(instance, SceneManager.GetActiveScene());
+            instanceTransform.localScale = prefab.transform.localScale;
             instanceTransform.SetPositionAndRotation(position, rotation);
         }
         rentedInstances.Add(instance);
         rentalIds[instance] = ++nextRentalId;
         instance.SetActive(true);
+        if (instance.TryGetComponent<IPoolLifecycle>(out var active)) active.OnRent();
         return instance;
     }
 
@@ -139,6 +179,7 @@ public sealed class ObjectPoolManager : Singleton<ObjectPoolManager>
             pools[prefab] = pool;
         }
 
+        if (instance.TryGetComponent<IPoolLifecycle>(out var active)) active.OnReturn();
         instance.SetActive(false);
         instance.transform.SetParent(poolRoot);
         pool.Enqueue(instance);

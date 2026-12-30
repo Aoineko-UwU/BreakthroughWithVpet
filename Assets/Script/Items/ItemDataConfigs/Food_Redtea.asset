@@ -15,5 +15,12 @@ MonoBehaviour:
   itemID: 1
   icon: {fileID: 21300000, guid: 0918d57f6d3d35c48aadc88bdd786f63, type: 3}
   prefab: {fileID: 4408189325617070557, guid: 95538895fdfb86544884097e0d6721a2, type: 3}
-  entitySprite: {fileID: 21300000, guid: d9db1763b9e69ef45ae6e8123f8f7454, type: 3}
+  entitySprite: {fileID: 21300000, guid: 0918d57f6d3d35c48aadc88bdd786f63, type: 3}
   entityScale: 0.7
+  placement: 0
+  foodEffects:
+  - action: 1
+    weight: 1
+    amount: 1
+    cooldown: 1
+    seconds: 12

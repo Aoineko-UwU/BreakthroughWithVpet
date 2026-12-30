@@ -85,7 +85,7 @@ public class Item_Gacha : MonoBehaviour
     private void OpenRandomItemEvent()
     {
         //获取随机的事件编号
-        int eventIndex = RandomSelector.Instance.EventRandomSelector(2);
+        int eventIndex = RandomSelector.Instance.DrawGacha();
 
         switch (eventIndex)
         {
@@ -112,8 +112,8 @@ public class Item_Gacha : MonoBehaviour
                     GameObject enemy = enemyPool[Random.Range(0, enemyPool.Count)]; //选择一个随机怪物
                     //设置随机位置并生成
                     Vector2 randPos = new Vector2(transform.position.x + Random.Range(-1f, 1f), transform.position.y + Random.Range(-1f, 1f));
-                    var newEnemy = Instantiate(enemy, randPos, Quaternion.identity);
-                    newEnemy.GetComponent<EnemyHealthSystem>().health = 5f;         //减少怪物的生命
+                    var newEnemy = ObjectPoolManager.GetOrCreate().Spawn(enemy, randPos, Quaternion.identity);
+                    newEnemy.GetComponent<EnemyHealthSystem>().SetSpawnHealth(5f);         //减少怪物的生命
                 }
                 break;
 
@@ -124,7 +124,7 @@ public class Item_Gacha : MonoBehaviour
                 {
                     //设置随机位置并生成
                     Vector2 randPos = new Vector2(transform.position.x + Random.Range(-1f, 1f), transform.position.y + Random.Range(-1f, 1f));
-                    Instantiate(bomb, randPos, Quaternion.identity);
+                    ObjectPoolManager.GetOrCreate().Spawn(bomb, randPos, Quaternion.identity);
                 }
                 break;
 
