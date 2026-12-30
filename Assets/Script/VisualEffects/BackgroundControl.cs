@@ -41,6 +41,12 @@ public sealed class BackgroundControl : MonoBehaviour
     [Tooltip("单张背景精灵模板；脚本围绕目标复制、拼接并回收背景块")]
     [SerializeField] private SpriteRenderer backgroundTemplate;
 
+    [Tooltip("按相机高度等比铺图，镜头缩放时保持山脊和地平线在画面中的高度")]
+    [SerializeField] private bool fitPanorama;
+
+    [Tooltip("场景横移时远景的跟随比例，0 表示静止，1 表示跟随地形"), Range(0, 1)]
+    [SerializeField] private float parallax = .18f;
+
     [Tooltip("渐变天空使用的 URP 2D 非受光材质，需由项目资源直接引用以支持移动端构建")]
     [SerializeField] private Material skyUnlitMaterial;
 
@@ -290,9 +296,43 @@ public sealed class BackgroundControl : MonoBehaviour
         PositionSky();
     }
 
+    /// <summary>复用三块全景，按像素取整共同偏移量，避免各自取整时出现一列缝隙。</summary>
+    private void RefreshPanorama()
+    {
+        Vector3 cameraPosition = viewCamera.transform.position;
+        Vector2 size = backgroundTemplate.sprite.rect.size;
+        float height = viewCamera.orthographicSize * 2;
+        float worldPixel = height / Mathf.Max(1, viewCamera.pixelHeight);
+        float width = Mathf.Ceil(height * size.x / size.y / worldPixel) * worldPixel;
+        float phase = Mathf.Repeat((cameraPosition.x - anchorX) * parallax / tileWidth + .5f, 1) - .5f;
+        float offset = Mathf.Round(phase * width / worldPixel) * worldPixel;
+        float scale = width / backgroundTemplate.sprite.bounds.size.x;
+        var parent = transform.lossyScale;
+        for (int k = -1; k <= 1; k++)
+        {
+            if (!tiles.TryGetValue(k, out var tile))
+            {
+                tile = Instantiate(backgroundTemplate, transform);
+                tile.name = "Panorama_" + k;
+                tile.drawMode = SpriteDrawMode.Simple;
+                tile.color = Multiply(templateColor, currentPalette.backgroundTint);
+                tile.gameObject.SetActive(true);
+                tiles.Add(k, tile);
+            }
+            tile.transform.localScale = new Vector3(scale / parent.x, scale / parent.y, 1);
+            tile.transform.position = new Vector3(cameraPosition.x + k * width - offset,
+                cameraPosition.y, backgroundTemplate.transform.position.z);
+        }
+    }
+
     /// <summary>只保留与目标视野相交及预加载范围内的背景块</summary>
     private void RefreshTiles()
     {
+        if (fitPanorama && viewCamera && viewCamera.orthographic)
+        {
+            RefreshPanorama();
+            return;
+        }
         float centerX = followTarget != null ? followTarget.position.x : transform.position.x;
         float halfWidth = viewCamera != null && viewCamera.orthographic
             ? viewCamera.orthographicSize * viewCamera.aspect : fallbackHalfWidth;

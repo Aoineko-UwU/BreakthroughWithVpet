@@ -8,7 +8,7 @@ public class DarkAreaObserver : MonoBehaviour
 {
     #region 配置与运行状态
 
-    [Tooltip("接收桌宠进出通知并调整 Tilemap 亮度的暗区管理器。")]
+    [Tooltip("接收桌宠进出通知并调整 关卡精灵 亮度的暗区管理器。")]
     [SerializeField] private DarkAreaManager controller;
 
     #endregion

@@ -1,17 +1,16 @@
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Tilemaps;
 
 /// <summary>
 /// 暗区管理类
-/// - 统计桌宠触发暗区的次数，并平滑调整配置的 Tilemap 颜色亮度。
+/// - 统计桌宠触发暗区的次数，并平滑调整关卡精灵 颜色亮度。
 /// </summary>
 public class DarkAreaManager : MonoBehaviour
 {
     #region 配置与运行状态
 
-    [Tooltip("需要随暗区状态调整亮度的 Tilemap 列表。")]
-    [SerializeField] private List<Tilemap> tilemaps;
+    [Tooltip("需要随暗区状态调整亮度的 精灵列表。")]
+    [SerializeField] private List<SpriteRenderer> surfaces = new List<SpriteRenderer>();
 
     /// <summary>最低亮度。</summary>
     private float darkestColor = 0.55f;
@@ -51,7 +50,7 @@ public class DarkAreaManager : MonoBehaviour
     }
 
     /// <summary>
-    /// 存在颜色更新请求时渐变调整各 Tilemap；全部停止变化后关闭更新。
+    /// 存在颜色更新请求时渐变调整各层精灵；全部停止变化后关闭更新。
     /// </summary>
     private void Update()
     {
@@ -60,8 +59,9 @@ public class DarkAreaManager : MonoBehaviour
         bool vpetInsideAny = vpetTriggerCount > 0;  //存在vpet时为真
         bool stillChanging = false;                 //颜色是否仍然在更变？
 
-        foreach (Tilemap tile in tilemaps)
+        foreach (SpriteRenderer tile in surfaces)
         {
+            if (!tile) continue;
             Color oldColor = tile.color;
             Color newColor = AdjustColor(oldColor, vpetInsideAny);
             tile.color = newColor;
