@@ -44,9 +44,11 @@ UIMessageService.ShowToast("Saved", 2f);
 
 主色为萝莉丝发饰的玫瑰粉，底色为暗紫，正文用暖白。可改变宽高的面板、按钮、轨道和填充使用带 Border 的 `Image.Type.Sliced`。图标、角色和标题使用保持比例的 Simple。调整底图像素密度用 pixelsPerUnitMultiplier。按钮动效由 ButtonHover 负责，悬停不改文字内容。
 
-普通 UI 字体使用 Fusion Pixel 12 SDF 的共享材质。新增字先核对源字体覆盖，保留动态数字、版本号和批量新增的汉字。2026 年 10 月的字体统计只记录当时的界面。
+普通 UI 字体使用 Fusion Pixel 12 SDF 的共享材质。新增字先核对源字体覆盖，保留动态数字、版本号和批量新增的汉字。[旧字体统计](Archive/2026-10-16/字体统一统计.txt)只记录当时的界面。
 
 ## 生命周期约定
+
+窗口过渡开始时由 `UIAnimation.LockInput` 暂停交互，`ButtonHover.ResetFeedback` 清除悬停缩放、按下状态、焦点和颜色补间。窗口重新可用后再开放射线。验收时从悬停状态打开指南、返回菜单，再检查鼠标和触屏。
 
 1. `UIWindow.OnOpening`：打开动画开始前刷新数据。
 2. `UIWindow.OnOpened`：打开动画完成后开始交互逻辑。
@@ -64,7 +66,7 @@ UIMessageService.ShowToast("Saved", 2f);
 
 ## 游戏文案
 
-通用文案保存在 `Assets/Resources/UI/words.json`，按键名读取。固定标签挂 `UiCaption`，状态变化用 `GameWords.Get`。加载提示用连续的 tip0、tip1、tip2 等键。手册保存在 `Assets/Resources/UI/Guide/catalog.json`，移动端可用 mobileSummary 和 mobileBody 覆盖操作说明。
+营地对白保存在 `Assets/Resources/UI/camp-lines.json`，详见[暮色营地](主菜单地图系统.md)。通用文案保存在 `Assets/Resources/UI/words.json`，按键名读取。固定标签挂 `UiCaption`，状态变化用 `GameWords.Get`。加载提示用连续的 tip0、tip1、tip2 等键。手册保存在 `Assets/Resources/UI/Guide/catalog.json`，移动端可用 mobileSummary 和 mobileBody 覆盖操作说明。
 
 按钮用动作，提示说明接下来能做什么，手册先讲玩法再讲条件。句末省去句号，不用间隔号装饰标题。角色台词可以保留问号和感叹号。数值、触发条件和风险要和实际玩法一致。电脑版写键鼠操作，移动版写点按和拖动。
 
@@ -74,5 +76,5 @@ UIMessageService.ShowToast("Saved", 2f);
 
 - 将UI注册表的资源提供方式抽象为Prefab和Addressables两种实现。
 - 为Toast、浮层和列表项接入现有 `ObjectPoolManager`。
-- 增加输入焦点、模态遮罩、重复打开策略和异步打开回调。
-- 为每个窗口提供独立的 `UIAnimation`配置，并补充动画中断与反向播放处理。
+- 复用现有实例策略与页面栈，按需扩展异步打开回调。
+- 在现有窗口动画上补充中断与反向播放测试。
