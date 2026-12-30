@@ -114,32 +114,36 @@ public sealed class MainMenuView : MonoBehaviour
         sequence?.Kill();
         speech.Hide();
         AllowInput(false);
-        UIManager.Instance.GetComponent<UIRoot>().Transition.FadeFrom(new Color32(33, 37, 66, 255), .51f);
+        if (!SceneTransit.Busy)
+            UIManager.Instance.GetComponent<UIRoot>().Transition.FadeFrom(new Color32(28, 23, 47, 255), .78f);
         titleGroup.alpha = menuBarGroup.alpha = versionText.alpha = 0;
-        entranceOffset = 38;
+        entranceOffset = 46;
         idle = 0;
-        entranceScale = .95f;
-        barDrop = 20;
+        entranceScale = .91f;
+        barDrop = 32;
         sequence = DOTween.Sequence().SetUpdate(true);
-        sequence.Insert(.16f, titleGroup.DOFade(1, .46f));
-        sequence.Insert(.16f, DOTween.To(() => entranceOffset, v => entranceOffset = v, 0f, .57f).SetEase(Ease.OutCubic));
-        sequence.Insert(.16f, DOTween.To(() => entranceScale, v => entranceScale = v, 1f, .58f).SetEase(Ease.OutBack, 1.15f));
-        sequence.Insert(.5f, DOTween.To(() => barDrop, v => barDrop = v, 0f, .36f).SetEase(Ease.OutCubic));
-        sequence.Insert(.5f, menuBarGroup.DOFade(1, .28f));
+        sequence.Insert(.32f, titleGroup.DOFade(1, .55f).SetEase(Ease.InOutSine));
+        sequence.Insert(.29f, DOTween.To(() => entranceOffset, v => entranceOffset = v, 0f, .76f).SetEase(Ease.OutCubic));
+        sequence.Insert(.29f, DOTween.To(() => entranceScale, v => entranceScale = v, 1f, .81f).SetEase(Ease.OutBack, 1.15f));
+        sequence.Insert(.78f, DOTween.To(() => barDrop, v => barDrop = v, 0f, .48f).SetEase(Ease.OutCubic));
+        sequence.Insert(.78f, menuBarGroup.DOFade(1, .28f));
         for (int i = 0; i < menuButtons.Count; ++i)
         {
             var group = menuButtons[i].GetComponent<CanvasGroup>();
             group.alpha = 0;
-            sequence.Insert(.57f + i*.064f, group.DOFade(1, .31f).SetEase(Ease.OutCubic));
+            sequence.Insert(.84f + i*.067f, group.DOFade(1, .31f).SetEase(Ease.OutCubic));
         }
-        sequence.Insert(.82f, versionText.DOFade(1, .32f));
+        sequence.Insert(1.08f, versionText.DOFade(1, .32f));
         sequence.OnComplete(() => AllowInput(true));
+        if (SceneTransit.Covering) sequence.Pause();
     }
 
     // 标题与天空分别计时，拖动与昼夜切换都不会改变标题的位置和大小。
     /// <summary>叠加待机动效并更新菜单布局</summary>
     private void LateUpdate()
     {
+        if (SceneTransit.Covering) return;
+        if (!ready && sequence != null && sequence.IsActive() && !sequence.IsPlaying()) sequence.Play();
         idle += Time.unscaledDeltaTime;
         float height = safeArea.rect.height / Mathf.Max(.1f, content.localScale.y);
         float extraHeight = Mathf.Max(0, height - content.rect.height);

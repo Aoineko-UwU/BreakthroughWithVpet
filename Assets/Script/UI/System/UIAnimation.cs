@@ -11,6 +11,9 @@ public sealed class UIAnimation : MonoBehaviour
 {
     #region Inspector配置
 
+    [Tooltip("与全屏遮罩分离的窗口内容，留空则移动根节点")]
+    [SerializeField] private RectTransform motionRoot;
+
     /// <summary>打开时使用的动画样式。</summary>
     [Tooltip("窗口打开时使用的预设动画。")]
     [SerializeField] private UIAnimationStyle openStyle = UIAnimationStyle.FadeScale;
@@ -99,7 +102,7 @@ public sealed class UIAnimation : MonoBehaviour
         EnsureInitialized();
         Kill();
         rectTransform.anchoredPosition = GetClosedPosition(openStyle);
-        rectTransform.localScale = GetClosedScale(openStyle);
+        if (!motionRoot) rectTransform.localScale = GetClosedScale(openStyle);
         canvasGroup.alpha = openStyle == UIAnimationStyle.None ? 1f : 0f;
         LockInput();
     }
@@ -176,7 +179,7 @@ public sealed class UIAnimation : MonoBehaviour
         if (initialized)
             return;
 
-        rectTransform = GetComponent<RectTransform>();
+        rectTransform = motionRoot ? motionRoot : GetComponent<RectTransform>();
         if (rectTransform == null)
             rectTransform = gameObject.AddComponent<RectTransform>();
 
@@ -219,9 +222,13 @@ public sealed class UIAnimation : MonoBehaviour
             currentSequence.Join(rectTransform.DOScale(targetScale, duration));
 
         if (IsSlide(style))
-            currentSequence.Join(rectTransform.DOAnchorPos(targetPosition, duration));
+        {
+            // 遮罩跟随根节点透明度，先铺满屏幕。只让内容在安全区内平移。
+            float delay = motionRoot && opening ? .08f : 0;
+            currentSequence.Insert(delay, rectTransform.DOAnchorPos(targetPosition, duration).SetEase(ease));
+        }
 
-        currentSequence.SetEase(ease).OnComplete(() =>
+        currentSequence.SetEase(IsSlide(style) ? Ease.Linear : ease).OnComplete(() =>
         {
             currentSequence = null;
             ApplyFinalState(style, opening);
@@ -235,7 +242,7 @@ public sealed class UIAnimation : MonoBehaviour
     private void ApplyFinalState(UIAnimationStyle style, bool opening)
     {
         rectTransform.anchoredPosition = opening ? originalAnchoredPosition : GetClosedPosition(style);
-        rectTransform.localScale = opening ? originalScale : GetClosedScale(style);
+        if (!motionRoot) rectTransform.localScale = opening ? originalScale : GetClosedScale(style);
         canvasGroup.alpha = opening ? 1f : 0f;
         canvasGroup.interactable = opening;
         canvasGroup.blocksRaycasts = opening;

@@ -50,8 +50,14 @@ public sealed class MenuCampEnvironment : MonoBehaviour
     private MainMenuView menu;
     /// <summary>当前时刻、动画累计时间与上次画面比例</summary>
     private float time01, elapsed, lastAspect;
-    /// <summary>拖拽的高度偏移与偏移起始角度</summary>
-    private float heightOffset, offsetStartAngle;
+    /// <summary>按住时的精确抓取坐标，不受时刻换算与地平线约束</summary>
+    private Vector2 dragPosition;
+    /// <summary>松开后从指针位置回到移动轨迹的进度</summary>
+    private float returnProgress = 1;
+    /// <summary>天体和光晕在正常天空中的排序</summary>
+    private int discOrder, haloOrder;
+    /// <summary>共用构图的入场计时，桌宠、帐篷和地面保持同一变换</summary>
+    private float arrival;
     /// <summary>接收环境色的桌宠渲染器</summary>
     private SpriteRenderer petRenderer;
     /// <summary>复用的桌宠材质属性块</summary>
@@ -64,6 +70,8 @@ public sealed class MenuCampEnvironment : MonoBehaviour
     private bool dragging, departing;
     /// <summary>抓取点相对日月中心的偏移</summary>
     private Vector2 grabOffset;
+    /// <summary>锁定发起拖动的手指，避免第二次触摸替换抓取点</summary>
+    private int dragFinger = -1;
     /// <summary>拖动天体对应的正午或午夜基准</summary>
     private float grabbedNoon;
     /// <summary>各云层的起始位置</summary>
@@ -103,6 +111,8 @@ public sealed class MenuCampEnvironment : MonoBehaviour
         viewCamera = camera;
         menu = view;
         time01 = initialTime;
+        discOrder = disc.sortingOrder;
+        haloOrder = halo.sortingOrder;
         cloudOrigins = new Vector3[clouds.Length];
         for (int i = 0; i < clouds.Length; i++) cloudOrigins[i] = clouds[i].transform.localPosition;
         fireOrigin = fire.transform.localPosition;
@@ -124,7 +134,8 @@ public sealed class MenuCampEnvironment : MonoBehaviour
     private void RefreshFraming()
     {
         float aspect = viewCamera.aspect;
-        float size = viewCamera.orthographicSize * 2 / Height;
+        float remaining = 1 - Mathf.Clamp01(arrival / 1.48f);
+        float size = viewCamera.orthographicSize * 2 / Height * (1 + .055f * remaining * remaining * remaining);
         if (Mathf.Approximately(lastAspect, aspect) && Mathf.Approximately(transform.localScale.y, size))
             return;
         float stretch = aspect * Height / Width;
@@ -159,38 +170,62 @@ public sealed class MenuCampEnvironment : MonoBehaviour
         if (!viewCamera) return;
         float dt = Time.unscaledDeltaTime;
         elapsed += dt;
+        if (!SceneTransit.Covering) arrival += Mathf.Min(dt, .05f);
 
         if (departing || !menu || !menu.AcceptsSkyInput)
             dragging = false;
-        else if (Input.GetMouseButtonDown(0))
-        {
-            Vector2 pointer = Input.mousePosition;
-            if (GameViewport.Contains(pointer))
-            {
-                // 同一按下事件优先交给天体，睡袋的透明留白不能触发对白。
-                BeginDrag(pointer);
-                if (!dragging && HitsSleepingPet(pointer))
-                    menu.ShowPetLine(viewCamera.WorldToScreenPoint(sleeper.position));
-            }
-        }
         else if (dragging)
         {
-            if (Input.GetMouseButton(0) || Input.GetMouseButtonUp(0))
-                DragTo(Input.mousePosition);
-            dragging = Input.GetMouseButton(0);
+            if (dragFinger >= 0) TrackFinger();
+            else
+            {
+                if (Input.GetMouseButton(0) || Input.GetMouseButtonUp(0))
+                    DragTo(Input.mousePosition);
+                dragging = Input.GetMouseButton(0);
+            }
         }
+        else if (Input.touchCount > 0)
+        {
+            var touch = Input.GetTouch(0);
+            if (touch.phase == TouchPhase.Began) Press(touch.position, touch.fingerId);
+        }
+        else if (Input.GetMouseButtonDown(0)) Press(Input.mousePosition, -1);
 
         if (dragging) return;
+        returnProgress = Mathf.MoveTowards(returnProgress, 1, dt / .92f);
         if (autoCycle)
         {
             float speed = 1 + 2 * Ramp(16, -12, disc.transform.localPosition.y);
             float next = Mathf.Repeat(time01 + speed * dt / cycleDurationSeconds, 1);
-            if (IsDay(time01) != IsDay(next)) heightOffset = 0;
             time01 = next;
         }
     }
 
-    // 在 Cinemachine 确定正交尺寸之后统一落位，兼容非整数倍率窗口。
+    /// <summary>只处理有效视口内的按下事件，天体优先于被遮盖的桌宠</summary>
+    /// <param name="point">指针位置，单位为屏幕像素</param>
+    /// <param name="finger">触点编号，鼠标使用负一</param>
+    private void Press(Vector2 point, int finger)
+    {
+        if (!GameViewport.Contains(point)) return;
+        BeginDrag(point);
+        if (dragging) dragFinger = finger;
+        else if (HitsSleepingPet(point)) menu.ShowPetLine(viewCamera.WorldToScreenPoint(sleeper.position));
+    }
+
+    /// <summary>只跟随最初按下的手指，触点取消或丢失时立即回轨</summary>
+    private void TrackFinger()
+    {
+        for (int i = 0; i < Input.touchCount; i++)
+        {
+            var touch = Input.GetTouch(i);
+            if (touch.fingerId != dragFinger) continue;
+            if (touch.phase != TouchPhase.Canceled) DragTo(touch.position);
+            dragging = touch.phase != TouchPhase.Ended && touch.phase != TouchPhase.Canceled;
+            return;
+        }
+        dragging = false;
+    }
+
     /// <summary>按构图和时刻更新场景表现</summary>
     private void LateUpdate()
     {
@@ -204,7 +239,8 @@ public sealed class MenuCampEnvironment : MonoBehaviour
     public void SetTimeOfDay01(float value)
     {
         time01 = Mathf.Repeat(value, 1);
-        heightOffset = 0;
+        dragging = false;
+        returnProgress = 1;
         if (viewCamera) Paint();
     }
 
@@ -260,8 +296,8 @@ public sealed class MenuCampEnvironment : MonoBehaviour
     /// <returns>营地局部坐标</returns>
     private Vector2 ToCamp(Vector2 screen)
     {
-        Vector2 uv = viewCamera.ScreenToViewportPoint(screen);
-        return new Vector2((uv.x - .5f) * Width, (uv.y - .5f) * Height);
+        Vector3 point = new Vector3(screen.x, screen.y, transform.position.z - viewCamera.transform.position.z);
+        return transform.InverseTransformPoint(viewCamera.ScreenToWorldPoint(point));
     }
 
     // 只命中当前可见的圆盘。按下时保留抓取偏移，避免点在边缘时跳时。
@@ -275,6 +311,8 @@ public sealed class MenuCampEnvironment : MonoBehaviour
         if (delta.sqrMagnitude > 24 * 24) return;
         grabOffset = ToCamp(screen) - (Vector2)disc.transform.localPosition;
         grabbedNoon = disc.sprite == sun ? .5f : 0;
+        dragPosition = disc.transform.localPosition;
+        returnProgress = 0;
         dragging = true;
     }
 
@@ -283,38 +321,26 @@ public sealed class MenuCampEnvironment : MonoBehaviour
     /// <param name="screen">指针的屏幕像素坐标</param>
     private void DragTo(Vector2 screen)
     {
-        if (!dragging || !GameViewport.Contains(screen)) return;
+        if (!dragging) return;
         Vector2 p = ToCamp(screen) - grabOffset;
-        if ((p - (Vector2)disc.transform.localPosition).sqrMagnitude < .0001f) return;
-        // 弧线两端靠近山脊时保留原始横坐标，避免轻点或松手改变时间。
-        float limit = Mathf.Lerp(1, .987f, Ramp(0, 24, p.y));
-        float x = Mathf.Clamp(p.x / RadiusX, -limit, limit);
+        if ((p - dragPosition).sqrMagnitude < .0001f) return;
+        dragPosition = p;
+
+        // 只用角度推算时刻。跨过山脊仍按原始触点绘制，不把坐标投回轨道。
+        float x = Mathf.Clamp(p.x / RadiusX, -1, 1);
         float angle = Mathf.Asin(x);
-        float below = Ramp(Mathf.Min(2, Orbit(angle).y), Horizon, p.y);
-        float edge = (x < 0 ? -1 : 1) * Mathf.PI * .5f;
-        angle = Mathf.Lerp(angle, edge, below);
+        float side = x < 0 ? -1 : 1;
         if (p.y < Horizon)
         {
-            // 从左、右侧拖到下半圈分别进入前一个或后一个半日。
             float depth = (Horizon - p.y) / RadiusY;
-            angle = edge + Mathf.Sign(edge) * Mathf.Atan2(depth, Mathf.Max(.08f, Mathf.Abs(x)));
+            angle = side * (Mathf.PI * .5f + Mathf.Atan2(depth, Mathf.Abs(x)));
+        }
+        else
+        {
+            float below = Ramp(Mathf.Max(Horizon + 1, Mathf.Min(2, Orbit(angle).y)), Horizon, p.y);
+            angle = Mathf.Lerp(angle, side * Mathf.PI * .5f, below);
         }
         time01 = Mathf.Repeat(grabbedNoon + angle / Tau, 1);
-        offsetStartAngle = angle;
-        heightOffset = (Mathf.Min(113, p.y) - Orbit(angle).y) * (1 - below);
-    }
-
-    // 松开后立刻沿顺时针方向走，保留落点的高度差并逐渐汇入自然轨迹。
-    /// <summary>在自然轨迹上叠加拖动产生的高度差</summary>
-    /// <param name="angle">天体相位，单位为弧度</param>
-    /// <returns>天体当前的局部坐标</returns>
-    private Vector2 DiscPosition(float angle)
-    {
-        Vector2 p = Orbit(angle);
-        float end = Mathf.Min(offsetStartAngle + .85f, Mathf.PI * .5f);
-        float remaining = 1 - Ramp(offsetStartAngle, end, angle);
-        p.y = Mathf.Min(113, p.y + heightOffset * remaining);
-        return p;
     }
 
     /// <summary>对区间内的采样值进行平滑插值</summary>
@@ -333,7 +359,11 @@ public sealed class MenuCampEnvironment : MonoBehaviour
     {
         bool day = IsDay(time01);
         float a = Mathf.DeltaAngle(day ? 180 : 0, time01 * 360) * Mathf.Deg2Rad;
-        Vector2 pos = DiscPosition(a);
+        float follow = Mathf.SmoothStep(0, 1, returnProgress);
+        Vector2 pos = Vector2.Lerp(dragPosition, Orbit(a), follow);
+        bool lifted = dragging || returnProgress < 1;
+        disc.sortingOrder = lifted ? 12 : discOrder;
+        halo.sortingOrder = lifted ? 11 : haloOrder;
         float daylightTime = Mathf.Min(time01, 1 - time01);
         float morning = Ramp(.13f, .30f, daylightTime);
         float bright = Ramp(.335f, .47f, daylightTime) * Ramp(5, 96, pos.y);
@@ -343,7 +373,7 @@ public sealed class MenuCampEnvironment : MonoBehaviour
         blendSky.sprite = daylightTime < .32f ? twilight : noon;
         blendSky.color = new Color(1, 1, 1, daylightTime < .32f ? morning : bright);
 
-        float visible = Ramp(0, .15f, Mathf.Cos(a));
+        float visible = Mathf.Lerp(1, Ramp(0, .15f, Mathf.Cos(a)), follow);
         disc.sprite = day ? sun : moon;
         disc.color = new Color(1, 1, 1, visible);
         disc.transform.localPosition = halo.transform.localPosition = pos;
@@ -377,10 +407,6 @@ public sealed class MenuCampEnvironment : MonoBehaviour
         LightCamp(darkness, bright, flicker);
         AnimateMotes(darkness, bright);
 
-        MapTimeOfDay period = darkness > .62f ? MapTimeOfDay.Midnight :
-            bright > .4f ? MapTimeOfDay.Noon : MapTimeOfDay.Sunset;
-        if (MapManager.Instance && MapManager.Instance.CurrentTime != period)
-            MapManager.Instance.SetTimeOfDay(period, .6f);
     }
 
     /// <summary>根据明暗和篝火闪烁更新营地光色</summary>

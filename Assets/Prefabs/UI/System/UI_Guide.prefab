@@ -685,10 +685,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d4d1322ed8101ff4a8ee4dcc371986bc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  motionRoot: {fileID: 7154409038162318822}
   openStyle: 5
   closeStyle: 5
-  openDuration: 0.24
-  closeDuration: 0.18
+  openDuration: 0.32
+  closeDuration: 0.22
   closedScale: 0.96
   slideDistance: 80
   openEase: 9

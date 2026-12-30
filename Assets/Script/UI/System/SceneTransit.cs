@@ -28,6 +28,10 @@ public sealed class SceneTransit : MonoBehaviour
     private float elapsed;
     /// <summary>是否已有场景切换在进行</summary>
     public static bool Busy => current;
+    /// <summary>背景仍被加载界面覆盖时延后主菜单演出</summary>
+    public static bool Covering => current && !current.revealing;
+    /// <summary>新场景完成首帧布局后开始揭开加载界面</summary>
+    private bool revealing;
 
     #endregion
 
@@ -80,18 +84,24 @@ public sealed class SceneTransit : MonoBehaviour
         }
         elapsed = 0;
         yield return prepare;
-        // Finish asset requests first. A scene waiting at 90% blocks Unity's async queue.
+        // 场景加载到九成后会阻塞异步队列，因此先完成音频和动作预热。
         var op = SceneManager.LoadSceneAsync(target);
         op.allowSceneActivation = false;
-        while (op.progress < .9f || elapsed < 1.35f) yield return null;
+        while (op.progress < .9f || elapsed < 2f) yield return null;
         Time.timeScale = 1;
         op.allowSceneActivation = true;
         yield return op;
         yield return null;
-        while (group.alpha > 0)
+        // 激活场景可能引起长帧，按可见帧限步，避免一帧跳完整个淡出。
+        Canvas.ForceUpdateCanvases();
+        group.alpha = 1;
+        revealing = true;
+        float fade = 0;
+        while (fade < 1)
         {
-            group.alpha -= Time.unscaledDeltaTime * 4;
             yield return null;
+            fade = Mathf.MoveTowards(fade, 1, Mathf.Min(.05f, Time.unscaledDeltaTime) / .56f);
+            group.alpha = 1 - Mathf.SmoothStep(0, 1, fade);
         }
         Destroy(gameObject);
     }

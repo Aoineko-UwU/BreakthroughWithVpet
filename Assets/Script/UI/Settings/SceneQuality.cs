@@ -71,7 +71,6 @@ public sealed class SceneQuality : MonoBehaviour
         }
         var ground = FindObjectOfType<GroundLighting>(true);
         if (ground) ground.Apply(quality);
-        if (MapManager.Instance) MapManager.Instance.SetAmbientParticlesEnabled(!low);
         foreach (var background in FindObjectsOfType<BackgroundControl>())
             background.SetParticlesEnabled(!low);
     }

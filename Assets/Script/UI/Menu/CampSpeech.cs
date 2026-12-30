@@ -70,22 +70,22 @@ public sealed class CampSpeech : MonoBehaviour
             previous = previous < 0 ? random.Next(count) : (previous + 1 + random.Next(count - 1)) % count;
         }
         label.text = special ? bank.tenth : bank.lines[previous];
-        label.color = special ? new Color32(226, 103, 117, 255) : CampColors.Ink;
+        label.color = special ? new Color32(255, 160, 170, 255) : new Color32(255, 246, 235, 255);
         var rect = (RectTransform)transform;
         var parent = (RectTransform)rect.parent;
         RectTransformUtility.ScreenPointToLocalPointInRectangle(parent, screenPoint, null, out var origin);
         int side = random.Next(2) == 0 ? -1 : 1;
-        float width = Mathf.Clamp(label.GetPreferredValues(label.text).x + 82, 204, 798);
-        float height = Mathf.Max(104, label.GetPreferredValues(label.text, width - 72, 800).y + 50);
+        float width = Mathf.Clamp(label.GetPreferredValues(label.text).x + 52, 162, 688);
+        float height = Mathf.Max(80, label.GetPreferredValues(label.text, width - 44, 800).y + 32);
         rect.sizeDelta = new Vector2(width, height);
-        tail.anchoredPosition = new Vector2(-side * (width * .5f - 61), -6);
+        tail.anchoredPosition = new Vector2(-side * (width * .5f - 45), -10);
         tail.localScale = new Vector3(side, 1, 1);
-        float x = origin.x + 70 + side * (width * .5f - 61 + random.Next(-18, 19));
+        float x = origin.x + 70 + side * (width * .5f - 45 + random.Next(-18, 19));
         float edge = parent.rect.width * .5f - width * .5f - 30;
-        var at = new Vector2(Mathf.Clamp(x, -edge, edge), origin.y + height * .5f + random.Next(42, 80));
-        rect.localRotation = Quaternion.Euler(0, 0, random.Next(-38, 39) * .1f);
+        var at = new Vector2(Mathf.Clamp(x, -edge, edge), origin.y + height * .5f + random.Next(36, 61));
+        rect.localRotation = Quaternion.Euler(0, 0, random.Next(-23, 24) * .1f);
         rect.anchoredPosition = at - Vector2.up * 16;
-        rect.localScale = Vector3.one * .88f;
+        rect.localScale = Vector3.one * .94f;
         motion = DOTween.Sequence().SetUpdate(true);
         motion.Append(group.DOFade(1, .12f)).Join(rect.DOAnchorPos(at, .19f).SetEase(Ease.OutQuad))
             .Join(rect.DOScale(1, .21f).SetEase(Ease.OutBack, 1.1f))

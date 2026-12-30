@@ -1151,8 +1151,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d4d1322ed8101ff4a8ee4dcc371986bc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  openStyle: 3
-  closeStyle: 3
+  motionRoot: {fileID: 0}
+  openStyle: 1
+  closeStyle: 1
   openDuration: 0.24
   closeDuration: 0.18
   closedScale: 0.96

@@ -32,10 +32,9 @@ for(let name of 'plant-house tree-house wooden-house spikes sign sign-noPaint ar
  write(a.scaled(w,h),root+name+'.png',f)
 }
 let panel=new Art(32,32);
-for(let [j,c] of ['38263f','38263f','ef93a1','ffe3cc','fff1df'].entries()){
- panel.box(j,j+2,32-2*j,28-2*j,c);panel.box(j+1,j+1,30-2*j,30-2*j,c);panel.box(j+2,j,28-2*j,32-2*j,c)
-}
+const tint='1d1b2cce';
+panel.box(0,3,32,26,tint);panel.box(1,1,30,30,tint);panel.box(3,0,26,32,tint);
 write(panel,ui+'SpeechPaper.png',ui+'RosePanel.png',true);
 let tail=new Art(16,12);
-tail.poly([0,0,15,0,0,12],'38263f');tail.poly([2,0,13,0,2,9],'ef93a1');tail.poly([3,0,12,0,3,7],'fff1df');
+tail.poly([0,0,16,0,0,12],tint);
 write(tail,ui+'SpeechTail.png',ui+'Ribbon.png');
