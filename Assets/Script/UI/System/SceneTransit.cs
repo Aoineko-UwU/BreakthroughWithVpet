@@ -4,17 +4,37 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
+/// <summary>
+/// 场景加载界面
+/// - 跨场景展示随机动作和提示并等待资源准备完成
+/// </summary>
 public sealed class SceneTransit : MonoBehaviour
 {
+    #region 配置与运行状态
+
+    [Tooltip("桌宠图像与进食动作使用的物品图像")]
     [SerializeField] private Image actor, food;
+    [Tooltip("加载标题和提示文本")]
     [SerializeField] private TMP_Text heading, tip;
+    [Tooltip("按跳动顺序排列的圆点")]
     [SerializeField] private RectTransform[] dots;
+    /// <summary>当前的跨场景加载实例</summary>
     private static SceneTransit current;
+    /// <summary>上次播放的动作编号，用于排除连续重复</summary>
     private static int lastPose = -1;
+    /// <summary>正在播放的动作帧表</summary>
     private LoadingPose pose;
+    /// <summary>动作计时，单位为秒</summary>
     private float elapsed;
+    /// <summary>是否已有场景切换在进行</summary>
     public static bool Busy => current;
 
+    #endregion
+
+    #region 场景切换与动作播放
+
+    /// <summary>创建唯一加载界面并开始切换</summary>
+    /// <param name="target">目标场景名称</param>
     public static void Go(string target)
     {
         if (Busy) return;
@@ -23,6 +43,9 @@ public sealed class SceneTransit : MonoBehaviour
         current.StartCoroutine(current.Cross(target));
     }
 
+    /// <summary>抽取动作和提示，等待预热与场景加载后退场</summary>
+    /// <param name="target">目标场景名称</param>
+    /// <returns>控制加载动画、预热和场景激活的迭代器</returns>
     private IEnumerator Cross(string target)
     {
         bool menu = target == "0_MainMenu";
@@ -73,6 +96,7 @@ public sealed class SceneTransit : MonoBehaviour
         Destroy(gameObject);
     }
 
+    /// <summary>按独立计时更新桌宠动作、食物和跳动圆点</summary>
     private void Update()
     {
         elapsed += Mathf.Min(.1f, Time.unscaledDeltaTime);
@@ -91,4 +115,6 @@ public sealed class SceneTransit : MonoBehaviour
             dots[i].anchoredPosition = new Vector2(24 * (i - 1), 10 * hop);
         }
     }
+
+    #endregion
 }

@@ -12,7 +12,10 @@ public sealed class BackgroundControl : MonoBehaviour
 {
     #region 配置
 
-    /// <summary>一套时段的天空与背景颜色</summary>
+    /// <summary>
+    /// 天空色板
+    /// - 为一个地图时段提供天空渐变和远景颜色
+    /// </summary>
     [Serializable]
     public struct SkyPalette
     {
@@ -22,7 +25,10 @@ public sealed class BackgroundControl : MonoBehaviour
         public Color backgroundTint;
     }
 
-    /// <summary>一种可由地图单独配置的环境粒子，云朵预制体也可作为此规则的来源</summary>
+    /// <summary>
+    /// 环境粒子规则
+    /// - 配置该类粒子的生成范围、频率和存活限制
+    /// </summary>
     [Serializable]
     public sealed class ParticleRule
     {
@@ -107,36 +113,65 @@ public sealed class BackgroundControl : MonoBehaviour
 
     #region 运行状态
 
+    /// <summary>天空渐变的纵向采样数</summary>
     private const int SkyHeight = 128;
+    /// <summary>背景复用块的数量上限</summary>
     private const int MaxTiles = 64;
 
+    /// <summary>用于覆盖视口的背景渲染器集合</summary>
     private readonly Dictionary<int, SpriteRenderer> tiles = new Dictionary<int, SpriteRenderer>();
+    /// <summary>本轮布局中尚可复用的背景块索引</summary>
     private readonly List<int> unusedTileIndices = new List<int>();
+    /// <summary>当前仍在管理的环境粒子</summary>
     private readonly List<ParticleInstance> particleInstances = new List<ParticleInstance>();
+    /// <summary>各生成规则的下一次尝试时刻</summary>
     private float[] nextSpawnTimes;
+    /// <summary>环境粒子的共同父节点</summary>
     private Transform particleRoot;
+    /// <summary>天空渐变渲染器</summary>
     private SpriteRenderer skyRenderer;
+    /// <summary>运行时生成的天空纹理</summary>
     private Texture2D skyTexture;
+    /// <summary>引用天空纹理的运行时精灵</summary>
     private Sprite skySprite;
+    /// <summary>写入渐变时复用的颜色数组</summary>
     private Color32[] skyPixels;
+    /// <summary>背景模板的原始颜色</summary>
     private Color templateColor;
+    /// <summary>一个背景块的世界宽度</summary>
     private float tileWidth;
+    /// <summary>拼接起点的横坐标</summary>
     private float anchorX;
+    /// <summary>接管背景前模板是否激活</summary>
     private bool templateWasActive;
+    /// <summary>当前画质是否允许环境粒子</summary>
     private bool particlesEnabled = true;
+    /// <summary>是否进入过启动流程</summary>
     private bool started;
+    /// <summary>背景资源是否准备就绪</summary>
     private bool ready;
+    /// <summary>当前帧使用的色板</summary>
     private SkyPalette currentPalette;
+    /// <summary>过渡起始色板</summary>
     private SkyPalette fromPalette;
+    /// <summary>过渡目标色板</summary>
     private SkyPalette toPalette;
+    /// <summary>色板切换总秒数</summary>
     private float transitionDuration;
+    /// <summary>色板过渡已用秒数</summary>
     private float transitionElapsed;
 
-    /// <summary>一个借出的粒子实例及其规则索引</summary>
+    /// <summary>
+    /// 环境粒子记录
+    /// - 关联对象、生成规则和最晚回收时刻
+    /// </summary>
     private struct ParticleInstance
     {
+        /// <summary>当前粒子对象</summary>
         public GameObject gameObject;
+        /// <summary>对应的生成规则下标</summary>
         public int ruleIndex;
+        /// <summary>粒子的到期时刻</summary>
         public float expiresAt;
     }
 

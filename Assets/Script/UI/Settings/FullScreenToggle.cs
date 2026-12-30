@@ -1,10 +1,16 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-/// <summary>保留旧 Toggle 模板的兼容入口，实际设置窗口使用三档选择器。</summary>
+#region 窗口模式兼容
+
+/// <summary>
+/// 旧版全屏开关
+/// - 将已有开关的选择映射到统一窗口选项
+/// </summary>
 [RequireComponent(typeof(Toggle))]
 public class FullscreenToggle : MonoBehaviour
 {
+    /// <summary>绑定开关与窗口化、无边框模式</summary>
     private void Start()
     {
         if (DisplayOptions.Mobile) { gameObject.SetActive(false); return; }
@@ -13,3 +19,5 @@ public class FullscreenToggle : MonoBehaviour
         toggle.onValueChanged.AddListener(value => DisplayOptions.Select(2, value ? 2 : 1));
     }
 }
+
+#endregion

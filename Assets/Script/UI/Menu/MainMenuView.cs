@@ -4,27 +4,50 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-/// <summary>布局保存在 UI_Mainmenu。这里仅处理菜单演出、输入和场景回调。</summary>
+/// <summary>
+/// 主菜单视图
+/// - 协调标题、菜单栏入场与桌宠梦话的显示
+/// </summary>
 public sealed class MainMenuView : MonoBehaviour
 {
+    #region 配置与运行状态
+
     [Tooltip("桌宠的营地对话框")]
     [SerializeField] private CampSpeech speech;
+    [Tooltip("标题精灵所在图像")]
     [SerializeField] private Image titleImage;
+    [Tooltip("右下角版本文本")]
     [SerializeField] private TMP_Text versionText;
+    [Tooltip("底部菜单栏的交互与透明度组件")]
     [SerializeField] private CanvasGroup menuBarGroup;
+    [Tooltip("开始、关于、指南与退出按钮")]
     [SerializeField] private Button startButton, aboutButton, guideButton, quitButton;
+    [Tooltip("按入场顺序排列的按钮")]
     [SerializeField] private List<Button> menuButtons;
+    [Tooltip("标题上的闪烁装饰图像")]
     [SerializeField] private Image[] twinkles;
 
+    /// <summary>接收按钮事件的流程控制器</summary>
     private MainMenuController controller;
+    /// <summary>窗口和标题的透明度组件</summary>
     private CanvasGroup window, titleGroup;
+    /// <summary>标题和菜单栏的静止锚点</summary>
     private Vector2 titleRest, barRest;
+    /// <summary>内容区域和安全区</summary>
     private RectTransform content, safeArea;
+    /// <summary>当前入场或退场时间线</summary>
     private Sequence sequence;
+    /// <summary>标题位移、缩放、菜单栏位移和待机计时</summary>
     private float entranceOffset, entranceScale, barDrop, idle;
+    /// <summary>入场是否结束并允许输入</summary>
     private bool ready;
 
+    /// <summary>窗口允许营地接收点击或拖动的条件</summary>
     public bool AcceptsSkyInput => ready && window.interactable && window.blocksRaycasts;
+
+    #endregion
+
+    #region 视图绑定与输入
 
     /// <summary>把角色的屏幕位置交给安全区内的对白框。</summary>
     /// <param name="point">桌宠在当前相机中的屏幕坐标</param>
@@ -33,6 +56,7 @@ public sealed class MainMenuView : MonoBehaviour
         if (AcceptsSkyInput) speech.Show(point);
     }
 
+    /// <summary>缓存组件、锚点和布局参照</summary>
     private void Awake()
     {
         window = GetComponent<CanvasGroup>();
@@ -43,8 +67,11 @@ public sealed class MainMenuView : MonoBehaviour
         barRest = Bar.anchoredPosition;
     }
 
+    /// <summary>底部菜单栏的矩形变换</summary>
     private RectTransform Bar => (RectTransform)menuBarGroup.transform;
 
+    /// <summary>注册控制器的按钮事件</summary>
+    /// <param name="owner">接收点击事件的主菜单控制器</param>
     public void BindController(MainMenuController owner)
     {
         if (controller != null)
@@ -62,18 +89,26 @@ public sealed class MainMenuView : MonoBehaviour
         quitButton.onClick.AddListener(owner.OnClickBtn_Quit);
     }
 
+    /// <summary>注销事件并结束未完成的时间线</summary>
     private void OnDestroy()
     {
         BindController(null);
         sequence?.Kill();
     }
 
+    /// <summary>同步菜单交互状态和营地输入许可</summary>
+    /// <param name="value">是否允许交互</param>
     private void AllowInput(bool value)
     {
         ready = value;
         menuBarGroup.interactable = menuBarGroup.blocksRaycasts = value;
     }
 
+    #endregion
+
+    #region 入场、待机和退场
+
+    /// <summary>依次显示标题和操作栏，完成后开放交互</summary>
     public void PlayIntro()
     {
         sequence?.Kill();
@@ -102,6 +137,7 @@ public sealed class MainMenuView : MonoBehaviour
     }
 
     // 标题与天空分别计时，拖动与昼夜切换都不会改变标题的位置和大小。
+    /// <summary>叠加待机动效并更新菜单布局</summary>
     private void LateUpdate()
     {
         idle += Time.unscaledDeltaTime;
@@ -119,6 +155,8 @@ public sealed class MainMenuView : MonoBehaviour
         }
     }
 
+    /// <summary>关闭输入并在指定时间内淡出菜单</summary>
+    /// <param name="duration">淡出秒数</param>
     public void FadeOut(float duration)
     {
         AllowInput(false);
@@ -129,4 +167,6 @@ public sealed class MainMenuView : MonoBehaviour
         sequence.Join(DOTween.To(() => barDrop, v => barDrop = v, 24f, duration).SetEase(Ease.InQuad));
         sequence.Join(versionText.DOFade(0, duration));
     }
+
+    #endregion
 }

@@ -124,9 +124,14 @@ public class DragController : Singleton<DragController>
 
     /// <summary>是否允许放置道具。</summary>
     private bool isAllowPlaceItem = false;
+    /// <summary>重叠检测结果缓冲区</summary>
     private readonly Collider2D[] overlaps = new Collider2D[10];
+    /// <summary>射线检测结果缓冲区</summary>
     private readonly List<RaycastResult> hits = new();
 
+    /// <summary>检查屏幕位置是否命中界面</summary>
+    /// <param name="position">指针屏幕坐标</param>
+    /// <returns>命中界面时返回真</returns>
     private bool OverUI(Vector2 position)
     {
         var events = EventSystem.current;
@@ -136,14 +141,17 @@ public class DragController : Singleton<DragController>
         return hits.Exists(hit => hit.module is UnityEngine.UI.GraphicRaycaster);
     }
 
+    /// <summary>当前选中物是否允许旋转</summary>
     public bool CanRotate => isSelected && currentItemData != null && currentItemData.itemID <= 49;
 
+    /// <summary>按放置规则旋转选中物</summary>
     public void RotateSelection()
     {
         if (CanRotate && previewItem && Time.timeScale > 0)
             previewItem.transform.Rotate(Vector3.forward, 15);
     }
 
+    /// <summary>取消当前选择及放置预览</summary>
     public void CancelSelection()
     {
         if (!isSelected) return;

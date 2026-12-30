@@ -95,7 +95,8 @@ public abstract class UIWindow : MonoBehaviour
         uiAnimation.PlayClose(() => CompleteClose(onCompleted));
     }
 
-    /// <summary>通知窗口被重复打开或重新置于栈顶。</summary>
+    /// <summary>更新打开参数，将窗口置于同层末尾并触发聚焦回调</summary>
+    /// <param name="data">本次打开窗口时传入的参数</param>
     internal void NotifyFocused(object data)
     {
         OpenData = data;

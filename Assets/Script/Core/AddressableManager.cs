@@ -173,6 +173,9 @@ public sealed class AddressableManager : Singleton<AddressableManager>
     #endregion
 
     // The source pools are stopped before releasing their clips. Keep common UI sounds warm.
+    /// <summary>回收目标场景不再使用的音频并预热常用片段</summary>
+    /// <param name="menu">是否切换到菜单场景</param>
+    /// <returns>控制资源释放及预热顺序的迭代器</returns>
     public IEnumerator PrepareScene(bool menu)
     {
         string[] keys = menu ? new[] { "MenuMusic", "button_click" } : new[] { "GameMusic", "cat01", "cat02" };

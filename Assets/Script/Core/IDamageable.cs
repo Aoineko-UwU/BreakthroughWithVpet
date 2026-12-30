@@ -1,3 +1,5 @@
+#region 伤害接收约定
+
 /// <summary>
 /// 可受伤对象接口
 /// - 为桌宠、敌人及可破坏物提供统一的伤害入口。
@@ -10,3 +12,5 @@ public interface IDamageable
     /// <param name="damage">本次伤害及击退信息。</param>
     void TakeDamage(DamageInfo damage);
 }
+
+#endregion

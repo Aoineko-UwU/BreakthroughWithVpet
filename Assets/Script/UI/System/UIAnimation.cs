@@ -39,10 +39,10 @@ public sealed class UIAnimation : MonoBehaviour
     [Min(0f)]
     [SerializeField] private float slideDistance = 80f;
 
-    /// <summary>打开动画缓动方式。</summary>
+    [Tooltip("打开动画的缓动曲线")]
     [SerializeField] private Ease openEase = Ease.OutQuart;
 
-    /// <summary>关闭动画缓动方式。</summary>
+    [Tooltip("关闭动画的缓动曲线")]
     [SerializeField] private Ease closeEase = Ease.InQuad;
 
     #endregion

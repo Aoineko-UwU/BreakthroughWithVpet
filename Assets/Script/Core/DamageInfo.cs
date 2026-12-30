@@ -1,19 +1,30 @@
 using UnityEngine;
 
+#region 伤害类型与参数
+
 /// <summary>
 /// 伤害来源类型
 /// - 标识伤害来自哪类玩法行为，便于后续扩展抗性与受击表现。
 /// </summary>
 public enum DamageSourceType
 {
+    /// <summary>未指定的来源</summary>
     Unknown,
+    /// <summary>桌宠普通攻击</summary>
     VpetAttack,
+    /// <summary>桌宠舞蹈攻击</summary>
     VpetDance,
+    /// <summary>敌人攻击</summary>
     Enemy,
+    /// <summary>尖刺陷阱</summary>
     Spike,
+    /// <summary>石锥陷阱</summary>
     StoneCone,
+    /// <summary>炸弹爆炸</summary>
     Bomb,
+    /// <summary>珍珠造成的伤害</summary>
     Pearl,
+    /// <summary>食物事件</summary>
     FoodEvent
 }
 
@@ -80,3 +91,5 @@ public readonly struct DamageInfo
         return new DamageInfo(amount, sourceType, targetPosition, knockback, ForceMode2D.Impulse);
     }
 }
+
+#endregion

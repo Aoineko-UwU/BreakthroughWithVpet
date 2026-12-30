@@ -37,22 +37,36 @@ public sealed class TileDepthShade : MonoBehaviour
 
     #region 运行状态
 
+    /// <summary>旧地形的主图层</summary>
     private Tilemap ground;
+    /// <summary>需要在禁用时恢复的渲染器状态</summary>
     private readonly List<RendererState> rendererStates = new List<RendererState>();
+    /// <summary>根据地形占用生成的深度图</summary>
     private Texture2D shadeTexture;
 
-    /// <summary>每个参与着色的 Tilemap 渲染器原状态。</summary>
+    /// <summary>
+    /// 地形渲染器快照
+    /// - 保存接管渲染前的材质和属性块
+    /// </summary>
     private struct RendererState
     {
+        /// <summary>参与着色的渲染器</summary>
         public TilemapRenderer renderer;
+        /// <summary>原始共享材质</summary>
         public Material material;
+        /// <summary>接管前的属性块</summary>
         public MaterialPropertyBlock properties;
     }
 
+    /// <summary>深度贴图属性编号</summary>
     private static readonly int ShadeTexId = Shader.PropertyToID("_ShadeTex");
+    /// <summary>世界投影范围属性编号</summary>
     private static readonly int ShadeRectId = Shader.PropertyToID("_ShadeRect");
+    /// <summary>深部色调属性编号</summary>
     private static readonly int DeepColorId = Shader.PropertyToID("_DeepColor");
+    /// <summary>采样网格属性编号</summary>
     private static readonly int ShadeGridId = Shader.PropertyToID("_ShadeGrid");
+    /// <summary>像素化混合强度属性编号</summary>
     private static readonly int PixelBlendId = Shader.PropertyToID("_PixelBlend");
 
     #endregion

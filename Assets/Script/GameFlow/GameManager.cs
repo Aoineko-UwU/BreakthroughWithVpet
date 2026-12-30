@@ -488,6 +488,7 @@ public class GameManager : Singleton<GameManager>
         if (!UIManager.OpenUI("Guide", (System.Action)ResumeAfterGuide)) ResumeAfterGuide();
     }
 
+    /// <summary>教程关闭后恢复游戏流程</summary>
     private void ResumeAfterGuide()
     {
         if (!this) return;
@@ -496,6 +497,7 @@ public class GameManager : Singleton<GameManager>
         Time.timeScale = 1;
     }
 
+    /// <summary>请求关闭局内玩法指南</summary>
     public void OnClickBtn_CloseGuidePanel() => UIManager.CloseUI("Guide");
 
     #endregion

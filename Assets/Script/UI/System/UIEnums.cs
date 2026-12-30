@@ -1,5 +1,7 @@
 using UnityEngine;
 
+#region 窗口配置与状态
+
 /// <summary>
 /// UI系统基础枚举
 /// - 统一描述界面所在层级、实例策略、生命周期状态与动画样式。
@@ -19,7 +21,10 @@ public enum UILayer
     Toast = 30
 }
 
-/// <summary>UI预制体的实例化策略。</summary>
+/// <summary>
+/// 窗口实例策略
+/// - 规定重复打开时复用、新建或替换窗口
+/// </summary>
 public enum UIInstanceMode
 {
     /// <summary>同一Key只保留一个实例，重复打开时复用现有界面。</summary>
@@ -32,7 +37,10 @@ public enum UIInstanceMode
     Replace = 2
 }
 
-/// <summary>UI窗口当前生命周期状态。</summary>
+/// <summary>
+/// 窗口生命周期状态
+/// - 标记窗口打开、遮盖和关闭过程
+/// </summary>
 public enum UIWindowState
 {
     /// <summary>窗口尚未打开。</summary>
@@ -48,7 +56,10 @@ public enum UIWindowState
     Closing = 3
 }
 
-/// <summary>UI统一打开和关闭动画样式。</summary>
+/// <summary>
+/// 窗口动画类型
+/// - 配置窗口入场或退场的过渡样式
+/// </summary>
 public enum UIAnimationStyle
 {
     /// <summary>不执行动画，直接切换可见状态。</summary>
@@ -75,3 +86,5 @@ public enum UIAnimationStyle
     /// <summary>从下方滑入或滑出。</summary>
     SlideFromBottom = 7
 }
+
+#endregion

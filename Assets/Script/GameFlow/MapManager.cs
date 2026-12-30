@@ -1,15 +1,24 @@
 using System;
 using UnityEngine;
 
-/// <summary>地图的时间阶段</summary>
+/// <summary>
+/// 地图时段
+/// - 区分正午、黄昏和午夜的环境预设
+/// </summary>
 public enum MapTimeOfDay
 {
+    /// <summary>正午光照</summary>
     Noon,
+    /// <summary>黄昏光照</summary>
     Sunset,
+    /// <summary>午夜光照</summary>
     Midnight
 }
 
-/// <summary>当前地图的全局光照状态，供角色或特效等系统读取</summary>
+/// <summary>
+/// 地图光照状态
+/// - 保存场景当前的光照参数以便插值
+/// </summary>
 public struct MapLightState
 {
     /// <summary>目标时段</summary>
@@ -42,7 +51,10 @@ public sealed class MapManager : Singleton<MapManager>
 {
     #region 地图与光照配置
 
-    /// <summary>一个时段的全局 2D 光配置</summary>
+    /// <summary>
+    /// 时段光照预设
+    /// - 为指定时段提供灯光参数
+    /// </summary>
     [Serializable]
     public struct LightPreset
     {
@@ -53,7 +65,7 @@ public sealed class MapManager : Singleton<MapManager>
         public float intensity;
     }
 
-    [Tooltip("本场景允许生成的地图预制体；主菜单可配置多套环境")]
+    [Tooltip("本场景允许生成的地图预制体，独立营地主菜单不读取此列表")]
     [SerializeField] private MapEnvironment[] mapPrefabs;
 
     [Tooltip("绘制地图的正交相机")]
@@ -105,9 +117,13 @@ public sealed class MapManager : Singleton<MapManager>
     /// <summary>全局光照参数变化通知，供自定义材质或特效订阅</summary>
     public event Action<MapLightState> LightingChanged;
 
+    /// <summary>过渡开始时的光照</summary>
     private MapLightState transitionStart;
+    /// <summary>要达到的光照</summary>
     private LightPreset transitionTarget;
+    /// <summary>本次过渡的总秒数</summary>
     private float transitionSeconds;
+    /// <summary>本次过渡已用秒数</summary>
     private float transitionElapsed;
 
     #endregion

@@ -1,54 +1,103 @@
 using UnityEngine;
 
-/// <summary>固定营地。美术和桌宠同属 480 × 270 的预制体坐标系，菜单相机保持静止。</summary>
+/// <summary>
+/// 营地昼夜环境
+/// - 控制日月拖动、昼夜着色、桌宠命中与环境粒子
+/// </summary>
 [DisallowMultipleComponent]
 public sealed class MenuCampEnvironment : MonoBehaviour
 {
+    #region 配置与运行状态
+
+    [Tooltip("初始时刻，取值 0 到 1")]
     [Header("昼夜时钟（0 午夜，0.5 正午）")]
     [SerializeField, Range(0, 1)] private float initialTime = 0.666f;
+    [Tooltip("是否自动推进昼夜")]
     [SerializeField] private bool autoCycle = true;
+    [Tooltip("完整昼夜周期的秒数，至少 20 秒")]
     [SerializeField, Min(20)] private float cycleDurationSeconds = 180;
 
+    [Tooltip("依次绑定基础天空、混合天空、日月、光晕及倒影")]
     [Header("天空与天体")]
     [SerializeField] private SpriteRenderer sky, blendSky, disc, halo, reflection;
+    [Tooltip("晨、昼、暮、夜四幅天空及日月精灵")]
     [SerializeField] private Sprite dawn, noon, dusk, night, sun, moon;
+    [Tooltip("按层移动的云朵")]
     [SerializeField] private SpriteRenderer[] clouds;
+    [Tooltip("湖面、岬角、松林、帐篷、火焰、火光与投影")]
     [Header("湖畔营地")]
     [SerializeField] private SpriteRenderer lake, headlands, pines, tent, fire, fireLight, shadow;
+    [Tooltip("睡姿桌宠的定位节点")]
     [SerializeField] private Transform sleeper;
+    [Tooltip("星点、柔光和风叶精灵")]
     [Header("环境粒子")]
     [SerializeField] private Sprite dot, glimmer, leaf;
+    [Tooltip("不接受场景光照的粒子材质")]
     [SerializeField] private Material unlit;
 
+    /// <summary>构图宽高与日月轨迹的水平、垂直半径</summary>
     private const float Width = 480, Height = 270, RadiusX = 214, RadiusY = 131;
+    /// <summary>地平线在营地空间中的高度</summary>
     private const float Horizon = -19;
+    /// <summary>完整一周的弧度</summary>
     private const float Tau = 2 * Mathf.PI;
+    /// <summary>调节日月轨迹的弧顶曲率</summary>
     private const float ArcPower = 1.85f;
 
+    /// <summary>营地使用的正交相机</summary>
     private Camera viewCamera;
+    /// <summary>负责控制背景输入的主菜单</summary>
     private MainMenuView menu;
+    /// <summary>当前时刻、动画累计时间与上次画面比例</summary>
     private float time01, elapsed, lastAspect;
+    /// <summary>拖拽的高度偏移与偏移起始角度</summary>
     private float heightOffset, offsetStartAngle;
+    /// <summary>接收环境色的桌宠渲染器</summary>
     private SpriteRenderer petRenderer;
+    /// <summary>复用的桌宠材质属性块</summary>
     private MaterialPropertyBlock petLighting;
+    /// <summary>营地光照参数编号</summary>
     private static readonly int CampLight = Shader.PropertyToID("_CampLight");
+    /// <summary>营地空间参数编号</summary>
     private static readonly int CampSpace = Shader.PropertyToID("_CampSpace");
+    /// <summary>正在拖动日月或处于出发流程</summary>
     private bool dragging, departing;
+    /// <summary>抓取点相对日月中心的偏移</summary>
     private Vector2 grabOffset;
+    /// <summary>拖动天体对应的正午或午夜基准</summary>
     private float grabbedNoon;
+    /// <summary>各云层的起始位置</summary>
     private Vector3[] cloudOrigins;
+    /// <summary>火焰原点与火焰、桌宠、帐篷和投影的初始缩放</summary>
     private Vector3 fireOrigin, fireScale, sleeperScale, tentScale, shadowScale;
+    /// <summary>桌宠和帐篷的初始高度</summary>
     private float sleepingY, tentY;
+    /// <summary>复用的星点、萤火虫和风叶集合</summary>
     private readonly Mote[] motes = new Mote[62];
+    /// <summary>
+    /// 营地粒子
+    /// - 保存亮点、光晕和运动参数
+    /// </summary>
     private struct Mote
     {
+        /// <summary>粒子主体与可选光晕</summary>
         public SpriteRenderer core, glow;
+        /// <summary>起始坐标、相位与速度</summary>
         public float x, y, phase, speed;
     }
 
+    /// <summary>当前时刻，按一天归一化</summary>
     public float CurrentTime01 => time01;
+    /// <summary>出发动画使用的桌宠节点</summary>
     public Transform Sleeper => sleeper;
 
+    #endregion
+
+    #region 构图与输入
+
+    /// <summary>缓存构图参照并初始化天空和粒子</summary>
+    /// <param name="camera">目标相机</param>
+    /// <param name="view">与营地关联的菜单视图</param>
     public void Initialize(Camera camera, MainMenuView view)
     {
         viewCamera = camera;
@@ -71,6 +120,7 @@ public sealed class MenuCampEnvironment : MonoBehaviour
     }
 
     // 只有相机尺寸改变时才适配。前景和桌宠的纵坐标始终保持相对地面不变。
+    /// <summary>根据画面比例调整前景并保持接地点</summary>
     private void RefreshFraming()
     {
         float aspect = viewCamera.aspect;
@@ -89,6 +139,12 @@ public sealed class MenuCampEnvironment : MonoBehaviour
         lastAspect = aspect;
     }
 
+    /// <summary>以地面为缩放基准同步调整尺寸和高度</summary>
+    /// <param name="target">需要调整的前景节点</param>
+    /// <param name="original">节点初始缩放</param>
+    /// <param name="y">节点起始高度</param>
+    /// <param name="ground">接地基准高度</param>
+    /// <param name="scale">当前构图缩放</param>
     private static void GroundedScale(Transform target, Vector3 original, float y, float ground, Vector3 scale)
     {
         target.localScale = Vector3.Scale(original, scale);
@@ -97,6 +153,7 @@ public sealed class MenuCampEnvironment : MonoBehaviour
         target.localPosition = position;
     }
 
+    /// <summary>处理指针操作并推进昼夜时间</summary>
     private void Update()
     {
         if (!viewCamera) return;
@@ -134,6 +191,7 @@ public sealed class MenuCampEnvironment : MonoBehaviour
     }
 
     // 在 Cinemachine 确定正交尺寸之后统一落位，兼容非整数倍率窗口。
+    /// <summary>按构图和时刻更新场景表现</summary>
     private void LateUpdate()
     {
         if (!viewCamera) return;
@@ -141,6 +199,8 @@ public sealed class MenuCampEnvironment : MonoBehaviour
         Paint();
     }
 
+    /// <summary>设置归一化时刻并更新场景</summary>
+    /// <param name="value">归一化时刻，超出范围时循环</param>
     public void SetTimeOfDay01(float value)
     {
         time01 = Mathf.Repeat(value, 1);
@@ -148,6 +208,7 @@ public sealed class MenuCampEnvironment : MonoBehaviour
         if (viewCamera) Paint();
     }
 
+    /// <summary>标记出发状态并结束拖拽</summary>
     public void Depart()
     {
         departing = true;
@@ -168,20 +229,35 @@ public sealed class MenuCampEnvironment : MonoBehaviour
         return blanket.sqrMagnitude <= 1 || face.sqrMagnitude <= 1;
     }
 
+    /// <summary>失焦时取消正在进行的拖动</summary>
+    /// <param name="focused">窗口是否获得焦点</param>
     private void OnApplicationFocus(bool focused)
     {
         if (!focused) dragging = false;
     }
 
+    #endregion
+
+    #region 日月轨道与拖拽
+
+    /// <summary>判断时刻是否处于日出到日落之间</summary>
+    /// <param name="time">一天中的归一化时刻</param>
+    /// <returns>白天返回真</returns>
     private static bool IsDay(float time) => time >= .25f && time < .75f;
 
     // 天顶附近的自然轨迹从固定标题上方通过。
+    /// <summary>按角度求天体在轨道上的坐标</summary>
+    /// <param name="angle">天体相位，单位为弧度</param>
+    /// <returns>营地局部坐标</returns>
     private static Vector2 Orbit(float angle)
     {
         float up = 1 - Mathf.Pow(1 - Mathf.Cos(angle), ArcPower);
         return new Vector2(Mathf.Sin(angle) * RadiusX, Horizon + up * RadiusY);
     }
 
+    /// <summary>将屏幕像素位置换算为营地坐标</summary>
+    /// <param name="screen">指针的屏幕像素坐标</param>
+    /// <returns>营地局部坐标</returns>
     private Vector2 ToCamp(Vector2 screen)
     {
         Vector2 uv = viewCamera.ScreenToViewportPoint(screen);
@@ -189,6 +265,8 @@ public sealed class MenuCampEnvironment : MonoBehaviour
     }
 
     // 只命中当前可见的圆盘。按下时保留抓取偏移，避免点在边缘时跳时。
+    /// <summary>检查指针是否命中日月并记录抓取偏移</summary>
+    /// <param name="screen">指针的屏幕像素坐标</param>
     private void BeginDrag(Vector2 screen)
     {
         if (!GameViewport.Contains(screen) || !menu.AcceptsSkyInput || departing || disc.color.a < .05f) return;
@@ -201,6 +279,8 @@ public sealed class MenuCampEnvironment : MonoBehaviour
     }
 
     // 横向决定时刻，纵向独立决定高度。拖过山脊可衔接另一半昼夜。
+    /// <summary>根据指针方向与高度调整时间和天体位置</summary>
+    /// <param name="screen">指针的屏幕像素坐标</param>
     private void DragTo(Vector2 screen)
     {
         if (!dragging || !GameViewport.Contains(screen)) return;
@@ -225,6 +305,9 @@ public sealed class MenuCampEnvironment : MonoBehaviour
     }
 
     // 松开后立刻沿顺时针方向走，保留落点的高度差并逐渐汇入自然轨迹。
+    /// <summary>在自然轨迹上叠加拖动产生的高度差</summary>
+    /// <param name="angle">天体相位，单位为弧度</param>
+    /// <returns>天体当前的局部坐标</returns>
     private Vector2 DiscPosition(float angle)
     {
         Vector2 p = Orbit(angle);
@@ -234,8 +317,18 @@ public sealed class MenuCampEnvironment : MonoBehaviour
         return p;
     }
 
+    /// <summary>对区间内的采样值进行平滑插值</summary>
+    /// <param name="a">区间起点</param>
+    /// <param name="b">区间终点</param>
+    /// <param name="t">当前采样值</param>
+    /// <returns>从零到一的混合系数</returns>
     private static float Ramp(float a, float b, float t) => Mathf.SmoothStep(0, 1, Mathf.InverseLerp(a, b, t));
 
+    #endregion
+
+    #region 昼夜绘制与环境着色
+
+    /// <summary>按时刻绘制天空、天体、云层和地景</summary>
     private void Paint()
     {
         bool day = IsDay(time01);
@@ -290,6 +383,10 @@ public sealed class MenuCampEnvironment : MonoBehaviour
             MapManager.Instance.SetTimeOfDay(period, .6f);
     }
 
+    /// <summary>根据明暗和篝火闪烁更新营地光色</summary>
+    /// <param name="darkness">夜色权重</param>
+    /// <param name="bright">日照权重</param>
+    /// <param name="flicker">火光闪烁系数</param>
     private void LightCamp(float darkness, float bright, float flicker)
     {
         // 用同一套营地坐标计算光源，角色起身或离开时营火仍固定在原处。
@@ -304,6 +401,16 @@ public sealed class MenuCampEnvironment : MonoBehaviour
         petRenderer.SetPropertyBlock(petLighting);
     }
 
+    #endregion
+
+    #region 星空与环境粒子
+
+    /// <summary>创建指定层次的环境粒子</summary>
+    /// <param name="label">粒子节点名称</param>
+    /// <param name="sprite">粒子精灵</param>
+    /// <param name="order">层内排序序号</param>
+    /// <param name="size">粒子大小</param>
+    /// <returns>新建的粒子渲染器</returns>
     private SpriteRenderer Particle(string label, Sprite sprite, int order, float size)
     {
         var sr = new GameObject(label).AddComponent<SpriteRenderer>();
@@ -316,7 +423,9 @@ public sealed class MenuCampEnvironment : MonoBehaviour
         return sr;
     }
 
+    /// <summary>星空、萤火虫和风叶在粒子数组中的分组边界</summary>
     private const int Stars = 32, Bugs = 50, Leaves = 58;
+    /// <summary>使用独立随机源建立可复用的粒子</summary>
     private void SpawnMotes()
     {
         var random = new System.Random(2145);
@@ -342,6 +451,9 @@ public sealed class MenuCampEnvironment : MonoBehaviour
         }
     }
 
+    /// <summary>按明暗程度更新各类粒子的位置和可见度</summary>
+    /// <param name="darkness">夜色权重</param>
+    /// <param name="bright">日照权重</param>
     private void AnimateMotes(float darkness, float bright)
     {
         for (int i = 0; i < motes.Length; i++)
@@ -384,4 +496,6 @@ public sealed class MenuCampEnvironment : MonoBehaviour
             m.core.color = color;
         }
     }
+
+    #endregion
 }

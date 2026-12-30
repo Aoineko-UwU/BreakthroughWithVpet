@@ -78,8 +78,10 @@ public class AudioManager : Singleton<AudioManager>
 
     #region 音频加载
 
+    /// <summary>场景版本和音乐请求序号，用于忽略过期的加载回调</summary>
     private int sceneVersion, requestId;
 
+    /// <summary>结束当前场景的音频播放并使旧回调失效</summary>
     public void EndScene()
     {
         sceneVersion++;
@@ -91,6 +93,9 @@ public class AudioManager : Singleton<AudioManager>
         playing3DSourceAddresses.Clear();
     }
 
+    /// <summary>按资源地址请求音频，仅在来源场景仍有效时回调</summary>
+    /// <param name="address">音频资源地址</param>
+    /// <param name="onLoaded">场景仍有效时接收音频的回调</param>
     private void RequestClip(string address, Action<AudioClip> onLoaded)
     {
         if (addressableManager == null)

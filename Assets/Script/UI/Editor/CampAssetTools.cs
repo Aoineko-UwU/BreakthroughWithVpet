@@ -4,17 +4,27 @@ using UnityEditor;
 using UnityEngine;
 using UnityEngine.UI;
 
-/// <summary>用项目自己的角色帧和原始时间轴生成小尺寸加载动画。每个动作只依赖一张图集。</summary>
+#region 动画烘焙与预制体同步
+
+/// <summary>
+/// 营地资源编辑工具
+/// - 在编辑器中烘焙加载动作并同步预制体文案
+/// </summary>
 public static class CampAssetTools
 {
+    /// <summary>图集中每帧的边长，单位为像素</summary>
     private const int Cell = 256;
+    /// <summary>加载图集输出目录</summary>
     private const string Art = "Assets/Textures/UI/Loading";
+    /// <summary>加载动作配置输出目录</summary>
     private const string Poses = "Assets/Resources/Loading";
+    /// <summary>按动作索引排列的源动画路径</summary>
     private static readonly string[] Sources =
     {
         "dance/dancing", "eat/eat", "fall/02_falling", "sleep/03_sleeping", "walk/01_walking", "idle/idle01"
     };
 
+    /// <summary>提取动作关键帧并写入图集和时间表</summary>
     [MenuItem("Tools/暮色营地/重建加载动画")]
     public static void Bake()
     {
@@ -44,6 +54,10 @@ public static class CampAssetTools
         }
     }
 
+    /// <summary>绘制帧序列并按帧名导入切片</summary>
+    /// <param name="name">图集名称</param>
+    /// <param name="frames">去重后的源精灵</param>
+    /// <returns>按名称排序的精灵数组</returns>
     private static Sprite[] BakeAtlas(string name, Sprite[] frames)
     {
         string path = Art + "/" + name + ".png";
@@ -92,6 +106,7 @@ public static class CampAssetTools
         return AssetDatabase.LoadAllAssetsAtPath(path).OfType<Sprite>().OrderBy(s => s.name).ToArray();
     }
 
+    /// <summary>将词典文案同步到预制体文本组件</summary>
     [MenuItem("Tools/暮色营地/同步文案到预制体")]
     public static void SyncText()
     {
@@ -117,3 +132,5 @@ public static class CampAssetTools
         }
     }
 }
+
+#endregion

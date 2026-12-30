@@ -24,7 +24,9 @@ public sealed class MenuGuideWindow : UIWindow
 
     /// <summary>当前显示的页面索引。</summary>
     private int pageIndex;
+    /// <summary>当前窗口加载的指南目录</summary>
     private GuideCatalogData catalog;
+    /// <summary>当前页标题标签</summary>
     private TMP_Text pageTitle;
 
     /// <summary>窗口创建时把原图片页替换成可扩展的列表页。</summary>
@@ -94,7 +96,9 @@ public sealed class MenuGuideWindow : UIWindow
 
     #endregion
 
+    /// <summary>关闭后执行一次的回调</summary>
     private System.Action closed;
+    /// <summary>清空并调用本次打开登记的关闭回调</summary>
     protected override void OnClosed()
     {
         var callback = closed;

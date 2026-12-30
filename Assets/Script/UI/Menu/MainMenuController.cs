@@ -8,12 +8,20 @@ using UnityEngine;
 /// </summary>
 public sealed class MainMenuController : MonoBehaviour
 {
+    #region 营地创建与菜单生命周期
+
+    [Tooltip("主菜单唯一营地预制体")]
     [SerializeField] private MenuCampEnvironment campPrefab;
+    /// <summary>本次主菜单创建的营地</summary>
     private MenuCampEnvironment camp;
+    /// <summary>当前打开的主菜单视图</summary>
     private MainMenuView mainMenuView;
+    /// <summary>是否已开始出发流程，用于阻止重复提交</summary>
     private bool startingGame;
+    /// <summary>起飞时的位置补间</summary>
     private Tween departureMotion;
 
+    /// <summary>绑定菜单视图、营地和背景音乐</summary>
     private void Start()
     {
         Time.timeScale = 1f;
@@ -41,6 +49,7 @@ public sealed class MainMenuController : MonoBehaviour
         AudioManager.Instance.PlayBGM("MenuMusic");
     }
 
+    /// <summary>处理退出当前弹窗的返回键</summary>
     private void Update()
     {
         // Esc 与 Android 返回键只退出弹窗，不能关闭主菜单本身。
@@ -49,11 +58,14 @@ public sealed class MainMenuController : MonoBehaviour
             if (UIManager.GetOpenUI(key)) { UIManager.CloseUI(key); break; }
     }
 
+    /// <summary>停止尚未结束的出发补间</summary>
     private void OnDestroy()
     {
         if (mainMenuView) mainMenuView.BindController(null);
         departureMotion?.Kill();
     }
+    #endregion
+
     #region 开始游戏与难度
 
     /// <summary>通过注册表打开难度窗口，传递本场景的游戏启动回调</summary>
@@ -77,6 +89,8 @@ public sealed class MainMenuController : MonoBehaviour
         StartCoroutine(StartAnimation());
     }
 
+    /// <summary>依次播放睡醒、待机、起飞和空中动作</summary>
+    /// <returns>控制出发动作及场景切换时机的迭代器</returns>
     private IEnumerator StartAnimation()
     {
         mainMenuView.FadeOut(.38f);

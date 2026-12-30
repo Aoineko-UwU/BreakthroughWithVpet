@@ -1,9 +1,11 @@
 using Cinemachine;
 using UnityEngine;
 
+#region 镜头对齐
+
 /// <summary>
-/// 主菜单像素镜头。
-/// 量化发生在 Camera.onPreCull，使用 Cinemachine 完成最终合成后的位置。
+/// 主菜单像素镜头
+/// - 在剔除前将相机对齐到像素网格，沿用场景中已有组件名
 /// </summary>
 [DefaultExecutionOrder(10000)]
 [DisallowMultipleComponent]
@@ -16,9 +18,12 @@ public sealed class MenuCameraPixelAB : MonoBehaviour
     [Tooltip("像素量化时保持正交镜头无旋转，防止旋转采样破坏硬像素边缘。")]
     [SerializeField] private bool lockRotation = true;
 
+    /// <summary>执行对齐的相机</summary>
     private Camera targetCamera;
+    /// <summary>锁定旋转时使用的初始朝向</summary>
     private Quaternion originalRotation;
 
+    /// <summary>缓存相机和初始旋转，缺少相机时停用</summary>
     private void Awake()
     {
         targetCamera = GetComponent<Camera>();
@@ -27,16 +32,20 @@ public sealed class MenuCameraPixelAB : MonoBehaviour
             enabled = false;
     }
 
+    /// <summary>订阅相机剔除前的通知</summary>
     private void OnEnable()
     {
         Camera.onPreCull += HandlePreCull;
     }
 
+    /// <summary>注销相机剔除前的通知</summary>
     private void OnDisable()
     {
         Camera.onPreCull -= HandlePreCull;
     }
 
+    /// <summary>仅量化目标镜头的平面坐标，按配置锁定旋转</summary>
+    /// <param name="camera">目标相机</param>
     private void HandlePreCull(Camera camera)
     {
         if (camera != targetCamera)
@@ -52,3 +61,5 @@ public sealed class MenuCameraPixelAB : MonoBehaviour
     }
 
 }
+
+#endregion

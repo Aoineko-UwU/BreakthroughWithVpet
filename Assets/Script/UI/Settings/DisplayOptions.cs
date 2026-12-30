@@ -2,15 +2,27 @@ using System;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-/// <summary>桌面和 Android 共用的画面选项，场景切换后重新绑定相机和特效。</summary>
+/// <summary>
+/// 显示选项
+/// - 按平台保存和应用帧率、画质与窗口模式
+/// </summary>
 public static class DisplayOptions
 {
+    #region 配置与运行状态
+
+    /// <summary>帧率选项，负一表示不设固定上限</summary>
     public static readonly int[] Rates = { 30, 60, 90, 120, 144, -1 };
+    /// <summary>画质名称在文案表中的键</summary>
     public static readonly string[] Presets = { "default", "smooth", "max" };
+    /// <summary>窗口模式在文案表中的键</summary>
     public static readonly string[] Modes = { "fullscreen", "windowed", "borderless" };
+    /// <summary>当前帧率选项的下标</summary>
     public static int Rate { get; private set; }
+    /// <summary>当前画质预设的下标</summary>
     public static int Quality { get; private set; }
+    /// <summary>当前窗口模式的下标</summary>
     public static int Window { get; private set; }
+    /// <summary>是否使用移动端布局与显示策略</summary>
     public static bool Mobile
     {
         get
@@ -23,6 +35,11 @@ public static class DisplayOptions
         }
     }
 
+    #endregion
+
+    #region 偏好读取与选项切换
+
+    /// <summary>启动时读取偏好并注册场景加载事件</summary>
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     private static void Boot()
     {
@@ -38,6 +55,9 @@ public static class DisplayOptions
         if (PlayerPrefs.HasKey("Display.Window") || PlayerPrefs.HasKey("IsFullScreen")) ApplyWindow();
     }
 
+    /// <summary>循环选择对应行的选项并应用更改</summary>
+    /// <param name="row">设置行号，依次对应帧率、画质和窗口</param>
+    /// <param name="value">目标选项的下标</param>
     public static void Select(int row, int value)
     {
         if (row == 0)
@@ -62,6 +82,11 @@ public static class DisplayOptions
         PlayerPrefs.Save();
     }
 
+    #endregion
+
+    #region 应用显示配置
+
+    /// <summary>按平台限制设置目标帧率</summary>
     private static void ApplyRate()
     {
         QualitySettings.vSyncCount = 0;
@@ -76,6 +101,7 @@ public static class DisplayOptions
         Application.targetFrameRate = fps;
     }
 
+    /// <summary>应用桌面窗口模式</summary>
     private static void ApplyWindow()
     {
 #if UNITY_STANDALONE_WIN && !UNITY_EDITOR
@@ -86,6 +112,7 @@ public static class DisplayOptions
 #endif
     }
 
+    /// <summary>按画质预设设置渲染参数</summary>
     private static void ApplyQuality()
     {
         int index = Quality == 1 ? 0 : Quality == 2 ? QualitySettings.names.Length - 1 : (Mobile ? 2 : 3);
@@ -96,8 +123,12 @@ public static class DisplayOptions
         ApplyRate();
     }
 
+    /// <summary>场景加载完成后重新应用画质</summary>
+    /// <param name="scene">刚加载完成的场景</param>
+    /// <param name="mode">本次场景加载方式</param>
     private static void OnScene(Scene scene, LoadSceneMode mode) => ApplyScene();
 
+    /// <summary>为当前场景应用相机和环境效果</summary>
     private static void ApplyScene()
     {
         var camera = Camera.main;
@@ -106,4 +137,6 @@ public static class DisplayOptions
         if (!visuals) visuals = camera.gameObject.AddComponent<SceneQuality>();
         visuals.Apply(Quality);
     }
+
+    #endregion
 }

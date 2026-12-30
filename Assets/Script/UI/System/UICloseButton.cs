@@ -1,5 +1,7 @@
 using UnityEngine;
 
+#region 关闭事件
+
 /// <summary>
 /// UI关闭按钮
 /// - 优先通过UIManager关闭所属窗口；未纳入管理器的过渡期场景实例则直接隐藏所属窗口。
@@ -25,3 +27,5 @@ public sealed class UICloseButton : MonoBehaviour
         window.gameObject.SetActive(false);
     }
 }
+
+#endregion
