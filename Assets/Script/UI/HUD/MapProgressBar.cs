@@ -69,7 +69,7 @@ public class MapProgressBar : Singleton<MapProgressBar>
             return;
         }
 
-        checkPointIcons[index - 1].color = new Color(1, 0.45f, 1, 1);
+        checkPointIcons[index - 1].color = CampColors.Rose;
     }
 
     #endregion

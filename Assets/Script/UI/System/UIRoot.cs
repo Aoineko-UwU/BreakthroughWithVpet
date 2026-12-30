@@ -60,8 +60,7 @@ public sealed class UIRoot : MonoBehaviour
 
         scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
         scaler.referenceResolution = new Vector2(1920f, 1080f);
-        scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
-        scaler.matchWidthOrHeight = 0.5f;
+        scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
 
         if (globalCanvas.GetComponent<GraphicRaycaster>() == null)
             globalCanvas.gameObject.AddComponent<GraphicRaycaster>();
@@ -141,6 +140,11 @@ public sealed class UIRoot : MonoBehaviour
             current.SetParent(globalCanvas.transform, false);
 
         current.SetSiblingIndex(siblingIndex);
+        if (layerName == "Toast")
+        {
+            if (!current.GetComponent<UISafeArea>()) current.gameObject.AddComponent<UISafeArea>();
+            return current;
+        }
         current.anchorMin = Vector2.zero;
         current.anchorMax = Vector2.one;
         current.offsetMin = Vector2.zero;

@@ -42,7 +42,7 @@ TextureImporter:
     wrapW: 1
   nPOTScale: 0
   lightmap: 0
-  compressionQuality: 50
+  compressionQuality: 100
   spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 1
@@ -72,8 +72,8 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
-    compressionQuality: 50
+    textureCompression: 0
+    compressionQuality: 100
     crunchedCompression: 0
     allowsAlphaSplitting: 0
     overridden: 0
@@ -85,8 +85,8 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
-    compressionQuality: 50
+    textureCompression: 0
+    compressionQuality: 100
     crunchedCompression: 0
     allowsAlphaSplitting: 0
     overridden: 0
@@ -98,8 +98,8 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
-    compressionQuality: 50
+    textureCompression: 0
+    compressionQuality: 100
     crunchedCompression: 0
     allowsAlphaSplitting: 0
     overridden: 0
@@ -111,8 +111,8 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
-    compressionQuality: 50
+    textureCompression: 0
+    compressionQuality: 100
     crunchedCompression: 0
     allowsAlphaSplitting: 0
     overridden: 0
@@ -124,8 +124,8 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
-    compressionQuality: 50
+    textureCompression: 0
+    compressionQuality: 100
     crunchedCompression: 0
     allowsAlphaSplitting: 0
     overridden: 0
@@ -597,6 +597,132 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: Mountain_23_TwinSlateNeedles
+      rect:
+        serializedVersion: 2
+        x: 756
+        y: 358
+        width: 118
+        height: 146
+      alignment: 9
+      pivot: {x: 0.5, y: 0.027397260}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 819d2e2c040c52aa9025aae0798976da
+      internalID: 21320100
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mountain_24_BrokenSlateShelf
+      rect:
+        serializedVersion: 2
+        x: 756
+        y: 238
+        width: 152
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.035714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 440b052862645db4b57e4cefead1d104
+      internalID: 21320102
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mountain_25_HeatherPatch
+      rect:
+        serializedVersion: 2
+        x: 756
+        y: 72
+        width: 104
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.062500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8252255b77c25c6896c5b25b288895d2
+      internalID: 21320104
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mountain_26_SlopeJuniper
+      rect:
+        serializedVersion: 2
+        x: 756
+        y: 144
+        width: 122
+        height: 86
+      alignment: 9
+      pivot: {x: 0.5, y: 0.046511628}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5cc65ace4c655a888a4becc0603b38a9
+      internalID: 21320106
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mountain_27_WindwardFir
+      rect:
+        serializedVersion: 2
+        x: 882
+        y: 368
+        width: 108
+        height: 136
+      alignment: 9
+      pivot: {x: 0.5, y: 0.029411765}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0698e0d2fe8a5f49be21a128d3958bba
+      internalID: 21320108
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mountain_28_TrailCairnCluster
+      rect:
+        serializedVersion: 2
+        x: 886
+        y: 146
+        width: 94
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428571}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 27a40f4dd7025619b991fe241d125078
+      internalID: 21320110
+      vertices: []
+      indices:
+      edges: []
+      weights: []
     outline: []
     physicsShape: []
     bones: []
@@ -630,6 +756,12 @@ TextureImporter:
       Mountain_20_MeadowStones: 21320006
       Mountain_21_ShortStonePillar: 21320008
       Mountain_22_PurpleFlowerTuft: 21320010
+      Mountain_23_TwinSlateNeedles: 21320100
+      Mountain_24_BrokenSlateShelf: 21320102
+      Mountain_25_HeatherPatch: 21320104
+      Mountain_26_SlopeJuniper: 21320106
+      Mountain_27_WindwardFir: 21320108
+      Mountain_28_TrailCairnCluster: 21320110
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

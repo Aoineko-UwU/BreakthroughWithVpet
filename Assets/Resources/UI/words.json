@@ -1,0 +1,264 @@
+{
+  "entries": [
+    {
+      "key": "start",
+      "value": "开始游戏"
+    },
+    {
+      "key": "guide",
+      "value": "冒险手册"
+    },
+    {
+      "key": "settings",
+      "value": "游戏设置"
+    },
+    {
+      "key": "about",
+      "value": "关于"
+    },
+    {
+      "key": "quit",
+      "value": "退出"
+    },
+    {
+      "key": "music",
+      "value": "音乐"
+    },
+    {
+      "key": "sfx",
+      "value": "音效"
+    },
+    {
+      "key": "fps",
+      "value": "帧率"
+    },
+    {
+      "key": "graphics",
+      "value": "画质"
+    },
+    {
+      "key": "window",
+      "value": "窗口模式"
+    },
+    {
+      "key": "unlimited",
+      "value": "无限制"
+    },
+    {
+      "key": "default",
+      "value": "默认"
+    },
+    {
+      "key": "smooth",
+      "value": "流畅"
+    },
+    {
+      "key": "max",
+      "value": "极致"
+    },
+    {
+      "key": "fullscreen",
+      "value": "全屏"
+    },
+    {
+      "key": "windowed",
+      "value": "窗口化"
+    },
+    {
+      "key": "borderless",
+      "value": "无边框窗口"
+    },
+    {
+      "key": "aboutTitle",
+      "value": "关于游戏"
+    },
+    {
+      "key": "aboutBody",
+      "value": "《虚拟桌宠模拟器》二周年同人作品\n献给和萝莉丝一起冒险的你\n\n角色与原作设定归原权利人所有\n仅供交流，禁止商用\n\nB 站  @葵猫猫neko\n2838116695@qq.com"
+    },
+    {
+      "key": "difficulty",
+      "value": "选择难度"
+    },
+    {
+      "key": "confirm",
+      "value": "出发"
+    },
+    {
+      "key": "easy",
+      "value": "简单"
+    },
+    {
+      "key": "normal",
+      "value": "普通"
+    },
+    {
+      "key": "hard",
+      "value": "困难"
+    },
+    {
+      "key": "easyDesc",
+      "value": "道具来得更快\n萝莉丝血量更厚，回血更快\n敌人更弱，陷阱伤害更低"
+    },
+    {
+      "key": "normalDesc",
+      "value": "道具按常规速度补充\n敌人和陷阱保持原有强度\n第一次玩可以从这里开始"
+    },
+    {
+      "key": "hardDesc",
+      "value": "补给变慢，敌人更强\n萝莉丝血量和攻击力降低\n小心脚下的陷阱"
+    },
+    {
+      "key": "difficultyNote",
+      "value": "难度只影响回血量，其他道具效果不变"
+    },
+    {
+      "key": "prev",
+      "value": "上一页"
+    },
+    {
+      "key": "next",
+      "value": "下一页"
+    },
+    {
+      "key": "pause",
+      "value": "暂停"
+    },
+    {
+      "key": "resume",
+      "value": "继续游戏"
+    },
+    {
+      "key": "return",
+      "value": "返回营地"
+    },
+    {
+      "key": "restart",
+      "value": "重新出发"
+    },
+    {
+      "key": "retry",
+      "value": "从头开始"
+    },
+    {
+      "key": "respawn",
+      "value": "回到重生点"
+    },
+    {
+      "key": "hp",
+      "value": "HP"
+    },
+    {
+      "key": "scale",
+      "value": "缩放"
+    },
+    {
+      "key": "items",
+      "value": "道具"
+    },
+    {
+      "key": "intro1",
+      "value": "准备好了吗"
+    },
+    {
+      "key": "intro2",
+      "value": "萝莉丝"
+    },
+    {
+      "key": "intro3",
+      "value": "萝莉丝，出发！"
+    },
+    {
+      "key": "win1",
+      "value": "呼，差一点就被追上了"
+    },
+    {
+      "key": "win2",
+      "value": "主人，我们到啦！"
+    },
+    {
+      "key": "win3",
+      "value": "跑得比风还快喵！"
+    },
+    {
+      "key": "love1",
+      "value": "好感度 +50"
+    },
+    {
+      "key": "love2",
+      "value": "好感度 +100"
+    },
+    {
+      "key": "love3",
+      "value": "好感度 +114514"
+    },
+    {
+      "key": "lost",
+      "value": "摔了一跤，再来一次吧"
+    },
+    {
+      "key": "speedUp",
+      "value": "跑得更快了"
+    },
+    {
+      "key": "attackUp",
+      "value": "攻击力提升"
+    },
+    {
+      "key": "loading",
+      "value": "正在赶路"
+    },
+    {
+      "key": "toGame",
+      "value": "前往冒险"
+    },
+    {
+      "key": "toMenu",
+      "value": "返回营地"
+    },
+    {
+      "key": "tipCaption",
+      "value": "旅途小记"
+    },
+    {
+      "key": "tip0",
+      "value": "前面有断桥？试试把木头横过来"
+    },
+    {
+      "key": "tip1",
+      "value": "踩亮重生点，下次就能少走一段路"
+    },
+    {
+      "key": "tip2",
+      "value": "在低洼处放个弹簧，帮萝莉丝跳出去"
+    },
+    {
+      "key": "tip3",
+      "value": "炸弹会引爆附近的炸弹，记得算好时机"
+    },
+    {
+      "key": "tip4",
+      "value": "萝莉丝唱歌时会慢慢回血，还能挡住伤害"
+    },
+    {
+      "key": "tip5",
+      "value": "在营地拖动太阳，看看月亮从哪边升起"
+    },
+    {
+      "key": "tip6",
+      "value": "传送珍珠落在哪里，萝莉丝就会出现在哪里"
+    },
+    {
+      "key": "tip7",
+      "value": "金苹果能立刻回血，留一颗应急吧"
+    },
+    {
+      "key": "rotate",
+      "value": "旋转"
+    },
+    {
+      "key": "cancel",
+      "value": "取消"
+    }
+  ]
+}

@@ -20,7 +20,7 @@ public class AudioManager : Singleton<AudioManager>
     [Tooltip("用于播放空间音效的 3D AudioSource 列表。请确保列表中的元素不重复。")]
     [SerializeField] private List<AudioSource> audioSources3DPool;
 
-    /// <summary>统一提供音频加载、Label预加载和句柄管理的Addressables管理器。</summary>
+    /// <summary>统一提供音频加载和句柄管理的Addressables管理器。</summary>
     private AddressableManager addressableManager;
 
     /// <summary>已登记的 2D 音源与音频资源地址映射。</summary>
@@ -68,6 +68,8 @@ public class AudioManager : Singleton<AudioManager>
         if (Instance != this)
             return;
 
+        _currentBgmVolume = PlayerPrefs.GetFloat("Volume.Music", _currentBgmVolume);
+        _currentSfxVolume = PlayerPrefs.GetFloat("Volume.Effects", _currentSfxVolume);
         // 音频管理器是项目现有的全局入口，确保Addressables管理器随其一并建立。
         addressableManager = AddressableManager.GetOrCreate(gameObject);
     }
@@ -76,17 +78,29 @@ public class AudioManager : Singleton<AudioManager>
 
     #region 音频加载
 
-    /// <summary>
-    /// 通过统一Addressables管理器请求音频；缓存命中时同步返回，未命中时异步加载。
-    /// </summary>
-    /// <param name="address">非空的 Addressables 音频资源地址。</param>
-    /// <param name="onLoaded">资源可用时执行的回调；缓存命中时同步执行，加载失败时不调用。</param>
+    private int sceneVersion, requestId;
+
+    public void EndScene()
+    {
+        sceneVersion++;
+        ClearBGM();
+        foreach (var pool in new[] { audioSourcePool, audioSources3DPool })
+            foreach (var source in pool)
+                if (source) { source.Stop(); source.clip = null; }
+        playingSourceAddresses.Clear();
+        playing3DSourceAddresses.Clear();
+    }
+
     private void RequestClip(string address, Action<AudioClip> onLoaded)
     {
         if (addressableManager == null)
             addressableManager = AddressableManager.GetOrCreate(gameObject);
 
-        addressableManager.LoadAsset(address, onLoaded);
+        int version = sceneVersion;
+        addressableManager.LoadAsset<AudioClip>(address, clip =>
+        {
+            if (this && version == sceneVersion) onLoaded(clip);
+        });
     }
 
     #endregion
@@ -268,9 +282,10 @@ public class AudioManager : Singleton<AudioManager>
     /// <param name="address">Addressables 背景音乐资源地址。</param>
     public void PlayBGM(string address)
     {
+        int request = ++requestId;
         RequestClip(address, clip =>
         {
-            if (bgmAudioSource == null)
+            if (request != requestId || bgmAudioSource == null)
                 return;
 
             bgmAudioSource.volume = _currentBgmVolume;
@@ -284,6 +299,7 @@ public class AudioManager : Singleton<AudioManager>
     /// </summary>
     public void ClearBGM()
     {
+        ++requestId;
         if (bgmAudioSource == null)
             return;
 
@@ -321,6 +337,7 @@ public class AudioManager : Singleton<AudioManager>
     {
         _currentBgmVolume = Mathf.Clamp01(volume);
         bgmAudioSource.volume = _currentBgmVolume;
+        PlayerPrefs.SetFloat("Volume.Music", _currentBgmVolume);
     }
 
     /// <summary>
@@ -330,6 +347,7 @@ public class AudioManager : Singleton<AudioManager>
     public void SetSfxVolume(float volume)
     {
         _currentSfxVolume = Mathf.Clamp01(volume);
+        PlayerPrefs.SetFloat("Volume.Effects", _currentSfxVolume);
 
         //立刻更新池里所有空闲或正在播放的 2D 源
         foreach (var src in audioSourcePool)

@@ -100,13 +100,16 @@ public sealed class UITransition : MonoBehaviour
 
         currentTween?.Kill();
         transitionImage.enabled = true;
-        color.a = Mathf.Clamp01(alpha);
-        currentTween = transitionImage.DOFade(color.a, Mathf.Max(0f, duration))
+        // 复用过渡层时保留当前透明度，并应用这次过渡指定的颜色。
+        color.a = transitionImage.color.a;
+        transitionImage.color = color;
+        float targetAlpha = Mathf.Clamp01(alpha);
+        currentTween = transitionImage.DOFade(targetAlpha, Mathf.Max(0f, duration))
             .SetUpdate(true)
             .OnComplete(() =>
             {
                 currentTween = null;
-                transitionImage.enabled = color.a > 0f;
+                transitionImage.enabled = targetAlpha > 0f;
                 onComplete?.Invoke();
             });
     }

@@ -22,17 +22,17 @@ public sealed class UIAnimation : MonoBehaviour
     /// <summary>打开动画时长。</summary>
     [Tooltip("打开动画时长，单位为秒。")]
     [Min(0f)]
-    [SerializeField] private float openDuration = 0.2f;
+    [SerializeField] private float openDuration = 0.24f;
 
     /// <summary>关闭动画时长。</summary>
     [Tooltip("关闭动画时长，单位为秒。")]
     [Min(0f)]
-    [SerializeField] private float closeDuration = 0.16f;
+    [SerializeField] private float closeDuration = 0.18f;
 
     /// <summary>缩放动画的初始比例。</summary>
     [Tooltip("缩放类动画的起始比例，建议保持在0.8到1之间。")]
     [Range(0.1f, 1f)]
-    [SerializeField] private float closedScale = 0.92f;
+    [SerializeField] private float closedScale = 0.96f;
 
     /// <summary>滑入动画的偏移量。</summary>
     [Tooltip("纵向滑动距离；横向滑动至少移动一个UI层宽度。")]
@@ -40,10 +40,10 @@ public sealed class UIAnimation : MonoBehaviour
     [SerializeField] private float slideDistance = 80f;
 
     /// <summary>打开动画缓动方式。</summary>
-    [SerializeField] private Ease openEase = Ease.OutCubic;
+    [SerializeField] private Ease openEase = Ease.OutQuart;
 
     /// <summary>关闭动画缓动方式。</summary>
-    [SerializeField] private Ease closeEase = Ease.InCubic;
+    [SerializeField] private Ease closeEase = Ease.InQuad;
 
     #endregion
 

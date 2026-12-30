@@ -54,7 +54,7 @@ public class CameraScaleBar : MonoBehaviour
         //差值若大于某阈值则进行平滑过渡
         if (differenceValue > 0.05f)
         {
-            virtualCamera.m_Lens.OrthographicSize = Mathf.Lerp(virtualCamera.m_Lens.OrthographicSize, _newScale, scaleLerp);
+            virtualCamera.m_Lens.OrthographicSize = Mathf.Lerp(virtualCamera.m_Lens.OrthographicSize, _newScale, 1f - Mathf.Pow(1f - scaleLerp, Time.deltaTime * 60f));
         }
 
         KeyControl();

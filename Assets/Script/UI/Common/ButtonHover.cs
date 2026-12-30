@@ -1,63 +1,45 @@
+using DG.Tweening;
 using UnityEngine;
 using UnityEngine.EventSystems;
-using TMPro;
+using UnityEngine.UI;
 
-/// <summary>
-/// 按钮悬停类
-/// - 在交互允许时切换按钮文本颜色并播放悬停音效。
-/// </summary>
-public class ButtonHover : MonoBehaviour, IPointerEnterHandler ,IPointerExitHandler
+/// <summary>保持按钮文字和选中色不变，只在指针与触屏操作时做小幅反馈。</summary>
+[RequireComponent(typeof(Button))]
+public sealed class ButtonHover : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler,
+    IPointerDownHandler, IPointerUpHandler
 {
-    #region 配置与运行状态
+    private Button button;
+    private Vector3 rest;
+    private Tween tween;
 
-    [Tooltip("响应悬停状态变化的文本组件。")]
-    [SerializeField] private TextMeshProUGUI text;
-
-    /// <summary>原始颜色。</summary>
-    private Color initColor;
-
-    /// <summary>指针悬停且允许交互时使用的文本颜色。</summary>
-    private Color targetColor = new Color(1f, 0.8f, 0, 1f);
-
-    [Tooltip("是否允许按钮悬停变色及播放音效。")]
-    public bool isAllowUse = false;
-
-    #endregion
-
-    #region 悬停反馈
-
-    /// <summary>
-    /// 缓存按钮文本的初始颜色，供指针离开时恢复。
-    /// </summary>
-    private void Start()
+    private void Awake()
     {
-        if (text != null)
-            initColor = text.color;     //存储文字初始颜色
+        button = GetComponent<Button>();
+        rest = transform.localScale;
     }
 
-    /// <summary>
-    /// 允许悬停交互时改变文本颜色并播放音效。
-    /// </summary>
-    /// <param name="eventData">事件系统提供的指针信息，本方法不读取其中的字段。</param>
-    public void OnPointerEnter(PointerEventData eventData)
+    public void OnPointerEnter(PointerEventData e)
     {
-        if (isAllowUse)
-        {
-            if(text != null)
-                text.color = targetColor;
-            AudioManager.Instance.PlaySound("button_hover");
-        }
+        if (DisplayOptions.Mobile || !button.IsInteractable()) return;
+        if (AudioManager.Instance) AudioManager.Instance.PlaySound("button_hover");
+        Scale(1.025f);
+    }
+    public void OnPointerExit(PointerEventData e) => Scale(1);
+    public void OnPointerDown(PointerEventData e)
+    {
+        if (button.IsInteractable()) Scale(.962f);
+    }
+    public void OnPointerUp(PointerEventData e) => Scale(1);
+
+    private void Scale(float amount)
+    {
+        tween?.Kill();
+        tween = transform.DOScale(rest * amount, .12f).SetEase(Ease.OutCubic).SetUpdate(true).OnKill(() => tween = null);
     }
 
-    /// <summary>
-    /// 允许悬停交互且文本存在时恢复初始颜色。
-    /// </summary>
-    /// <param name="eventData">事件系统提供的指针信息，本方法不读取其中的字段。</param>
-    public void OnPointerExit(PointerEventData eventData)
+    private void OnDisable()
     {
-        if(isAllowUse && text != null)
-            text.color = initColor;
+        tween?.Kill();
+        transform.localScale = rest;
     }
-
-    #endregion
 }

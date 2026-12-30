@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 /// <summary>
 /// 道具拖拽控制类
@@ -47,12 +48,12 @@ public class DragController : Singleton<DragController>
     }
 
     /// <summary>
-    /// 先更新预览与处理输入，再计算当前帧的放置许可。
+    /// 预览和放置仅在可操作的游戏帧中更新。
     /// </summary>
     void Update()
     {
-        PreItemAndCheckKey();   //更新预览物体位置并监听按键
-        CheckPlaceItem();       //监测是否能够放置物体
+        if (!previewItem || Time.timeScale == 0 || SceneTransit.Busy) return;
+        PreItemAndCheckKey();
     }
 
     #endregion
@@ -86,17 +87,21 @@ public class DragController : Singleton<DragController>
         //为空检查
         if (previewItem != null)
         {
-            // 跟随鼠标
-            Vector3 mousePosition = Camera.main.ScreenToWorldPoint(Input.mousePosition);
-            previewItem.transform.position = new Vector3(mousePosition.x, mousePosition.y, 0f);
-
-            // 判断是否点击左键放置
-            if (Input.GetMouseButtonDown(0)) // 左键点击放置
+            bool inside = GameViewport.Contains(Input.mousePosition);
+            preItemSprite.enabled = inside;
+            if (!inside) return;
+            bool place = Input.GetMouseButtonDown(0);
+            if (place && OverUI(Input.mousePosition)) return;
+            // 手机上按下的位置可能与上一帧预览完全不同，按实际落点重新验碰。
+            Vector3 point = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+            previewItem.transform.position = new Vector3(point.x, point.y, 0f);
+            if (place) Physics2D.SyncTransforms();
+            CheckPlaceItem();
+            if (place)
             {
-                if (GameManager.Instance.isAllowPlayerControl)
-                    TryPlaceItem();
-                else
-                    CancelDrag();
+                if (GameManager.Instance.isAllowPlayerControl) TryPlaceItem();
+                else CancelDrag();
+                return;
             }
 
             // 判断是否点击右键取消
@@ -119,6 +124,32 @@ public class DragController : Singleton<DragController>
 
     /// <summary>是否允许放置道具。</summary>
     private bool isAllowPlaceItem = false;
+    private readonly Collider2D[] overlaps = new Collider2D[10];
+    private readonly List<RaycastResult> hits = new();
+
+    private bool OverUI(Vector2 position)
+    {
+        var events = EventSystem.current;
+        if (!events) return false;
+        var pointer = new PointerEventData(events) { position = position };
+        events.RaycastAll(pointer, hits);
+        return hits.Exists(hit => hit.module is UnityEngine.UI.GraphicRaycaster);
+    }
+
+    public bool CanRotate => isSelected && currentItemData != null && currentItemData.itemID <= 49;
+
+    public void RotateSelection()
+    {
+        if (CanRotate && previewItem && Time.timeScale > 0)
+            previewItem.transform.Rotate(Vector3.forward, 15);
+    }
+
+    public void CancelSelection()
+    {
+        if (!isSelected) return;
+        CancelDrag();
+        AudioManager.Instance.PlaySound("slot_cancel");
+    }
 
     /// <summary>
     /// 对编号不大于 49 的预览进行非触发碰撞体重叠检测并着色，其他编号默认允许放置。
@@ -140,10 +171,9 @@ public class DragController : Singleton<DragController>
                 {
                     ContactFilter2D filter = new ContactFilter2D();     //准备一个 ContactFilter2D
                     filter.useTriggers = false;                         // 排除其他触发器，只检查实体碰撞体。
-                    Collider2D[] results = new Collider2D[10];          //存储检测到的碰撞体
 
                     //执行重叠检测
-                    int hitCount = collider.OverlapCollider(filter, results);
+                    int hitCount = collider.OverlapCollider(filter, overlaps);
 
                     //如果有碰撞体，设置为不能放置，并更改渲染颜色
                     if (hitCount > 0)

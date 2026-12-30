@@ -319,7 +319,7 @@ public sealed class VpetState_Eat : VpetStateBase
     /// <returns>控制加速增益持续时间的协程迭代器。</returns>
     private IEnumerator EatSpeedUp()
     {
-        ShowText("速度提升↑↑");
+        ShowText(GameWords.Get("speedUp"));
         AudioManager.Instance.PlaySound("getBuff");
         effect.ActivateSpeedBuff();
         ObjectPoolManager pool = ObjectPoolManager.GetOrCreate();
@@ -337,7 +337,7 @@ public sealed class VpetState_Eat : VpetStateBase
     private IEnumerator EatAttackUp()
     {
         AudioManager.Instance.PlaySound("getBuff");
-        ShowText("攻击提升↑↑");
+        ShowText(GameWords.Get("attackUp"));
         health.SetKnockBack(false);
         ObjectPoolManager pool = ObjectPoolManager.GetOrCreate();
         GameObject particle = pool.Spawn(attackUpParticle, ownerTransform.position, Quaternion.identity, ownerTransform);

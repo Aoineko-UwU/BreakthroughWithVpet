@@ -117,7 +117,7 @@ public class VpetHealthSystem : MonoBehaviour, IDamageable
         _vpetCurrentHealth = vpetHealth;                //更新当前生命值
         _sliderHealthBar.maxValue = vpetHealth;         //血条Value最大值更改为Vpet生命值
         _sliderHealthBar.value = _vpetCurrentHealth;    //将Vpet当前生命值更新到血条Value
-        _sliderHealthFill.color = SetColor("#83ff58");  //初始化血条颜色
+        _sliderHealthFill.color = SetColor("#86dfbf");  //初始化血条颜色
 
         //初始化桌宠头像状态
         _currentAvatarState = VpetAvatarState.healthy;  //初始为健康状态
@@ -166,19 +166,19 @@ public class VpetHealthSystem : MonoBehaviour, IDamageable
                 //健康状态时
                 case VpetAvatarState.healthy:
                     _stateAvatar.sprite = _healthy;
-                    _sliderHealthFill.color = SetColor("#83ff58");   //绿色血条
+                    _sliderHealthFill.color = SetColor("#86dfbf");   //绿色血条
                     break;
 
                 //普通状态时
                 case VpetAvatarState.normal:
                     _stateAvatar.sprite = _normal;
-                    _sliderHealthFill.color = SetColor("#fff958");   //黄色血条
+                    _sliderHealthFill.color = SetColor("#ffcd85");   //黄色血条
                     break;
 
                 //危险状态时
                 case VpetAvatarState.bad:
                     _stateAvatar.sprite = _bad;
-                    _sliderHealthFill.color = SetColor("#ff7058");   //红色血条
+                    _sliderHealthFill.color = SetColor("#ff758b");   //红色血条
                     break;
 
                 default:
@@ -226,7 +226,7 @@ public class VpetHealthSystem : MonoBehaviour, IDamageable
     /// <summary>
     /// 解析 HTML 格式颜色字符串。
     /// </summary>
-    /// <param name="hexColor">要解析的颜色文本，例如 #83ff58。</param>
+    /// <param name="hexColor">要解析的颜色文本，例如 #86dfbf。</param>
     /// <returns>解析输出的颜色；解析失败时保留 Unity 接口给出的输出值。</returns>
     private Color SetColor(string hexColor)
     {

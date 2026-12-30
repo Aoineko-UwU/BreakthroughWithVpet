@@ -42,7 +42,7 @@ TextureImporter:
     wrapW: 1
   nPOTScale: 0
   lightmap: 0
-  compressionQuality: 50
+  compressionQuality: 100
   spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 1
@@ -72,8 +72,8 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
-    compressionQuality: 50
+    textureCompression: 0
+    compressionQuality: 100
     crunchedCompression: 0
     allowsAlphaSplitting: 0
     overridden: 0
@@ -85,8 +85,8 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
-    compressionQuality: 50
+    textureCompression: 0
+    compressionQuality: 100
     crunchedCompression: 0
     allowsAlphaSplitting: 0
     overridden: 0
@@ -98,8 +98,8 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
-    compressionQuality: 50
+    textureCompression: 0
+    compressionQuality: 100
     crunchedCompression: 0
     allowsAlphaSplitting: 0
     overridden: 0
@@ -111,8 +111,8 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
-    compressionQuality: 50
+    textureCompression: 0
+    compressionQuality: 100
     crunchedCompression: 0
     allowsAlphaSplitting: 0
     overridden: 0
@@ -124,8 +124,8 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
-    compressionQuality: 50
+    textureCompression: 0
+    compressionQuality: 100
     crunchedCompression: 0
     allowsAlphaSplitting: 0
     overridden: 0
@@ -597,6 +597,132 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: Desert_23_LeaningCactus
+      rect:
+        serializedVersion: 2
+        x: 744
+        y: 388
+        width: 114
+        height: 156
+      alignment: 9
+      pivot: {x: 0.5, y: 0.025641026}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5880c02628e5585b8063335511dba5bb
+      internalID: 21320100
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desert_24_ErodedButte
+      rect:
+        serializedVersion: 2
+        x: 866
+        y: 410
+        width: 140
+        height: 134
+      alignment: 9
+      pivot: {x: 0.5, y: 0.029850746}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cde445364115542b9d4fa7f4a8ba9837
+      internalID: 21320102
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desert_25_WeatheredArch
+      rect:
+        serializedVersion: 2
+        x: 744
+        y: 264
+        width: 152
+        height: 116
+      alignment: 9
+      pivot: {x: 0.5, y: 0.034482759}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f0ebb966225b5f9b86761159923eab3f
+      internalID: 21320104
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desert_26_ChalkScree
+      rect:
+        serializedVersion: 2
+        x: 744
+        y: 192
+        width: 118
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.062500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ea92e673ff34542e82a5ee1a6ca73fcc
+      internalID: 21320106
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desert_27_ThornClump
+      rect:
+        serializedVersion: 2
+        x: 870
+        y: 192
+        width: 90
+        height: 64
+      alignment: 9
+      pivot: {x: 0.5, y: 0.062500000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 800685061ba95a7fa591b070b74ce9bc
+      internalID: 21320108
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Desert_28_DryDriftwood
+      rect:
+        serializedVersion: 2
+        x: 744
+        y: 124
+        width: 120
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.100000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 34ff65cc006e53c69bad2e4ddc6cc3ec
+      internalID: 21320110
+      vertices: []
+      indices:
+      edges: []
+      weights: []
     outline: []
     physicsShape: []
     bones: []
@@ -630,6 +756,12 @@ TextureImporter:
       Desert_20_ForkedDryBranch: 21320006
       Desert_21_FlatSandstone: 21320008
       Desert_22_FanDryGrass: 21320010
+      Desert_23_LeaningCactus: 21320100
+      Desert_24_ErodedButte: 21320102
+      Desert_25_WeatheredArch: 21320104
+      Desert_26_ChalkScree: 21320106
+      Desert_27_ThornClump: 21320108
+      Desert_28_DryDriftwood: 21320110
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

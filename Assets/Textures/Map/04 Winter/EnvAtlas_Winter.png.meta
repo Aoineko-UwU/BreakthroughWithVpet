@@ -42,7 +42,7 @@ TextureImporter:
     wrapW: 1
   nPOTScale: 0
   lightmap: 0
-  compressionQuality: 50
+  compressionQuality: 100
   spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 1
@@ -72,8 +72,8 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
-    compressionQuality: 50
+    textureCompression: 0
+    compressionQuality: 100
     crunchedCompression: 0
     allowsAlphaSplitting: 0
     overridden: 0
@@ -85,8 +85,8 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
-    compressionQuality: 50
+    textureCompression: 0
+    compressionQuality: 100
     crunchedCompression: 0
     allowsAlphaSplitting: 0
     overridden: 0
@@ -98,8 +98,8 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
-    compressionQuality: 50
+    textureCompression: 0
+    compressionQuality: 100
     crunchedCompression: 0
     allowsAlphaSplitting: 0
     overridden: 0
@@ -111,8 +111,8 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
-    compressionQuality: 50
+    textureCompression: 0
+    compressionQuality: 100
     crunchedCompression: 0
     allowsAlphaSplitting: 0
     overridden: 0
@@ -124,8 +124,8 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
-    compressionQuality: 50
+    textureCompression: 0
+    compressionQuality: 100
     crunchedCompression: 0
     allowsAlphaSplitting: 0
     overridden: 0
@@ -597,6 +597,132 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: Winter_23_LeewardSpruce
+      rect:
+        serializedVersion: 2
+        x: 724
+        y: 504
+        width: 130
+        height: 160
+      alignment: 9
+      pivot: {x: 0.5, y: 0.025000000}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 97361a1ded1d5e4d84bc7e96d848446f
+      internalID: 21320100
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Winter_24_FrostedRowan
+      rect:
+        serializedVersion: 2
+        x: 862
+        y: 518
+        width: 140
+        height: 146
+      alignment: 9
+      pivot: {x: 0.5, y: 0.027397260}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9ae04a6dbb7e5d98ab94fd90c8d31e01
+      internalID: 21320102
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Winter_25_SnowDeadfall
+      rect:
+        serializedVersion: 2
+        x: 724
+        y: 338
+        width: 126
+        height: 66
+      alignment: 9
+      pivot: {x: 0.5, y: 0.090909091}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 58b90a79a87f5aa586a860fd418db4d3
+      internalID: 21320104
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Winter_26_WindPackedBoulders
+      rect:
+        serializedVersion: 2
+        x: 866
+        y: 418
+        width: 126
+        height: 78
+      alignment: 9
+      pivot: {x: 0.5, y: 0.076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 14c2a695c41c5161a09e45a40e1ef745
+      internalID: 21320106
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Winter_27_FrostSedges
+      rect:
+        serializedVersion: 2
+        x: 858
+        y: 338
+        width: 92
+        height: 66
+      alignment: 9
+      pivot: {x: 0.5, y: 0.060606061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dc0f173460675263a51391b311de8277
+      internalID: 21320108
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Winter_28_SnowJuniper
+      rect:
+        serializedVersion: 2
+        x: 724
+        y: 412
+        width: 134
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.047619048}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e5461f0d5c865ffdbfb85a233c62408c
+      internalID: 21320110
+      vertices: []
+      indices:
+      edges: []
+      weights: []
     outline: []
     physicsShape: []
     bones: []
@@ -630,6 +756,12 @@ TextureImporter:
       Winter_20_FrostGrassFan: 21320006
       Winter_21_FlatSnowStone: 21320008
       Winter_22_CreepingSnowShrub: 21320010
+      Winter_23_LeewardSpruce: 21320100
+      Winter_24_FrostedRowan: 21320102
+      Winter_25_SnowDeadfall: 21320104
+      Winter_26_WindPackedBoulders: 21320106
+      Winter_27_FrostSedges: 21320108
+      Winter_28_SnowJuniper: 21320110
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

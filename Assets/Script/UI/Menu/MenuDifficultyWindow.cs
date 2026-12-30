@@ -82,11 +82,14 @@ public sealed class MenuDifficultyWindow : UIWindow
     private void SetSelection(GameDifficultyLevel difficulty)
     {
         selectedDifficulty = difficulty;
-        string[] names = { "简单", "普通", "困难" };
+        string[] names = { "easy", "normal", "hard" };
         for (int index = 0; index < difficultyButtons.Length; index++)
         {
             TMP_Text label = difficultyButtons[index].GetComponentInChildren<TMP_Text>(true);
-            label.text = index == (int)difficulty ? $"· {names[index]} ·" : names[index];
+            label.text = GameWords.Get(names[index]);
+            bool selected = index == (int)difficulty;
+            difficultyButtons[index].image.color = selected ? CampColors.Rose : CampColors.Raised;
+            label.color = selected ? CampColors.Ink : CampColors.Cream;
         }
 
         description.text = GetDescription(difficulty);
@@ -99,9 +102,9 @@ public sealed class MenuDifficultyWindow : UIWindow
     {
         return difficulty switch
         {
-            GameDifficultyLevel.Easy => "简单\n物品刷新更快\n桌宠生命、恢复与攻击能力提升\n陷阱伤害减少，怪物属性弱化",
-            GameDifficultyLevel.Normal => "普通\n常规的游戏难度\n战斗、道具与环境各方面均衡",
-            GameDifficultyLevel.Hard => "困难\n物品刷新速度变慢\n桌宠生命与战斗能力削弱\n陷阱更具威胁，怪物属性提升",
+            GameDifficultyLevel.Easy => GameWords.Get("easyDesc"),
+            GameDifficultyLevel.Normal => GameWords.Get("normalDesc"),
+            GameDifficultyLevel.Hard => GameWords.Get("hardDesc"),
             _ => throw new ArgumentOutOfRangeException(nameof(difficulty), difficulty, "未知的游戏难度。")
         };
     }

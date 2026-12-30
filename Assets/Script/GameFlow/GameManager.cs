@@ -29,8 +29,7 @@ public class GameManager : Singleton<GameManager>
     [Tooltip("失败面板。")]
     [SerializeField] private GameObject losePanel;
 
-    [Tooltip("游戏设置面板。")]
-    [SerializeField] private GameObject gameSetPanel;
+
 
     [Tooltip("所有结算面板的CanvasGroup。")]
     [SerializeField] private CanvasGroup resultPanelCGroup;
@@ -68,11 +67,7 @@ public class GameManager : Singleton<GameManager>
     [Tooltip("教程按钮。")]
     [SerializeField] private Button guideBtn;
 
-    [Tooltip("教程面板01。")]
-    [SerializeField] private GameObject guidePanel01;
 
-    [Tooltip("教程面板02。")]
-    [SerializeField] private GameObject guidePanel02;
 
     /// <summary>用于交互或距离判断的桌宠对象。</summary>
     private GameObject vpet;
@@ -110,11 +105,11 @@ public class GameManager : Singleton<GameManager>
     }
 
     /// <summary>
-    /// 更新道具选择保护状态、处理退出键并检测终点到达。
+    /// 处理退出键并检测终点到达。
     /// </summary>
     private void Update()
     {
-        SelectedStateHandle();      //选择状态处理(防按钮误触)
+        if (SceneTransit.Busy) return;
         HandleEscape();             //处理ESC
         CheckWin();                 //玩家胜利监测
     }
@@ -136,9 +131,9 @@ public class GameManager : Singleton<GameManager>
             if (isPaused)
             {
                 //若此时已打开设置面板
-                if (gameSetPanel.activeSelf) OnClickBtn_GameSetClose(); //优先关闭设置面板
+                if (UIManager.GetOpenUI("Settings") != null) OnClickBtn_GameSetClose(); //优先关闭设置面板
                                                                         //若此时打开的是教程面板
-                else if (guidePanel01.activeSelf || guidePanel02.activeSelf) OnClickBtn_CloseGuidePanel();
+                else if (UIManager.GetOpenUI("Guide") != null) OnClickBtn_CloseGuidePanel();
                 //否则就是暂停面板
                 else OnClickBtn_Continue();
             }
@@ -147,37 +142,6 @@ public class GameManager : Singleton<GameManager>
                 OnClickBtn_Pause(); //暂停游戏
             }
         }
-    }
-
-    /// <summary>当前是否有Slot选中。</summary>
-    private bool currentSelected = false;
-
-    /// <summary>计时器。</summary>
-    private float selectTimer;
-
-    /// <summary>物品栏物品放置后多久可以点击暂停按钮。</summary>
-    private float selectInterval = 0.5f;
-
-    /// <summary>
-    /// 在拖拽物品期间及结束后的短暂间隔内保留选中标记，供按钮入口判断。
-    /// </summary>
-    private void SelectedStateHandle()
-    {
-        //同步选中状态
-        if (DragController.Instance.isSelected)
-        {
-            currentSelected = true;
-            selectTimer = selectInterval;       //赋予时间间隔
-        }
-
-        if (currentSelected)
-            if (!DragController.Instance.isSelected)
-            {
-                if (selectTimer > 0)
-                    selectTimer -= Time.deltaTime;
-                else
-                    currentSelected = false;
-            }
     }
 
     /// <summary>
@@ -189,13 +153,9 @@ public class GameManager : Singleton<GameManager>
         winPanel.SetActive(false);
         losePanel.SetActive(false);
         settingPanel.SetActive(false);
-        gameSetPanel.SetActive(false);
-        guidePanel01.SetActive(false);
-        guidePanel02.SetActive(false);
-
-        //UI默认透明
         resultPanelCGroup.alpha = 0;
         GUICanvasGroup.alpha = 0;
+        GUICanvasGroup.interactable = GUICanvasGroup.blocksRaycasts = false;
 
         resultPanelCGroup.gameObject.SetActive(true);   //结算面板游戏对象默认启动
         startText.gameObject.SetActive(false);          //开场文字默认关闭
@@ -230,25 +190,27 @@ public class GameManager : Singleton<GameManager>
     IEnumerator FirstStart()
     {
         isAllowPlayerControl = false;           //禁止玩家操作
-        UIManager.FadeFromWhite(2f);            //全局白场过渡
+        if (SceneTransit.Busy) UIManager.SetWhiteTransition(0);
+        else UIManager.FadeFromWhite(2f);            //全局白场过渡
         yield return new WaitForSeconds(1f);    //等待过渡
         cameraScale.StartCameraScale();         //开始镜头缩放效果
         yield return new WaitForSeconds(2.5f);  //等待镜头效果
 
         //开场文字
         startText.gameObject.SetActive(true);
-        startText.SetText("保护");
+        startText.SetText(GameWords.Get("intro1"));
         AudioManager.Instance.PlaySound("cat01");
         yield return new WaitForSeconds(0.7f);
-        startText.SetText("保护 萝莉丝");
+        startText.SetText(GameWords.Get("intro2"));
         AudioManager.Instance.PlaySound("cat01");
         yield return new WaitForSeconds(0.7f);
-        startText.SetText("保护 萝莉丝 出发！");
+        startText.SetText(GameWords.Get("intro3"));
         AudioManager.Instance.PlaySound("cat02");
         yield return new WaitForSeconds(0.7f);
 
         startText.DOFade(0, 1f);
         isAllowPlayerControl = true;            //允许玩家操作
+        GUICanvasGroup.interactable = GUICanvasGroup.blocksRaycasts = true;
         GUICanvasGroup.DOFade(1, 1f);           //GUI显现
         vpet.GetComponent<VpetAction>().VpetStateSet(1);   //设置Vpet行走状态
 
@@ -262,8 +224,10 @@ public class GameManager : Singleton<GameManager>
     /// <returns>控制重生过渡等待的协程迭代器。</returns>
     IEnumerator RespawnStart()
     {
-        UIManager.FadeFromWhite(2f);            //全局白场过渡
+        if (SceneTransit.Busy) UIManager.SetWhiteTransition(0);
+        else UIManager.FadeFromWhite(2f);            //全局白场过渡
         yield return new WaitForSeconds(1f);
+        GUICanvasGroup.interactable = GUICanvasGroup.blocksRaycasts = true;
         GUICanvasGroup.DOFade(1, 1f);           //GUI显现
         yield return new WaitForSeconds(1f);
         vpet.GetComponent<VpetAction>().VpetStateSet(1);   //设置Vpet行走状态
@@ -329,6 +293,7 @@ public class GameManager : Singleton<GameManager>
         isAllowPlayerControl = false;                   //禁止玩家操作UI
         cameraScale.DieCameraScale();                   //死亡镜头缩放特写
         AudioManager.Instance.PauseOrContinueBGM(true); //暂停当前BGM
+        GUICanvasGroup.interactable = GUICanvasGroup.blocksRaycasts = false;
         GUICanvasGroup.DOFade(0, 2f);                   //GUI渐隐
         StartCoroutine(LoseMusicAndAnimation());        //开始播放失败动画
     }
@@ -371,6 +336,7 @@ public class GameManager : Singleton<GameManager>
         isAllowPlayerControl = false;                   //禁止玩家操作UI
         cameraScale.WinCameraScale();                   //胜利镜头缩放特写
         AudioManager.Instance.PauseOrContinueBGM(true); //暂停当前BGM
+        GUICanvasGroup.interactable = GUICanvasGroup.blocksRaycasts = false;
         GUICanvasGroup.DOFade(0, 2f);                   //GUI渐隐
         SetWinPanelInfo();                              //设置胜利面板信息
         StartCoroutine(WinMusicAndAnimation());         //开始播放胜利动画
@@ -399,22 +365,22 @@ public class GameManager : Singleton<GameManager>
             //若是简单难度
             case GameDifficultyLevel.Easy:
                 winAvatar.sprite = winPic01;
-                winText01.SetText("还算合格喵~");
-                winText02.SetText("(好感度+50)");
+                winText01.SetText(GameWords.Get("win1"));
+                winText02.SetText(GameWords.Get("love1"));
                 break;
 
             //若是普通难度
             case GameDifficultyLevel.Normal:
                 winAvatar.sprite = winPic02;
-                winText01.SetText("不愧是我的主人喵~");
-                winText02.SetText("(好感度+100)");
+                winText01.SetText(GameWords.Get("win2"));
+                winText02.SetText(GameWords.Get("love2"));
                 break;
 
             //若是困难难度
             case GameDifficultyLevel.Hard:
                 winAvatar.sprite = winPic03;
-                winText01.SetText("主人这么强吗喵！！");
-                winText02.SetText("(好感度+114514)");
+                winText01.SetText(GameWords.Get("win3"));
+                winText02.SetText(GameWords.Get("love3"));
                 break;
         }
     }
@@ -431,11 +397,14 @@ public class GameManager : Singleton<GameManager>
     /// </summary>
     public void OnClickBtn_Pause()
     {
-        if (currentSelected && !isAllowPlayerControl) return;
+        if (!isAllowPlayerControl || isPaused || SceneTransit.Busy) return;
         Time.timeScale = 0;     //暂停游戏
         isPaused = true;
         AudioManager.Instance.PlaySound("button_click");
         settingPanel.SetActive(true);
+        var intro = settingPanel.GetComponent<UIAnimation>();
+        intro.PrepareForOpen();
+        intro.PlayOpen(null);
     }
 
     /// <summary>
@@ -446,6 +415,7 @@ public class GameManager : Singleton<GameManager>
         Time.timeScale = 1;     //继续游戏
         isPaused = false;
         AudioManager.Instance.PlaySound("button_click");
+        settingPanel.GetComponent<UIAnimation>().Kill();
         settingPanel.SetActive(false);
     }
 
@@ -455,7 +425,7 @@ public class GameManager : Singleton<GameManager>
     public void OnClickBtn_GameSetOpen()
     {
         AudioManager.Instance.PlaySound("button_click");
-        gameSetPanel.SetActive(true);   //打开设置面板
+        UIManager.OpenUI("Settings");   //打开设置面板
     }
 
     /// <summary>
@@ -464,7 +434,7 @@ public class GameManager : Singleton<GameManager>
     public void OnClickBtn_GameSetClose()
     {
         AudioManager.Instance.PlaySound("button_click");
-        gameSetPanel.SetActive(false);   //关闭设置面板
+        UIManager.CloseUI("Settings");   //关闭设置面板
     }
 
     /// <summary>
@@ -472,10 +442,9 @@ public class GameManager : Singleton<GameManager>
     /// </summary>
     public void OnClickBtn_BackToMenu()
     {
-        AudioManager.Instance.PlaySound("button_click");                //播放音效
         DOTween.KillAll();
         AudioManager.Instance.StopSound("WinMusic");
-        SceneManager.LoadScene("0_MainMenu");
+        SceneTransit.Go("0_MainMenu");
     }
 
     /// <summary>
@@ -489,10 +458,9 @@ public class GameManager : Singleton<GameManager>
         PlayerPrefs.SetFloat("respawnY", respawnPosition.position.y);   //保存重生坐标Y
         PlayerPrefs.SetInt("respawnOrder", currentRespawnOrder);        //保存当前重生点优先级
 
-        AudioManager.Instance.PlaySound("button_click");                //播放音效
         DOTween.KillAll();
         //重新加载当前场景
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        SceneTransit.Go(SceneManager.GetActiveScene().name);
     }
 
     /// <summary>
@@ -500,11 +468,10 @@ public class GameManager : Singleton<GameManager>
     /// </summary>
     public void OnClickBtn_Restart()
     {
-        AudioManager.Instance.PlaySound("button_click");                //播放音效
         DOTween.KillAll();
         //重新加载当前场景
         AudioManager.Instance.StopSound("WinMusic");
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        SceneTransit.Go(SceneManager.GetActiveScene().name);
     }
 
     /// <summary>
@@ -512,41 +479,24 @@ public class GameManager : Singleton<GameManager>
     /// </summary>
     public void OnClickBtn_OpenGuidePanel()
     {
-        if (currentSelected && !isAllowPlayerControl) return;
+        if (!isAllowPlayerControl || isPaused || SceneTransit.Busy) return;
 
         Time.timeScale = 0;     //暂停游戏
         isPaused = true;
         AudioManager.Instance.PlaySound("button_click");
-        guidePanel01.SetActive(true);   //打开guide1
-        guidePanel02.SetActive(false);  //禁用guide2
         guideBtn.gameObject.SetActive(false);
+        if (!UIManager.OpenUI("Guide", (System.Action)ResumeAfterGuide)) ResumeAfterGuide();
     }
 
-    /// <summary>
-    /// 从游戏内教程第一页切换到第二页。
-    /// </summary>
-    public void OnClickBtn_Guide1To2()
+    private void ResumeAfterGuide()
     {
-        AudioManager.Instance.PlaySound("button_click");
-        guidePanel02.SetActive(true);   //打开guide2
-        guidePanel01.SetActive(false);  //禁用guide1
-        guideBtn.gameObject.SetActive(false);
-    }
-
-    /// <summary>
-    /// 关闭游戏内教程并恢复游戏。
-    /// </summary>
-    public void OnClickBtn_CloseGuidePanel()
-    {
-
-        Time.timeScale = 1;     //继续游戏
-        isPaused = false;
-
-        AudioManager.Instance.PlaySound("button_click");
-        guidePanel01.SetActive(false);   //禁用guide1
-        guidePanel02.SetActive(false);   //禁用guide2
+        if (!this) return;
         guideBtn.gameObject.SetActive(true);
+        isPaused = false;
+        Time.timeScale = 1;
     }
+
+    public void OnClickBtn_CloseGuidePanel() => UIManager.CloseUI("Guide");
 
     #endregion
 }

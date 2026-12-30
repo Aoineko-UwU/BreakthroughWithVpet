@@ -4,19 +4,14 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 using UnityEngine.ResourceManagement.AsyncOperations;
-using UnityEngine.ResourceManagement.ResourceLocations;
 
 /// <summary>
 /// Addressables资源管理类
-/// - 统一负责资源加载、按地址缓存、按Label预加载以及句柄释放。
+/// - 统一负责资源加载、按地址缓存以及句柄释放。
 /// </summary>
 public sealed class AddressableManager : Singleton<AddressableManager>
 {
     #region 预加载配置与缓存
-
-    /// <summary>进入游戏后需要预加载的Addressables标签。</summary>
-    [Tooltip("进入游戏时预加载并缓存的Addressables标签，例如 Audio。")]
-    [SerializeField] private List<string> preloadLabels = new() { "Audio" };
 
     /// <summary>按资源主键缓存已经加载完成的资源结果。</summary>
     private readonly Dictionary<string, UnityEngine.Object> cachedResults = new();
@@ -27,37 +22,12 @@ public sealed class AddressableManager : Singleton<AddressableManager>
     /// <summary>按资源主键合并并发加载请求，避免同一资源重复发起加载。</summary>
     private readonly Dictionary<string, List<Action<UnityEngine.Object>>> pendingLoads = new();
 
-    /// <summary>已经完成预加载的标签。</summary>
-    private readonly HashSet<string> preloadedLabels = new();
-
-    /// <summary>正在执行预加载的标签。</summary>
-    private readonly HashSet<string> loadingLabels = new();
-
-    /// <summary>同一标签预加载期间等待结果的回调。</summary>
-    private readonly Dictionary<string, List<Action<bool>>> pendingLabelLoads = new();
-
     #endregion
 
     #region 生命周期与实例获取
 
     /// <summary>该管理器跨场景保留，供所有需要Addressables资源的管理器共享。</summary>
     protected override bool PersistAcrossScenes => true;
-
-    /// <summary>
-    /// 注册全局实例并启动Inspector中配置的标签预加载。
-    /// </summary>
-    protected override void Awake()
-    {
-        base.Awake();
-        if (Instance != this)
-            return;
-
-        foreach (string label in preloadLabels)
-        {
-            if (!string.IsNullOrWhiteSpace(label))
-                BeginPreloadLabel(label, null);
-        }
-    }
 
     /// <summary>
     /// 获取现有管理器；不存在时在指定宿主下创建跨场景管理器。
@@ -91,9 +61,6 @@ public sealed class AddressableManager : Singleton<AddressableManager>
         cachedHandles.Clear();
         cachedResults.Clear();
         pendingLoads.Clear();
-        pendingLabelLoads.Clear();
-        loadingLabels.Clear();
-        preloadedLabels.Clear();
         base.OnDestroy();
     }
 
@@ -205,108 +172,21 @@ public sealed class AddressableManager : Singleton<AddressableManager>
 
     #endregion
 
-    #region Label预加载
-
-    /// <summary>
-    /// 预加载指定Label下的全部资源，并缓存每个资源的Handle和Result。
-    /// </summary>
-    /// <param name="label">Addressables标签名称。</param>
-    /// <param name="onCompleted">预加载结束回调；参数表示是否全部成功。</param>
-    public void PreloadLabel(string label, Action<bool> onCompleted = null)
+    // The source pools are stopped before releasing their clips. Keep common UI sounds warm.
+    public IEnumerator PrepareScene(bool menu)
     {
-        if (string.IsNullOrWhiteSpace(label))
+        string[] keys = menu ? new[] { "MenuMusic", "button_click" } : new[] { "GameMusic", "cat01", "cat02" };
+        foreach (var key in new List<string>(cachedHandles.Keys))
         {
-            onCompleted?.Invoke(false);
-            return;
+            if (key.StartsWith("button_", StringComparison.Ordinal) || Array.IndexOf(keys, key) >= 0 ||
+                !(cachedResults[key] is AudioClip)) continue;
+            var handle = cachedHandles[key];
+            cachedHandles.Remove(key);
+            cachedResults.Remove(key);
+            if (handle.IsValid()) Addressables.Release(handle);
         }
-
-        BeginPreloadLabel(label, onCompleted);
+        foreach (var key in keys) LoadAsset<AudioClip>(key, _ => { });
+        foreach (var key in keys)
+            while (pendingLoads.ContainsKey(key)) yield return null;
     }
-
-    /// <summary>判断指定Label是否已经完成过预加载。</summary>
-    /// <param name="label">Addressables标签名称。</param>
-    /// <returns>标签已完成预加载时为true。</returns>
-    public bool IsLabelPreloaded(string label)
-    {
-        return !string.IsNullOrWhiteSpace(label) && preloadedLabels.Contains(label);
-    }
-
-    /// <summary>登记标签预加载请求，并合并同一标签的并发回调。</summary>
-    /// <param name="label">需要预加载的Addressables标签。</param>
-    /// <param name="onCompleted">预加载结束回调。</param>
-    private void BeginPreloadLabel(string label, Action<bool> onCompleted)
-    {
-        if (preloadedLabels.Contains(label))
-        {
-            onCompleted?.Invoke(true);
-            return;
-        }
-
-        if (loadingLabels.Contains(label))
-        {
-            if (onCompleted != null)
-                pendingLabelLoads[label].Add(onCompleted);
-            return;
-        }
-
-        loadingLabels.Add(label);
-        pendingLabelLoads[label] = new List<Action<bool>>();
-        if (onCompleted != null)
-            pendingLabelLoads[label].Add(onCompleted);
-        StartCoroutine(PreloadLabelRoutine(label));
-    }
-
-    /// <summary>
-    /// 查找Label资源位置，逐个异步加载并保留每个资源的句柄和结果。
-    /// </summary>
-    /// <param name="label">需要预加载的Addressables标签。</param>
-    /// <returns>控制Label查询与资源加载过程的协程迭代器。</returns>
-    private IEnumerator PreloadLabelRoutine(string label)
-    {
-        AsyncOperationHandle<IList<IResourceLocation>> locationsHandle = Addressables.LoadResourceLocationsAsync(label, typeof(UnityEngine.Object));
-        yield return locationsHandle;
-
-        bool success = locationsHandle.Status == AsyncOperationStatus.Succeeded;
-        if (success)
-        {
-            foreach (IResourceLocation location in locationsHandle.Result)
-            {
-                AsyncOperationHandle<UnityEngine.Object> assetHandle = Addressables.LoadAssetAsync<UnityEngine.Object>(location);
-                yield return assetHandle;
-
-                if (assetHandle.Status == AsyncOperationStatus.Succeeded && assetHandle.Result != null)
-                {
-                    string key = location.PrimaryKey;
-                    CacheAsset(key, assetHandle.Result, assetHandle);
-                }
-                else
-                {
-                    success = false;
-                    if (assetHandle.IsValid())
-                        Addressables.Release(assetHandle);
-                    Debug.LogError($"Addressables Label资源加载失败 [{label}/{location.PrimaryKey}]: {assetHandle.OperationException}");
-                }
-            }
-        }
-        else
-        {
-            Debug.LogError($"Addressables Label查询失败 [{label}]: {locationsHandle.OperationException}");
-        }
-
-        if (locationsHandle.IsValid())
-            Addressables.Release(locationsHandle);
-
-        loadingLabels.Remove(label);
-        if (success)
-            preloadedLabels.Add(label);
-
-        if (pendingLabelLoads.TryGetValue(label, out List<Action<bool>> callbacks))
-        {
-            pendingLabelLoads.Remove(label);
-            foreach (Action<bool> callback in callbacks)
-                callback(success);
-        }
-    }
-
-    #endregion
 }

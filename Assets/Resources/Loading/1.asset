@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b43f943b64ff7c247a58f0563ac4fa81, type: 3}
+  m_Name: 1
+  m_EditorClassIdentifier: 
+  frames:
+  - {fileID: -2788167354930762108, guid: ddbd8db09cb8b0942942d16b940ea4a7, type: 3}
+  - {fileID: 1817016442055234066, guid: ddbd8db09cb8b0942942d16b940ea4a7, type: 3}
+  - {fileID: -4755538185554004576, guid: ddbd8db09cb8b0942942d16b940ea4a7, type: 3}
+  - {fileID: 8891520861414491072, guid: ddbd8db09cb8b0942942d16b940ea4a7, type: 3}
+  - {fileID: 2436864540166251141, guid: ddbd8db09cb8b0942942d16b940ea4a7, type: 3}
+  - {fileID: -6078692715930767653, guid: ddbd8db09cb8b0942942d16b940ea4a7, type: 3}
+  - {fileID: -2173834339364923599, guid: ddbd8db09cb8b0942942d16b940ea4a7, type: 3}
+  - {fileID: 2968505181359663900, guid: ddbd8db09cb8b0942942d16b940ea4a7, type: 3}
+  - {fileID: 2698848003897356781, guid: ddbd8db09cb8b0942942d16b940ea4a7, type: 3}
+  - {fileID: 1624068422383754951, guid: ddbd8db09cb8b0942942d16b940ea4a7, type: 3}
+  - {fileID: -7593169859356837945, guid: ddbd8db09cb8b0942942d16b940ea4a7, type: 3}
+  - {fileID: -7314139959979508484, guid: ddbd8db09cb8b0942942d16b940ea4a7, type: 3}
+  - {fileID: -766547644379621676, guid: ddbd8db09cb8b0942942d16b940ea4a7, type: 3}
+  - {fileID: -3481783677275687398, guid: ddbd8db09cb8b0942942d16b940ea4a7, type: 3}
+  - {fileID: -8725898286105452863, guid: ddbd8db09cb8b0942942d16b940ea4a7, type: 3}
+  - {fileID: -5171293147960088629, guid: ddbd8db09cb8b0942942d16b940ea4a7, type: 3}
+  - {fileID: 6871004826888136367, guid: ddbd8db09cb8b0942942d16b940ea4a7, type: 3}
+  - {fileID: -379771913332934092, guid: ddbd8db09cb8b0942942d16b940ea4a7, type: 3}
+  - {fileID: -5227079816975082908, guid: ddbd8db09cb8b0942942d16b940ea4a7, type: 3}
+  times:
+  - 0
+  - 0.13333334
+  - 0.26666668
+  - 0.4
+  - 0.53333336
+  - 0.6666667
+  - 0.8
+  - 0.93333334
+  - 1.0666667
+  - 1.2
+  - 1.3166667
+  - 1.45
+  - 1.5833334
+  - 1.7166667
+  - 1.85
+  - 1.9833333
+  - 2.1166666
+  - 2.25
+  - 2.3833334
+  duration: 2.4

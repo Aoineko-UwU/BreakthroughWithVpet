@@ -24,6 +24,22 @@ public sealed class MenuGuideWindow : UIWindow
 
     /// <summary>当前显示的页面索引。</summary>
     private int pageIndex;
+    private GuideCatalogData catalog;
+    private TMP_Text pageTitle;
+
+    /// <summary>窗口创建时把原图片页替换成可扩展的列表页。</summary>
+    protected override void Awake()
+    {
+        base.Awake();
+        catalog = GuideContentBuilder.LoadCatalog();
+        pageTitle = transform.Find("SafeArea/Content/Text-Title").GetComponent<TMP_Text>();
+        if (pages == null || catalog.pages == null)
+            return;
+
+        int count = Mathf.Min(pages.Length, catalog.pages.Length);
+        for (int i = 0; i < count; i++)
+            GuideContentBuilder.BuildMenuPage(pages[i], catalog.pages[i]);
+    }
 
     #endregion
 
@@ -33,6 +49,7 @@ public sealed class MenuGuideWindow : UIWindow
     /// <param name="data">当前窗口不使用额外打开参数。</param>
     protected override void OnOpening(object data)
     {
+        closed = data as System.Action;
         ShowPage(0);
     }
 
@@ -54,11 +71,18 @@ public sealed class MenuGuideWindow : UIWindow
     /// <param name="index">需要显示的页面索引。</param>
     private void ShowPage(int index)
     {
+        if (pages == null || pages.Length == 0)
+            return;
+
+        index = Mathf.Clamp(index, 0, pages.Length - 1);
         pageIndex = index;
+        if (pageTitle != null && catalog?.pages != null && index < catalog.pages.Length)
+            pageTitle.text = catalog.pages[index].title;
         for (int i = 0; i < pages.Length; i++)
         {
             pages[i].StopMovement();
             pages[i].gameObject.SetActive(i == index);
+            if (pages[i].verticalScrollbar) pages[i].verticalScrollbar.gameObject.SetActive(i == index);
         }
 
         Canvas.ForceUpdateCanvases();
@@ -69,4 +93,12 @@ public sealed class MenuGuideWindow : UIWindow
     }
 
     #endregion
+
+    private System.Action closed;
+    protected override void OnClosed()
+    {
+        var callback = closed;
+        closed = null;
+        callback?.Invoke();
+    }
 }

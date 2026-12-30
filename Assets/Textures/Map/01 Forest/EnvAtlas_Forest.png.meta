@@ -42,7 +42,7 @@ TextureImporter:
     wrapW: 1
   nPOTScale: 0
   lightmap: 0
-  compressionQuality: 50
+  compressionQuality: 100
   spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 1
@@ -72,8 +72,8 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
-    compressionQuality: 50
+    textureCompression: 0
+    compressionQuality: 100
     crunchedCompression: 0
     allowsAlphaSplitting: 0
     overridden: 0
@@ -85,8 +85,8 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
-    compressionQuality: 50
+    textureCompression: 0
+    compressionQuality: 100
     crunchedCompression: 0
     allowsAlphaSplitting: 0
     overridden: 0
@@ -98,8 +98,8 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
-    compressionQuality: 50
+    textureCompression: 0
+    compressionQuality: 100
     crunchedCompression: 0
     allowsAlphaSplitting: 0
     overridden: 0
@@ -111,8 +111,8 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
-    compressionQuality: 50
+    textureCompression: 0
+    compressionQuality: 100
     crunchedCompression: 0
     allowsAlphaSplitting: 0
     overridden: 0
@@ -124,8 +124,8 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
-    compressionQuality: 50
+    textureCompression: 0
+    compressionQuality: 100
     crunchedCompression: 0
     allowsAlphaSplitting: 0
     overridden: 0
@@ -480,7 +480,7 @@ TextureImporter:
         width: 40
         height: 44
       alignment: 9
-      pivot: {x: 0.5, y: 0.090909091}
+      pivot: {x: 0.5, y: 0.09090909}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -501,7 +501,7 @@ TextureImporter:
         width: 68
         height: 60
       alignment: 9
-      pivot: {x: 0.5, y: 0.066666667}
+      pivot: {x: 0.5, y: 0.06666667}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -522,7 +522,7 @@ TextureImporter:
         width: 72
         height: 64
       alignment: 9
-      pivot: {x: 0.5, y: 0.062500000}
+      pivot: {x: 0.5, y: 0.0625}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -543,7 +543,7 @@ TextureImporter:
         width: 80
         height: 56
       alignment: 9
-      pivot: {x: 0.5, y: 0.071428571}
+      pivot: {x: 0.5, y: 0.071428575}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -564,7 +564,7 @@ TextureImporter:
         width: 80
         height: 52
       alignment: 9
-      pivot: {x: 0.5, y: 0.076923077}
+      pivot: {x: 0.5, y: 0.07692308}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -585,7 +585,7 @@ TextureImporter:
         width: 88
         height: 44
       alignment: 9
-      pivot: {x: 0.5, y: 0.090909091}
+      pivot: {x: 0.5, y: 0.09090909}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -595,6 +595,132 @@ TextureImporter:
       internalID: 21320010
       vertices: []
       indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Forest_23_ForkedBirches
+      rect:
+        serializedVersion: 2
+        x: 748
+        y: 456
+        width: 152
+        height: 172
+      alignment: 9
+      pivot: {x: 0.5, y: 0.023255814}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1f1d735b9eed5be69faac6e74a6dc65b
+      internalID: 21320100
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Forest_24_BrookAlder
+      rect:
+        serializedVersion: 2
+        x: 748
+        y: 294
+        width: 148
+        height: 154
+      alignment: 9
+      pivot: {x: 0.5, y: 0.025974026}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b131a85ab1d058ebb6ff790953f014c8
+      internalID: 21320102
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Forest_25_FernColony
+      rect:
+        serializedVersion: 2
+        x: 748
+        y: 212
+        width: 116
+        height: 74
+      alignment: 9
+      pivot: {x: 0.5, y: 0.054054054}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 88b8b857944a5f2d9b84060d442e5e2c
+      internalID: 21320104
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Forest_26_AlderDeadfall
+      rect:
+        serializedVersion: 2
+        x: 872
+        y: 220
+        width: 126
+        height: 66
+      alignment: 9
+      pivot: {x: 0.5, y: 0.060606061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7a38ed3f326159ed94ef2a9a8478361a
+      internalID: 21320106
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Forest_27_HoneyCaps
+      rect:
+        serializedVersion: 2
+        x: 860
+        y: 142
+        width: 88
+        height: 62
+      alignment: 9
+      pivot: {x: 0.5, y: 0.064516129}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e1a628f6804b5b3eb53c83b9978c05f1
+      internalID: 21320108
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Forest_28_SplitMossStones
+      rect:
+        serializedVersion: 2
+        x: 748
+        y: 138
+        width: 104
+        height: 66
+      alignment: 9
+      pivot: {x: 0.5, y: 0.060606061}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f8a8c8409842506e9578af851c266f02
+      internalID: 21320110
+      vertices: []
+      indices:
       edges: []
       weights: []
     outline: []
@@ -630,6 +756,12 @@ TextureImporter:
       Forest_20_LowFern: 21320006
       Forest_21_CutStump: 21320008
       Forest_22_MossPebbles: 21320010
+      Forest_23_ForkedBirches: 21320100
+      Forest_24_BrookAlder: 21320102
+      Forest_25_FernColony: 21320104
+      Forest_26_AlderDeadfall: 21320106
+      Forest_27_HoneyCaps: 21320108
+      Forest_28_SplitMossStones: 21320110
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
