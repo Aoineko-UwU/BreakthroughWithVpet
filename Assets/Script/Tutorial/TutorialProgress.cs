@@ -1,5 +1,3 @@
-using UnityEngine;
-
 /// <summary>
 /// 新手教学进度
 /// - 分开记录进入和通关，教学道具只存在于本局
@@ -12,18 +10,21 @@ public static class TutorialProgress
     public const string SceneName = "2_Tutorial";
     /// <summary>真正进入教学后才取消推荐</summary>
     public const string Visit = "Tutorial.Entered";
-    /// <summary>到达林间小屋的记录</summary>
+    /// <summary>到达终点旗的记录</summary>
     public const string Finish = "Tutorial.Completed";
     /// <summary>玩家是否进过教学</summary>
-    public static bool Entered => PlayerPrefs.GetInt(Visit) == 1;
+    public static bool Entered => GameProgress.Current.Data.entered;
 
     /// <summary>首次到达里程碑时落盘</summary>
     /// <param name="key">进入或完成标记</param>
     public static void Mark(string key)
     {
-        if (PlayerPrefs.GetInt(key) == 1) return;
-        PlayerPrefs.SetInt(key, 1);
-        PlayerPrefs.Save();
+        var save = GameProgress.Current;
+        if (key != Visit && key != Finish) return;
+        if (key == Visit ? save.Data.entered : save.Data.completed) return;
+        save.Data.entered = true;
+        if (key == Finish) save.Data.completed = true;
+        save.Save();
     }
 
     #endregion

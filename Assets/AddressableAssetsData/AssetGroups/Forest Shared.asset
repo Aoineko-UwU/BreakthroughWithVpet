@@ -1,0 +1,80 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: Forest Shared
+  m_EditorClassIdentifier:
+  m_GroupName: Forest Shared
+  m_Data:
+    m_SerializedData: []
+  m_GUID: bcc49b2250faf5b4e857a09f50e4a7ab
+  m_SerializeEntries:
+  - m_GUID: 06a326cd2b1c3484d823a9512eb19da2
+    m_Address: Theme/Forest/Props
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0973a8c108a6f4d4c12ecdcc46ba3c19
+    m_Address: Theme/Forest/Ground/Rise
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7bd4f3ec1f857aa33113bb4cb0f5a730
+    m_Address: Theme/Forest/Ground/Glade
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 86750158a9efb4e4c8c744c34ab51ecf
+    m_Address: Theme/Forest/ForestStill
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 87d146432802216ba1e928e68305a654
+    m_Address: Theme/Forest/Ground/Descent
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a55a422238fd4204f94a345a1213c14d
+    m_Address: Theme/Forest/Shore
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ba3fc5d19fc7c824a8fa9b48d46b9624
+    m_Address: Theme/Forest/Ground/Meadow
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c288812701876c14daaaf261d592d2e5
+    m_Address: Theme/Forest/Shrub
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d33b35f3bdb2e3649a6f7902f3b347e7
+    m_Address: Theme/Forest/Ground/Bank
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ee6b90551540a01748ef8278c7958f5a
+    m_Address: Theme/Forest/Ground/Hollow
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f17066bfa119a7847a05e42953faf6b6
+    m_Address: Theme/Forest/VegetationSway
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: 44dfc1d484b7ed947ad4d06a36207fd9, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 33875472695762e4e8303199b14a8405, type: 2}
+    - {fileID: 11400000, guid: 312b67fbcd50c97429a01e073d9ee389, type: 2}

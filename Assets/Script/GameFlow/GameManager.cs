@@ -60,6 +60,8 @@ public class GameManager : Singleton<GameManager>
 
     [Tooltip("当前关卡的进度范围与背景音乐配置。")]
     [SerializeField] private MapConfig mapConfig;
+    /// <summary>正式关卡的运行时配置副本，场景退出时释放</summary>
+    private MapConfig levelConfig;
 
     /// <summary>当前关卡配置，供地图进度与状态表现读取。</summary>
     public MapConfig CurrentMapConfig => mapConfig;
@@ -82,7 +84,7 @@ public class GameManager : Singleton<GameManager>
     #region 生命周期
 
     /// <summary>
-    /// 注册场景单例；仅有效实例缓存桌宠对象。
+    /// 注册场景单例，绑定桌宠与已经预热的正式关卡。
     /// </summary>
     protected override void Awake()
     {
@@ -92,7 +94,30 @@ public class GameManager : Singleton<GameManager>
 
         tutorial = GetComponent<TutorialDirector>();
         if (tutorial) isAllowPlayerControl = false;
-        vpet = GameObject.FindGameObjectWithTag("Vpet");    //获取桌宠对象
+        vpet = GameObject.FindGameObjectWithTag("Vpet");
+        var assets = AddressableManager.Instance;
+        var plan = assets ? assets.Active : null;
+        if (!tutorial && plan != null && !plan.IsMenu && !plan.IsTutorial &&
+            assets.TryGetCached<GameObject>(plan.Prefab, out var prefab))
+        {
+            var route = Instantiate(prefab).GetComponent<LevelRoute>();
+            respawnPosition = route.spawn;
+            winPosTransform = route.finish;
+            levelConfig = Instantiate(route.config);
+            mapConfig = levelConfig;
+            mapConfig.progressStartX = respawnPosition.position.x;
+            mapConfig.progressEndX = winPosTransform.position.x;
+            mapConfig.bgmAddress = plan.Music;
+            vpet.transform.position = respawnPosition.position;
+            if (assets.TryGetCached<Sprite>(plan.Background, out var scenery)) route.Bind(scenery);
+        }
+    }
+
+    /// <summary>回收本次关卡配置并解除单例引用</summary>
+    protected override void OnDestroy()
+    {
+        if (levelConfig) Destroy(levelConfig);
+        base.OnDestroy();
     }
 
     /// <summary>
@@ -262,21 +287,21 @@ public class GameManager : Singleton<GameManager>
     private void InitRespawn()
     {
         //读取PlayerPrefs中的复活标志
-        isRestart = PlayerPrefs.GetInt("isRestart", 0) == 1;
+        isRestart = PlayerPrefs.GetInt(GameProgress.DeviceKey("isRestart"), 0) == 1;
         //若读取成功
         if (isRestart)
         {
             // 读取并应用重生点
-            float x = PlayerPrefs.GetFloat("respawnX", 0f);
-            float y = PlayerPrefs.GetFloat("respawnY", 0f);
+            float x = PlayerPrefs.GetFloat(GameProgress.DeviceKey("respawnX"), 0f);
+            float y = PlayerPrefs.GetFloat(GameProgress.DeviceKey("respawnY"), 0f);
             respawnPosition.position = new Vector2(x, y);
             // 读取优先级
-            currentRespawnOrder = PlayerPrefs.GetInt("respawnOrder", -1);
+            currentRespawnOrder = PlayerPrefs.GetInt(GameProgress.DeviceKey("respawnOrder"), -1);
             // 用完清除
-            PlayerPrefs.DeleteKey("isRestart");
-            PlayerPrefs.DeleteKey("respawnX");
-            PlayerPrefs.DeleteKey("respawnY");
-            PlayerPrefs.DeleteKey("respawnOrder");
+            PlayerPrefs.DeleteKey(GameProgress.DeviceKey("isRestart"));
+            PlayerPrefs.DeleteKey(GameProgress.DeviceKey("respawnX"));
+            PlayerPrefs.DeleteKey(GameProgress.DeviceKey("respawnY"));
+            PlayerPrefs.DeleteKey(GameProgress.DeviceKey("respawnOrder"));
         }
     }
 
@@ -478,10 +503,10 @@ public class GameManager : Singleton<GameManager>
             return;
         }
         //将重启数据写入并保存
-        PlayerPrefs.SetInt("isRestart", 1);                             //标记为isRestart = true;
-        PlayerPrefs.SetFloat("respawnX", respawnPosition.position.x);   //保存重生坐标X
-        PlayerPrefs.SetFloat("respawnY", respawnPosition.position.y);   //保存重生坐标Y
-        PlayerPrefs.SetInt("respawnOrder", currentRespawnOrder);        //保存当前重生点优先级
+        PlayerPrefs.SetInt(GameProgress.DeviceKey("isRestart"), 1);                             //标记为isRestart = true;
+        PlayerPrefs.SetFloat(GameProgress.DeviceKey("respawnX"), respawnPosition.position.x);   //保存重生坐标X
+        PlayerPrefs.SetFloat(GameProgress.DeviceKey("respawnY"), respawnPosition.position.y);   //保存重生坐标Y
+        PlayerPrefs.SetInt(GameProgress.DeviceKey("respawnOrder"), currentRespawnOrder);        //保存当前重生点优先级
 
         DOTween.KillAll();
         //重新加载当前场景

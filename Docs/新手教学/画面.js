@@ -48,14 +48,12 @@ function halo(x,y,r,color){
 const X=x=>480+(x-m.cam)*m.scale;
 const Y=y=>362+(m.base-y)*m.scale;
 const world=(x,y)=>[(x-480)/m.scale+m.cam,(362-y)/m.scale+m.base];
-const parts={oak:[316,240,200,220],cabin:[8,252,248,204],stone:[8,464,136,104],stump:[152,464,104,92],
- caps:[656,80,76,56],log:[264,468,136,80],bush:[544,144,136,88],pine:[8,8,152,236],willow:[524,240,208,216],
- birch:[168,8,140,236],fern:[748,350,116,74],alder:[748,188,148,154],moss:[748,432,104,66]};
+const parts={"oak":[347,4,116,130],"flag":[222,166,66,110],"stone":[113,301,49,29],"stump":[236,301,33,26],"caps":[186,349,21,17],"log":[61,301,46,30],"bush":[275,301,56,25],"pine":[149,4,92,154],"willow":[99,166,117,127],"birch":[247,4,94,147],"fern":[371,301,48,22],"alder":[294,166,90,104],"moss":[145,349,35,18]};
 const plants=[[-8,'pine',4],[-6,'oak',7.7],[-3,'caps',1.5],[-1.7,'fern',1.4],[2.9,'stump',2],[4,'caps',.95],
  [7.7,'birch',4.6],[10,'bush',3],[13,'moss',1.2],[18,'fern',1.4],[22.9,'pine',4.8],[24,'bush',2],[27,'log',3],
  [29,'caps',1.45],[35,'willow',6.3],[39,'fern',1.4],[44,'oak',6.1],[47,'caps',1.1],[50,'alder',4],[54,'fern',1.6],
  [57,'moss',1.8],[61,'birch',3.3],[66,'stump',2],[69,'caps',1.3],[75,'willow',6.3],[78,'bush',2.6],
- [85,'oak',6],[89,'moss',2.4],[94,'pine',4.3],[98,'log',2.2],[101,'bush',2],[108,'cabin',7.3],[114,'birch',5],[116,'caps',1.3]];
+ [85,'oak',6],[89,'moss',2.4],[94,'pine',4.3],[98,'log',2.2],[101,'bush',2],[108,'flag',2.6],[114,'birch',5],[116,'caps',1.3]];
 function scenery(){
  const sky=c.createLinearGradient(0,0,0,370);
  sky.addColorStop(0,'#554877');sky.addColorStop(.48,'#b86775');sky.addColorStop(.9,'#ffbb78');
@@ -80,8 +78,8 @@ function scenery(){
  // 按美术原图逐列采样路面，壁面和高台保留完整侧边。
  for(let dx=0;dx<960;dx+=2){
   const x=m.cam+(dx-480)/s,y=Math.round(Y(ground(x)));
-  const u=(Math.floor(x*16)%192+192)%192;
-  c.drawImage(images.soil,u,0,1,160,dx,y,2,s*10);
+  const u=(Math.floor(x*24)%288+288)%288;
+  c.drawImage(images.soil,u,0,1,240,dx,y,2,s*10);
  }
  if(m.cam>69&&m.cam<106){
   const xx=X(81),top=Y(3.6),w=s*.66;

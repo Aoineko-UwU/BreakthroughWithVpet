@@ -16,10 +16,17 @@ public static class CampAssetTools
     [MenuItem("Tools/暮色营地/清理存档", false, 200)]
     private static void ClearProgress()
     {
-        foreach (string key in new[] { TutorialProgress.Visit, TutorialProgress.Finish, "isRestart", "respawnX", "respawnY", "respawnOrder" })
-            PlayerPrefs.DeleteKey(key);
+        var file = GameProgress.Current;
+        file.Clear();
+        if (file.Account == "local")
+        {
+            PlayerPrefs.DeleteKey(TutorialProgress.Visit);
+            PlayerPrefs.DeleteKey(TutorialProgress.Finish);
+        }
+        foreach (string key in new[] { "isRestart", "respawnX", "respawnY", "respawnOrder" })
+            PlayerPrefs.DeleteKey(GameProgress.DeviceKey(key));
         PlayerPrefs.Save();
-        Debug.Log("已清理教学记录与重生点，保留游戏设置");
+        Debug.Log("已清理当前账号的关卡、教学、永久饰品和重生点，保留游戏设置");
     }
 
     /// <summary>避免运行中停留的状态重新写回存档</summary>

@@ -13,11 +13,12 @@ function write(a,path,template,margin){
  if(!exists||result!==meta)fs.writeFileSync(m,result)
 }
 for(let [i,t] of themes.entries()){
+ if(i===0)continue; // Forest 由 forest.cjs 按原生 24 PPU 制作
  modules(i,write);
  write(sky(i).scaled(2048,1280),folder(i)+'BG_'+t+'.png');
  write(atlas(i),folder(i)+'EnvAtlas_'+t+'.png');
 }
-write(prop('Shrub',37,23).scaled(37,24),folder(0)+'Forest_09_Shrub_37x24.png');
+
 for(let key of items.keys)for(let f of ['Assets/Textures/Item/Icon/','Assets/Resources/UI/Guide/']){
  let path=f+'ico_'+key+'.png',m=read(path);write(items.draw(key).scaled(m.w,m.h),path);
 }

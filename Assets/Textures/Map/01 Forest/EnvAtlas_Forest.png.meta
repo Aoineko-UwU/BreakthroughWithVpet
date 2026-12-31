@@ -48,7 +48,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 24
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -139,12 +139,12 @@ TextureImporter:
       name: Forest_01_RootTree
       rect:
         serializedVersion: 2
-        x: 316
-        y: 176
-        width: 200
-        height: 220
+        x: 347
+        y: 378
+        width: 116
+        height: 130
       alignment: 9
-      pivot: {x: 0.5, y: 0.027272727}
+      pivot: {x: 0.50862069, y: 0.01538462}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -157,15 +157,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Forest_02_RootCottage
+      name: Forest_02_TrailFlag
       rect:
         serializedVersion: 2
-        x: 8
-        y: 180
-        width: 248
-        height: 204
+        x: 222
+        y: 236
+        width: 66
+        height: 110
       alignment: 9
-      pivot: {x: 0.5, y: 0.024509804}
+      pivot: {x: 0.28787879, y: 0.03636364}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -181,12 +181,12 @@ TextureImporter:
       name: Forest_03_MossBoulder
       rect:
         serializedVersion: 2
-        x: 8
-        y: 68
-        width: 136
-        height: 104
+        x: 113
+        y: 182
+        width: 49
+        height: 29
       alignment: 9
-      pivot: {x: 0.49264705, y: 0.067307696}
+      pivot: {x: 0.44897959, y: 0.10344828}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -202,12 +202,12 @@ TextureImporter:
       name: Forest_04_Fern
       rect:
         serializedVersion: 2
-        x: 636
-        y: 24
-        width: 88
-        height: 68
+        x: 337
+        y: 188
+        width: 28
+        height: 23
       alignment: 9
-      pivot: {x: 0.48863637, y: 0.10294118}
+      pivot: {x: 0.42857143, y: 0.08695652}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -223,12 +223,12 @@ TextureImporter:
       name: Forest_05_Sapling
       rect:
         serializedVersion: 2
-        x: 524
-        y: 52
-        width: 104
-        height: 120
+        x: 390
+        y: 264
+        width: 78
+        height: 82
       alignment: 9
-      pivot: {x: 0.5, y: 0.041666668}
+      pivot: {x: 0.52564103, y: 0.02439024}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -244,12 +244,12 @@ TextureImporter:
       name: Forest_06_HollowStump
       rect:
         serializedVersion: 2
-        x: 152
-        y: 80
-        width: 104
-        height: 92
+        x: 236
+        y: 185
+        width: 33
+        height: 26
       alignment: 9
-      pivot: {x: 0.5, y: 0.07608695}
+      pivot: {x: 0.51515152, y: 0.07692308}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -265,12 +265,12 @@ TextureImporter:
       name: Forest_07_Mushrooms
       rect:
         serializedVersion: 2
-        x: 656
-        y: 500
-        width: 76
-        height: 56
+        x: 186
+        y: 146
+        width: 21
+        height: 17
       alignment: 9
-      pivot: {x: 0.4868421, y: 0.071428575}
+      pivot: {x: 0.57142857, y: 0.11764706}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -286,12 +286,12 @@ TextureImporter:
       name: Forest_08_HollowLog
       rect:
         serializedVersion: 2
-        x: 264
-        y: 88
-        width: 136
-        height: 80
+        x: 61
+        y: 181
+        width: 46
+        height: 30
       alignment: 9
-      pivot: {x: 0.49264705, y: 0.0875}
+      pivot: {x: 0.47826087, y: 0.06666667}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -307,12 +307,12 @@ TextureImporter:
       name: Forest_09_Shrub
       rect:
         serializedVersion: 2
-        x: 544
-        y: 404
-        width: 136
-        height: 88
+        x: 275
+        y: 186
+        width: 56
+        height: 25
       alignment: 9
-      pivot: {x: 0.49264705, y: 0.06818182}
+      pivot: {x: 0.51785714, y: 0.12000000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -328,12 +328,12 @@ TextureImporter:
       name: Forest_10_WoodCrate
       rect:
         serializedVersion: 2
-        x: 636
-        y: 100
-        width: 88
-        height: 72
+        x: 168
+        y: 184
+        width: 28
+        height: 27
       alignment: 9
-      pivot: {x: 0.48863637, y: 0.06944445}
+      pivot: {x: 0.46428571, y: 0.11111111}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -349,12 +349,12 @@ TextureImporter:
       name: Forest_11_BrambleTrap
       rect:
         serializedVersion: 2
-        x: 264
-        y: 8
-        width: 136
-        height: 72
+        x: 425
+        y: 191
+        width: 45
+        height: 20
       alignment: 9
-      pivot: {x: 0.49264705, y: 0.06944445}
+      pivot: {x: 0.48888889, y: 0.10000000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -370,12 +370,12 @@ TextureImporter:
       name: Forest_12_HangingRoots
       rect:
         serializedVersion: 2
-        x: 544
-        y: 500
-        width: 104
-        height: 128
+        x: 4
+        y: 169
+        width: 51
+        height: 42
       alignment: 9
-      pivot: {x: 0.5, y: 0.96875}
+      pivot: {x: 0.47058824, y: 0.97619048}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -391,12 +391,12 @@ TextureImporter:
       name: Forest_13_Birch
       rect:
         serializedVersion: 2
-        x: 168
-        y: 392
-        width: 140
-        height: 236
+        x: 247
+        y: 361
+        width: 94
+        height: 147
       alignment: 9
-      pivot: {x: 0.5, y: 0.029661017}
+      pivot: {x: 0.52127660, y: 0.02040816}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -412,12 +412,12 @@ TextureImporter:
       name: Forest_14_Willow
       rect:
         serializedVersion: 2
-        x: 524
-        y: 180
-        width: 208
-        height: 216
+        x: 99
+        y: 219
+        width: 117
+        height: 127
       alignment: 9
-      pivot: {x: 0.49519232, y: 0.023148147}
+      pivot: {x: 0.48717949, y: 0.01574803}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -433,12 +433,12 @@ TextureImporter:
       name: Forest_15_Fir
       rect:
         serializedVersion: 2
-        x: 8
-        y: 392
-        width: 152
-        height: 236
+        x: 149
+        y: 354
+        width: 92
+        height: 154
       alignment: 9
-      pivot: {x: 0.5, y: 0.029661017}
+      pivot: {x: 0.48913043, y: 0.01948052}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -454,12 +454,12 @@ TextureImporter:
       name: Forest_16_HollowOldOak
       rect:
         serializedVersion: 2
-        x: 316
-        y: 404
-        width: 220
-        height: 224
+        x: 4
+        y: 352
+        width: 139
+        height: 156
       alignment: 9
-      pivot: {x: 0.49545455, y: 0.03125}
+      pivot: {x: 0.51798561, y: 0.01923077}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -475,12 +475,12 @@ TextureImporter:
       name: Forest_17_AmberMushroom
       rect:
         serializedVersion: 2
-        x: 104
-        y: 16
-        width: 40
-        height: 44
+        x: 55
+        y: 144
+        width: 19
+        height: 19
       alignment: 9
-      pivot: {x: 0.5, y: 0.09090909}
+      pivot: {x: 0.42105263, y: 0.10526316}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -496,12 +496,12 @@ TextureImporter:
       name: Forest_18_ThreeMushrooms
       rect:
         serializedVersion: 2
-        x: 152
-        y: 12
-        width: 68
-        height: 60
+        x: 80
+        y: 144
+        width: 26
+        height: 19
       alignment: 9
-      pivot: {x: 0.5, y: 0.06666667}
+      pivot: {x: 0.46153846, y: 0.10526316}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -517,12 +517,12 @@ TextureImporter:
       name: Forest_19_BracedCrate
       rect:
         serializedVersion: 2
-        x: 656
-        y: 564
-        width: 72
-        height: 64
+        x: 202
+        y: 184
+        width: 28
+        height: 27
       alignment: 9
-      pivot: {x: 0.5, y: 0.0625}
+      pivot: {x: 0.46428571, y: 0.11111111}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -538,12 +538,12 @@ TextureImporter:
       name: Forest_20_LowFern
       rect:
         serializedVersion: 2
-        x: 408
-        y: 112
-        width: 80
-        height: 56
+        x: 245
+        y: 149
+        width: 17
+        height: 14
       alignment: 9
-      pivot: {x: 0.5, y: 0.071428575}
+      pivot: {x: 0.41176471, y: 0.14285714}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -559,12 +559,12 @@ TextureImporter:
       name: Forest_21_CutStump
       rect:
         serializedVersion: 2
-        x: 408
-        y: 52
-        width: 80
-        height: 52
+        x: 112
+        y: 144
+        width: 27
+        height: 19
       alignment: 9
-      pivot: {x: 0.5, y: 0.07692308}
+      pivot: {x: 0.51851852, y: 0.10526316}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -580,12 +580,12 @@ TextureImporter:
       name: Forest_22_MossPebbles
       rect:
         serializedVersion: 2
-        x: 8
-        y: 16
-        width: 88
-        height: 44
+        x: 268
+        y: 154
+        width: 28
+        height: 9
       alignment: 9
-      pivot: {x: 0.5, y: 0.09090909}
+      pivot: {x: 0.39285714, y: 0.22222222}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -601,12 +601,12 @@ TextureImporter:
       name: Forest_23_ForkedBirches
       rect:
         serializedVersion: 2
-        x: 748
-        y: 456
-        width: 152
-        height: 172
+        x: 4
+        y: 217
+        width: 89
+        height: 129
       alignment: 9
-      pivot: {x: 0.5, y: 0.023255814}
+      pivot: {x: 0.55056180, y: 0.02325581}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -622,12 +622,12 @@ TextureImporter:
       name: Forest_24_BrookAlder
       rect:
         serializedVersion: 2
-        x: 748
-        y: 294
-        width: 148
-        height: 154
+        x: 294
+        y: 242
+        width: 90
+        height: 104
       alignment: 9
-      pivot: {x: 0.5, y: 0.025974026}
+      pivot: {x: 0.55555556, y: 0.02884615}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -643,12 +643,12 @@ TextureImporter:
       name: Forest_25_FernColony
       rect:
         serializedVersion: 2
-        x: 748
-        y: 212
-        width: 116
-        height: 74
+        x: 371
+        y: 189
+        width: 48
+        height: 22
       alignment: 9
-      pivot: {x: 0.5, y: 0.054054054}
+      pivot: {x: 0.47916667, y: 0.09090909}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -664,12 +664,12 @@ TextureImporter:
       name: Forest_26_AlderDeadfall
       rect:
         serializedVersion: 2
-        x: 872
-        y: 220
-        width: 126
-        height: 66
+        x: 4
+        y: 143
+        width: 45
+        height: 20
       alignment: 9
-      pivot: {x: 0.5, y: 0.060606061}
+      pivot: {x: 0.48888889, y: 0.10000000}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -685,12 +685,12 @@ TextureImporter:
       name: Forest_27_HoneyCaps
       rect:
         serializedVersion: 2
-        x: 860
-        y: 142
-        width: 88
-        height: 62
+        x: 213
+        y: 146
+        width: 26
+        height: 17
       alignment: 9
-      pivot: {x: 0.5, y: 0.064516129}
+      pivot: {x: 0.46153846, y: 0.11764706}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -706,12 +706,12 @@ TextureImporter:
       name: Forest_28_SplitMossStones
       rect:
         serializedVersion: 2
-        x: 748
-        y: 138
-        width: 104
-        height: 66
+        x: 145
+        y: 145
+        width: 35
+        height: 18
       alignment: 9
-      pivot: {x: 0.5, y: 0.060606061}
+      pivot: {x: 0.54285714, y: 0.11111111}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -735,7 +735,7 @@ TextureImporter:
     secondaryTextures: []
     nameFileIdTable:
       Forest_01_RootTree: 1320334964
-      Forest_02_RootCottage: 590160018
+      Forest_02_TrailFlag: 590160018
       Forest_03_MossBoulder: -234650742
       Forest_04_Fern: 454135587
       Forest_05_Sapling: 1774898999

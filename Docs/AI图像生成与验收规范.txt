@@ -55,6 +55,6 @@ UI：同时看正常、选中、禁用等实际存在的状态，核对文字、
 
 本机工具
 
-Forest 第二版与神秘猫使用 Tools/CampArt/grove.cjs 和 cat.cjs 在原生像素网格绘制。Tools/CampArt/finish-grove.cjs 使用 fast-pixelizer 与 Xprite 做边线清理、孤点检查与限定色表映射。制作与复核步骤见 Docs/森林小样/说明.md。第一版的 finish.cjs 仅保留作问题追溯。
+Forest 第二版与神秘猫使用 Tools/CampArt/grove.cjs 和 cat.cjs 在原生像素网格绘制。Tools/CampArt/finish-grove.cjs 使用 fast-pixelizer 与 Xprite 做边线清理、孤点检查与限定色表映射。第二版已通过评审，作为 Forest 量产基准。正式图集与地形使用 Tools/CampArt/forest.cjs，流程、工具版本、色板和切片验收见 Docs/Forest美术制作.md。第一版的 finish.cjs 仅保留作问题追溯。
 
 Codex 的 pixel-art MCP 在逻辑画布上按整数坐标绘制，并把每格限制在调色板中。适合精灵、图标、图块以及背景轮廓的逐格重绘。Pixelloid 适合已有清晰底层网格的图像做恢复试验；先看自动分析能否找到足够一致的单一网格，再以局部放大判读。森林 AI 原图的自动分析结果为 NO SINGLE GRID FOUND，正式像素底稿应从原生网格重新制作。项目评审版输出在 .codex-work/Reports/PixelArtReview_20261123。

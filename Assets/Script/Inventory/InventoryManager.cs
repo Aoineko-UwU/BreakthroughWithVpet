@@ -44,6 +44,7 @@ public class InventoryManager : Singleton<InventoryManager>
     /// </summary>
     private void Start()
     {
+        if (!GetComponent<TutorialDirector>() && GameProgress.Current.Data.smallBag) EquipBag();
         InitValueBasedDifficulty();
         RefreshUI();
     }
@@ -125,7 +126,21 @@ public class InventoryManager : Singleton<InventoryManager>
     private ItemData stored;
 
     /// <summary>领取本局的小背包</summary>
-    public void EquipBag() => hasBag = true;
+    public void EquipBag()
+    {
+        hasBag = true;
+        foreach (var slot in slotUIs)
+            if (slot && slot.index == totalSlotCount) slot.gameObject.SetActive(true);
+    }
+
+    /// <summary>结束教学时立即收回额外格子和临时物品，正式饰品记录保持不变</summary>
+    public void ReturnTutorialBag()
+    {
+        if (!GetComponent<TutorialDirector>()) return;
+        hasBag = false;
+        stored = null;
+        RefreshUI();
+    }
 
     /// <summary>索引紧跟道具栏的格子代表背包</summary>
     /// <param name="index">格子索引</param>

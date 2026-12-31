@@ -11,16 +11,36 @@ using UnityEngine.ResourceManagement.AsyncOperations;
 /// </summary>
 public sealed class AddressableManager : Singleton<AddressableManager>
 {
-    #region 预加载配置与缓存
+    #region 缓存与所有权
 
-    /// <summary>按资源主键缓存已经加载完成的资源结果。</summary>
-    private readonly Dictionary<string, UnityEngine.Object> cachedResults = new();
+    /// <summary>
+    /// 异步资源条目
+    /// - 完成前合并回调，切换完成后再释放不属于新范围的句柄
+    /// </summary>
+    private sealed class Entry
+    {
+        /// <summary>资源管理器持有的操作句柄</summary>
+        public AsyncOperationHandle Handle;
+        /// <summary>成功后可同步获取的对象</summary>
+        public UnityEngine.Object Asset;
+        /// <summary>共享同一次加载的订阅者</summary>
+        public readonly List<Action<UnityEngine.Object>> Waiting = new();
+        /// <summary>跨场景保留的按钮音效</summary>
+        public bool Resident;
+        /// <summary>允许复用的正式或教学主题</summary>
+        public string Theme;
+        /// <summary>最近请求这个地址的场景清单</summary>
+        public SceneContent Level;
+    }
 
-    /// <summary>按资源主键缓存对应的资源句柄，管理器销毁时统一释放。</summary>
-    private readonly Dictionary<string, AsyncOperationHandle> cachedHandles = new();
-
-    /// <summary>按资源主键合并并发加载请求，避免同一资源重复发起加载。</summary>
-    private readonly Dictionary<string, List<Action<UnityEngine.Object>>> pendingLoads = new();
+    /// <summary>地址到唯一加载操作的映射</summary>
+    private readonly Dictionary<string, Entry> entries = new();
+    /// <summary>已经交给当前场景的清单</summary>
+    public SceneContent Active { get; private set; }
+    /// <summary>预热完成后才允许切场</summary>
+    public SceneContent Prepared { get; private set; }
+    /// <summary>最近一次预热失败的地址</summary>
+    public string FailedKey { get; private set; }
 
     #endregion
 
@@ -52,15 +72,9 @@ public sealed class AddressableManager : Singleton<AddressableManager>
     /// </summary>
     protected override void OnDestroy()
     {
-        foreach (AsyncOperationHandle handle in cachedHandles.Values)
-        {
-            if (handle.IsValid())
-                Addressables.Release(handle);
-        }
-
-        cachedHandles.Clear();
-        cachedResults.Clear();
-        pendingLoads.Clear();
+        foreach (var entry in entries.Values)
+            if (entry.Handle.IsValid()) Addressables.Release(entry.Handle);
+        entries.Clear();
         base.OnDestroy();
     }
 
@@ -68,128 +82,169 @@ public sealed class AddressableManager : Singleton<AddressableManager>
 
     #region 地址加载与缓存
 
-    /// <summary>
-    /// 获取已缓存的指定类型资源；缓存不存在或类型不匹配时返回false。
-    /// </summary>
-    /// <typeparam name="T">资源类型。</typeparam>
-    /// <param name="key">资源地址或主键。</param>
-    /// <param name="result">缓存中的资源结果。</param>
-    /// <returns>找到指定类型的缓存资源时为true。</returns>
+    /// <summary>尝试读取已加载的资源</summary>
+    /// <typeparam name="T">请求类型</typeparam>
+    /// <param name="key">资源地址</param>
+    /// <param name="result">缓存中的资源</param>
+    /// <returns>是否命中并且类型正确</returns>
     public bool TryGetCached<T>(string key, out T result) where T : UnityEngine.Object
     {
-        result = null;
-        if (string.IsNullOrWhiteSpace(key) || !cachedResults.TryGetValue(key, out UnityEngine.Object cachedResult))
-            return false;
-
-        result = cachedResult as T;
+        result = !string.IsNullOrEmpty(key) && entries.TryGetValue(key, out var entry) ? entry.Asset as T : null;
         return result != null;
     }
 
-    /// <summary>
-    /// 优先从缓存返回资源；缓存未命中时异步加载，并合并相同资源的并发请求。
-    /// </summary>
-    /// <typeparam name="T">资源类型。</typeparam>
-    /// <param name="key">资源地址、GUID或其他Addressables主键。</param>
-    /// <param name="onLoaded">加载成功后的回调；失败或参数无效时不调用。</param>
+    /// <summary>按需取用当前局资源，按钮音效跨场景保留</summary>
+    /// <typeparam name="T">资源类型</typeparam>
+    /// <param name="key">资源地址</param>
+    /// <param name="onLoaded">仅在成功时调用</param>
     public void LoadAsset<T>(string key, Action<T> onLoaded) where T : UnityEngine.Object
     {
-        if (string.IsNullOrWhiteSpace(key) || onLoaded == null)
-            return;
-
-        if (TryGetCached(key, out T cachedResult))
-        {
-            onLoaded(cachedResult);
-            return;
-        }
-
-        if (pendingLoads.TryGetValue(key, out List<Action<UnityEngine.Object>> callbacks))
-        {
-            callbacks.Add(result => InvokeTypedCallback(result, onLoaded, key));
-            return;
-        }
-
-        pendingLoads[key] = new List<Action<UnityEngine.Object>>
-        {
-            result => InvokeTypedCallback(result, onLoaded, key)
-        };
-
-        AsyncOperationHandle<UnityEngine.Object> handle = Addressables.LoadAssetAsync<UnityEngine.Object>(key);
-        handle.Completed += completedHandle =>
-        {
-            if (!pendingLoads.TryGetValue(key, out List<Action<UnityEngine.Object>> pendingCallbacks))
-                return;
-
-            pendingLoads.Remove(key);
-
-            if (completedHandle.Status != AsyncOperationStatus.Succeeded || completedHandle.Result == null)
-            {
-                Debug.LogError($"Addressables资源加载失败 [{key}]: {completedHandle.OperationException}");
-                if (completedHandle.IsValid())
-                    Addressables.Release(completedHandle);
-                return;
-            }
-
-            CacheAsset(key, completedHandle.Result, completedHandle);
-            foreach (Action<UnityEngine.Object> callback in pendingCallbacks)
-                callback(completedHandle.Result);
-        };
+        if (string.IsNullOrWhiteSpace(key) || onLoaded == null) return;
+        Request<T>(key, Active, false, value => { if (value) onLoaded(value); });
     }
 
-    /// <summary>
-    /// 缓存资源结果和句柄；并发加载同一资源时只保留先完成的句柄并释放重复句柄。
-    /// </summary>
-    /// <param name="key">资源主键。</param>
-    /// <param name="result">资源加载结果。</param>
-    /// <param name="handle">资源加载句柄。</param>
-    private void CacheAsset(string key, UnityEngine.Object result, AsyncOperationHandle handle)
+    /// <summary>按地址合并同一时刻的请求，明确具体类型以支持单精灵纹理</summary>
+    /// <typeparam name="T">资源类型</typeparam>
+    /// <param name="key">资源地址</param>
+    /// <param name="owner">当前或下一场景</param>
+    /// <param name="shared">是否由主题持有</param>
+    /// <param name="callback">失败时收到空引用</param>
+    private void Request<T>(string key, SceneContent owner, bool shared, Action<T> callback) where T : UnityEngine.Object
     {
-        if (cachedHandles.TryGetValue(key, out AsyncOperationHandle existingHandle) && existingHandle.IsValid())
+        bool fresh = !entries.TryGetValue(key, out var entry);
+        if (fresh) entries.Add(key, entry = new Entry());
+        if (key.StartsWith("button_", StringComparison.Ordinal)) entry.Resident = true;
+        else if (shared) entry.Theme = owner.Theme;
+        // 淡出时旧场景的最后一个音效不能抢回已由下一场景预热的地址。
+        else if (owner != Active || entry.Level == null || entry.Level == Active) entry.Level = owner;
+        if (entry.Asset)
         {
-            if (handle.IsValid())
-                Addressables.Release(handle);
+            callback(entry.Asset as T);
             return;
         }
-
-        cachedResults[key] = result;
-        cachedHandles[key] = handle;
+        entry.Waiting.Add(asset => callback(asset as T));
+        if (!fresh) return;
+        try
+        {
+            var handle = Addressables.LoadAssetAsync<T>(key);
+            entry.Handle = handle;
+            handle.Completed += op => Complete(key, entry, op.Status == AsyncOperationStatus.Succeeded ? op.Result : null);
+        }
+        catch (Exception ex)
+        {
+            Debug.LogWarning($"无法发起加载 [{key}] {ex.Message}");
+            Complete(key, entry, null);
+        }
     }
 
-    /// <summary>将资源结果转换为调用方要求的类型，并在类型不匹配时输出诊断。</summary>
-    /// <typeparam name="T">调用方要求的资源类型。</typeparam>
-    /// <param name="result">Addressables返回的资源结果。</param>
-    /// <param name="callback">类型转换成功后的调用方回调。</param>
-    /// <param name="key">用于日志定位的资源主键。</param>
-    private static void InvokeTypedCallback<T>(UnityEngine.Object result, Action<T> callback, string key) where T : UnityEngine.Object
+    /// <summary>先清除失败条目再通知订阅者，允许回调立即重试</summary>
+    /// <param name="key">资源地址</param>
+    /// <param name="entry">首次请求登记的条目</param>
+    /// <param name="asset">资源或失败的空值</param>
+    private void Complete(string key, Entry entry, UnityEngine.Object asset)
     {
-        if (result is T typedResult)
+        // 已回收的异步操作即使晚到，也不得覆盖同键的新一代请求。
+        if (!entries.TryGetValue(key, out var current) || current != entry) return;
+        entry.Asset = asset;
+        if (!asset) Release(key);
+        foreach (var callback in entry.Waiting)
         {
-            callback(typedResult);
-            return;
+            try { callback(asset); }
+            catch (Exception ex) { Debug.LogException(ex); }
         }
+        entry.Waiting.Clear();
+    }
 
-        Debug.LogError($"Addressables资源类型不匹配 [{key}]，期望 {typeof(T).Name}，实际 {result?.GetType().Name}");
+    /// <summary>仅释放本管理器持有的一次引用</summary>
+    /// <param name="key">待回收的资源地址</param>
+    private void Release(string key)
+    {
+        var handle = entries[key].Handle;
+        entries.Remove(key);
+        if (handle.IsValid()) Addressables.Release(handle);
     }
 
     #endregion
 
-    // The source pools are stopped before releasing their clips. Keep common UI sounds warm.
-    /// <summary>回收目标场景不再使用的音频并预热常用片段</summary>
-    /// <param name="menu">是否切换到菜单场景</param>
-    /// <returns>控制资源释放及预热顺序的迭代器</returns>
-    public IEnumerator PrepareScene(bool menu)
+    #region 场景预热与交接
+
+    /// <summary>并发加载必要的远景、单关布景和常用音频，单次失败自动再试一次</summary>
+    /// <param name="plan">即将激活的清单</param>
+    /// <returns>全部加载完成或两次尝试失败后结束的迭代器</returns>
+    public IEnumerator PrepareScene(SceneContent plan)
     {
-        string[] keys = menu ? new[] { "MenuMusic", "button_click" } : new[] { "GameMusic", "cat01", "cat02" };
-        foreach (var key in new List<string>(cachedHandles.Keys))
+        Prepared = null;
+        for (int attempt = 0; attempt < 2; attempt++)
         {
-            if (key.StartsWith("button_", StringComparison.Ordinal) || Array.IndexOf(keys, key) >= 0 ||
-                !(cachedResults[key] is AudioClip)) continue;
-            var handle = cachedHandles[key];
-            cachedHandles.Remove(key);
-            cachedResults.Remove(key);
-            if (handle.IsValid()) Addressables.Release(handle);
+            int pending = 0;
+            FailedKey = null;
+            void Require<T>(string key, bool shared = false) where T : UnityEngine.Object
+            {
+                if (string.IsNullOrEmpty(key)) return;
+                pending++;
+                Request<T>(key, plan, shared, asset =>
+                {
+                    if (!asset) FailedKey = key;
+                    pending--;
+                });
+            }
+            Require<AudioClip>("button_click");
+            Require<AudioClip>(plan.Music);
+            if (!plan.IsMenu)
+            {
+                Require<AudioClip>("cat01");
+                Require<AudioClip>("cat02");
+            }
+            Require<Sprite>(plan.Background, !plan.IsMenu);
+            Require<Sprite>(plan.Lake);
+            Require<Sprite>(plan.Trees);
+            Require<GameObject>(plan.Prefab);
+            while (pending > 0) yield return null;
+            if (FailedKey == null)
+            {
+                Prepared = plan;
+                yield break;
+            }
+            if (attempt == 0) yield return new WaitForSecondsRealtime(.3f);
         }
-        foreach (var key in keys) LoadAsset<AudioClip>(key, _ => { });
-        foreach (var key in keys)
-            while (pendingLoads.ContainsKey(key)) yield return null;
     }
+
+    /// <summary>在允许激活前交接资源，供新场景的 Awake 和 Start 同步读取</summary>
+    /// <param name="plan">已经预热完成的场景</param>
+    public void Activate(SceneContent plan)
+    {
+        if (plan == null || Prepared != plan) throw new InvalidOperationException("资源清单尚未准备好");
+        Active = plan;
+        Prepared = null;
+    }
+
+    /// <summary>旧场景完全卸载后回收旧关卡，保留常驻资源和同主题的关卡共享资源</summary>
+    public void ReleaseUnused()
+    {
+        if (Active == null) return;
+        foreach (var key in new List<string>(entries.Keys))
+        {
+            var entry = entries[key];
+            if (entry.Resident || entry.Level == Active || (!Active.IsMenu && entry.Theme == Active.Theme)) continue;
+            Release(key);
+        }
+    }
+
+    /// <summary>兼容在编辑器直接打开场景以及首次冷启动</summary>
+    /// <param name="scene">已打开的场景名称</param>
+    /// <returns>在直接启动时预取可用的背景，切场进入时立即结束</returns>
+    public IEnumerator EnsureScene(string scene)
+    {
+        if (Active?.Scene == scene) yield break;
+        var plan = SceneContent.ForScene(scene);
+        yield return PrepareScene(plan);
+        if (Prepared == plan)
+        {
+            Activate(plan);
+            ReleaseUnused();
+        }
+        else Debug.LogWarning("直接进入场景时未能载入 " + FailedKey);
+    }
+
+    #endregion
 }

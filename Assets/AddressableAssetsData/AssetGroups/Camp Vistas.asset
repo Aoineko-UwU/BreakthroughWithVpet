@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: Camp Vistas
+  m_EditorClassIdentifier:
+  m_GroupName: Camp Vistas
+  m_Data:
+    m_SerializedData: []
+  m_GUID: a57e3c010fdb45b4f82ab6f96c202fa4
+  m_SerializeEntries:
+  - m_GUID: 3314c11443aa4b041a9857c0beb11ce2
+    m_Address: Camp/Mountain/Vista
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7c8e3a45c2c7a7d43ab16ff5f41d50dc
+    m_Address: Camp/Desert/Vista
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 81bde9f8e7477d24ab237f7302c36700
+    m_Address: Camp/Winter/Vista
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: 44dfc1d484b7ed947ad4d06a36207fd9, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 953c9d8eca8671a42800c2d536f2f47e, type: 2}
+    - {fileID: 11400000, guid: 4348c3898d518504ba23ec105c5d930a, type: 2}

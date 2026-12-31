@@ -213,6 +213,10 @@
       "value": "前往冒险"
     },
     {
+      "key": "loadFailed",
+      "value": "没能装好行囊，点一下重试，返回键回营地"
+    },
+    {
       "key": "toMenu",
       "value": "返回营地"
     },

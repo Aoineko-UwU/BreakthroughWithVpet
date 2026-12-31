@@ -42,7 +42,7 @@ GameObject:
   - component: {fileID: 7819813182979429078}
   - component: {fileID: 683489311843257616}
   m_Layer: 7
-  m_Name: Forest_Hollow
+  m_Name: Forest_Arch
   m_TagString: Ground
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

@@ -108,6 +108,12 @@ public sealed class MenuCampEnvironment : MonoBehaviour
     /// <param name="view">与营地关联的菜单视图</param>
     public void Initialize(Camera camera, MainMenuView view)
     {
+        var manager = AddressableManager.GetOrCreate();
+        var plan = manager.Active ?? SceneContent.ForScene(SceneContent.Menu);
+        if (manager.TryGetCached<Sprite>(plan.Background, out var vista)) headlands.sprite = vista;
+        if (manager.TryGetCached<Sprite>(plan.Lake, out var water)) lake.sprite = water;
+        if (manager.TryGetCached<Sprite>(plan.Trees, out var trees)) pines.sprite = trees;
+        reflection.enabled = plan.Theme != "Desert";
         viewCamera = camera;
         menu = view;
         time01 = initialTime;

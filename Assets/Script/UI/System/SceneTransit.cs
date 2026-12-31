@@ -60,28 +60,38 @@ public sealed class SceneTransit : MonoBehaviour
 
     /// <summary>创建唯一加载界面并开始切换</summary>
     /// <param name="target">目标场景名称</param>
-    public static void Go(string target)
+    public static void Go(string target) => Go(SceneContent.ForScene(target));
+
+    /// <summary>用完整清单进入关卡，场景缺失时保持当前游戏可操作</summary>
+    /// <param name="plan">目标清单</param>
+    public static void Go(SceneContent plan)
     {
+        if (plan == null || !Application.CanStreamedLevelBeLoaded(plan.Scene))
+        {
+            Debug.LogWarning("找不到目标场景 " + plan?.Scene);
+            return;
+        }
         if (Busy) return;
         Prewarm();
         current = Instantiate(Resources.Load<SceneTransit>("UI/Loading"));
         DontDestroyOnLoad(current.gameObject);
-        current.StartCoroutine(current.Cross(target));
+        current.StartCoroutine(current.Cross(plan));
     }
 
     /// <summary>抽取动作和提示，等待预热与场景加载后退场</summary>
-    /// <param name="target">目标场景名称</param>
+    /// <param name="plan">资源清单</param>
     /// <returns>控制加载动画、预热和场景激活的迭代器</returns>
-    private IEnumerator Cross(string target)
+    private IEnumerator Cross(SceneContent plan)
     {
-        bool menu = target == "0_MainMenu";
+        bool menu = plan.IsMenu;
         var group = GetComponent<CanvasGroup>();
         content.alpha = group.alpha = 0;
         Time.timeScale = 0;
         if (AudioManager.Instance) AudioManager.Instance.EndScene();
         heading.text = GameWords.Get(menu ? "toMenu" : "toGame");
         tip.text = GameWords.RandomTip();
-        var prepare = StartCoroutine(AddressableManager.GetOrCreate().PrepareScene(menu));
+        var manager = AddressableManager.GetOrCreate();
+        var prepare = StartCoroutine(manager.PrepareScene(plan));
         // 直接调用 Go 或设备读取较慢时也不展示占位图。
         if (!pendingPose.isDone) yield return pendingPose;
         if (pendingFood != null && !pendingFood.isDone) yield return pendingFood;
@@ -96,19 +106,53 @@ public sealed class SceneTransit : MonoBehaviour
         yield return Fade(group, true, .44f);
         float earliestExit = elapsed + 2f;
         yield return prepare;
+        while (manager.Prepared != plan || !HasRoute(manager, plan))
+        {
+            tip.text = GameWords.Get("loadFailed");
+            yield return null;
+            while (!Input.GetMouseButtonDown(0) && !Input.GetKeyDown(KeyCode.Return)
+                && !Input.GetKeyDown(KeyCode.Escape) && !(Input.touchCount > 0 && Input.GetTouch(0).phase == TouchPhase.Began))
+                yield return null;
+            if (Input.GetKeyDown(KeyCode.Escape))
+            {
+                plan = SceneContent.ForScene(SceneContent.Menu);
+                heading.text = GameWords.Get("toMenu");
+            }
+            tip.text = GameWords.RandomTip();
+            yield return manager.PrepareScene(plan);
+        }
         // 场景加载到九成后会阻塞异步队列，因此先完成音频和动作预热。
-        var op = SceneManager.LoadSceneAsync(target);
+        var op = SceneManager.LoadSceneAsync(plan.Scene);
         op.allowSceneActivation = false;
         while (op.progress < .9f || elapsed < earliestExit) yield return null;
         Time.timeScale = 1;
+        manager.Activate(plan);
         op.allowSceneActivation = true;
         yield return op;
         yield return null;
+        manager.ReleaseUnused();
+        if (!plan.IsMenu && !plan.IsTutorial && GameProgress.Current.Data.level != plan.Level)
+        {
+            GameProgress.Current.Data.level = plan.Level;
+            GameProgress.Current.Save();
+        }
         // 激活场景可能引起长帧，按可见帧限步，避免一帧跳完整个淡出。
         Canvas.ForceUpdateCanvases();
         group.alpha = 1;
         yield return Fade(group, false, .56f);
         Destroy(gameObject);
+    }
+
+    /// <summary>正式关卡未配置出生点或出口时禁止卸载当前场景</summary>
+    /// <param name="manager">完成预热的管理器</param>
+    /// <param name="plan">将要切换的清单</param>
+    /// <returns>是否满足本场景的装配条件</returns>
+    private static bool HasRoute(AddressableManager manager, SceneContent plan)
+    {
+        if (plan.IsMenu || plan.IsTutorial) return true;
+        return manager.TryGetCached<GameObject>(plan.Prefab, out var prefab)
+            && prefab.TryGetComponent<LevelRoute>(out var route) && route.config && route.spawn && route.finish
+            && route.finish.position.x > route.spawn.position.x;
     }
 
     /// <summary>使用不受暂停影响的计时淡入或淡出，限制长帧的透明度变化</summary>

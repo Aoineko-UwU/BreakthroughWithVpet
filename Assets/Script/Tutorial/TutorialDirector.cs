@@ -56,6 +56,7 @@ public sealed class TutorialDirector : MonoBehaviour
     public void StopLesson()
     {
         Ended = true;
+        if (inventory) inventory.ReturnTutorialBag();
         game.isAllowPlayerControl = false;
         if (DragController.Instance.isSelected) DragController.Instance.CancelSelection();
         hud.gameObject.SetActive(false);
@@ -89,6 +90,24 @@ public sealed class TutorialDirector : MonoBehaviour
         size = 1.95f;
         lens.transform.position = aim;
         lens.orthographicSize = size;
+        var manager = AddressableManager.GetOrCreate();
+        // 直接在编辑器运行教学时，布景和脚下碰撞体也需等本地资源就绪。
+        if (manager.Active == null)
+        {
+            Time.timeScale = 0;
+            yield return manager.EnsureScene(TutorialProgress.SceneName);
+            if (manager.Active == null)
+            {
+                SceneTransit.Go(TutorialProgress.SceneName);
+                yield break;
+            }
+            Time.timeScale = 1;
+        }
+        var plan = manager.Active;
+        if (manager.TryGetCached<Sprite>(plan.Background, out var lake))
+            foreach (var shore in background.GetComponentsInChildren<SpriteRenderer>())
+                if (shore.name == "Shore") shore.sprite = lake;
+        if (manager.TryGetCached<GameObject>(plan.Prefab, out var grove)) Instantiate(grove);
         while (SceneTransit.Busy) yield return null;
         TutorialProgress.Mark(TutorialProgress.Visit);
         yield return new WaitForSeconds(.5f);

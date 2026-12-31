@@ -22,14 +22,22 @@ public sealed class MainMenuController : MonoBehaviour
     private Tween departureMotion;
 
     /// <summary>绑定菜单视图、营地和背景音乐</summary>
-    private void Start()
+    /// <returns>冷启动时先预热当前进度对应的营地</returns>
+    private IEnumerator Start()
     {
         Time.timeScale = 1f;
+        var assets = AddressableManager.GetOrCreate();
+        yield return assets.EnsureScene(SceneContent.Menu);
+        if (assets.Active == null)
+        {
+            SceneTransit.Go(SceneContent.Menu);
+            yield break;
+        }
         var camera = Camera.main;
         if (!campPrefab || !camera)
         {
             Debug.LogError("请检查菜单营地预制体和主相机。", this);
-            return;
+            yield break;
         }
 
         UIWindow window = UIManager.OpenUI("MainMenu");
@@ -37,7 +45,7 @@ public sealed class MainMenuController : MonoBehaviour
         if (!mainMenuView)
         {
             Debug.LogError("主菜单注册项必须指向带有 MainMenuView 的预制体。", this);
-            return;
+            yield break;
         }
 
         mainMenuView.BindController(this);

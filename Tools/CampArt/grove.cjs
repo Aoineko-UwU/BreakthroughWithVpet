@@ -340,4 +340,4 @@ function shore(){
  }
  return a;
 }
-module.exports={alder,cave,soil,shore,palette};
+module.exports={alder,cave,soil,shore,palette,pen,crown,spray,vine,blossom,lantern,block,sod,mushroom,leaves,fire,stone,moss,ink,night,aubergine,plum,wood,rust,coral,amber,honey,milk};
