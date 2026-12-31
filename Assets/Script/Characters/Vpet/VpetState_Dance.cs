@@ -122,27 +122,19 @@ public sealed class VpetState_Dance : VpetStateBase
     #region 跳舞收尾
 
     /// <summary>
-    /// 等待跳舞持续阶段，淡出舞蹈音乐，再恢复行走、游戏音乐和进食权限并解除无敌。
+    /// 在舞蹈的最后两秒切回关卡音乐，按原时序恢复行走和进食并解除无敌。
     /// </summary>
     /// <returns>串联舞蹈等待、音乐淡出和收尾阶段的协程迭代器。</returns>
     private IEnumerator DanceRoutine()
     {
         yield return new WaitForSeconds(13f);
-        float duration = 2f;
-        float elapsed = 0f;
-        while (elapsed < duration)
-        {
-            elapsed += Time.deltaTime;
-            AudioManager.Instance.AdjustBGMVolume(Mathf.Lerp(1f, 0f, elapsed / duration));
-            yield return null;
-        }
-
-        AudioManager.Instance.PauseOrContinueBGM(true);
+        // 舞蹈期间也可能到达终点，已开始的结算不能被关卡曲覆盖。
+        if (AudioManager.Instance.IsMusicTarget("DanceMusic"))
+            AudioManager.Instance.PlayBGM(GameManager.Instance.CurrentMapConfig.bgmAddress, 2f);
+        yield return new WaitForSeconds(2f);
         requestState(VpetState.Walking);
         animator.SetTrigger("DanceEnd");
         yield return new WaitForSeconds(0.5f);
-        AudioManager.Instance.AdjustBGMVolume(1f);
-        AudioManager.Instance.PlayBGM(GameManager.Instance.CurrentMapConfig.bgmAddress);
         setAllowEat(true);
         isDancing = false;
         health.Effects.Remove(VpetStat.Protection, EffectSource.Dance);

@@ -44,7 +44,7 @@ public class Item_Pearl : MonoBehaviour
             vpet.transform.position = transform.position;
             vpet.GetComponent<VpetHealthSystem>().TakeDamage(new DamageInfo(3f,
                 DamageSourceType.Pearl, vpet.transform.position, Vector2.zero, ForceMode2D.Force, true));
-            AudioManager.Instance.PlaySound("teleport");
+            AudioManager.Instance.PlaySound3D("teleport", transform.position);
             Destroy(gameObject);
         }
     }

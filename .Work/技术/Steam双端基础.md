@@ -4,7 +4,7 @@ Windows 通过 Steam 分发本地程序和本地 Addressables 的方案已完成
 
 ## 资源交接
 
-[SceneContent](../../Assets/Script/Core/SceneContent.cs) 描述目标场景及资源地址。[AddressableManager](../../Assets/Script/Core/AddressableManager.cs) 按地址合并请求，使用具体类型区分精灵和音频，同地址必须始终对应同一类型。[SceneTransit](../../Assets/Script/UI/System/SceneTransit.cs) 保留两秒加载展示与进出渐变。切换时先停止旧音源，预热下一场资源。资源全部就绪后才能激活，新场景接管再释放旧引用。失败会清除失败句柄，等 0.3 秒自动重试一次。仍失败时点按或回车重试，Esc 或 Android 返回键尝试回营地。
+[SceneContent](../../Assets/Script/Core/SceneContent.cs) 描述目标场景及资源地址。[AddressableManager](../../Assets/Script/Core/AddressableManager.cs) 按地址合并请求，使用具体类型区分精灵和音频，同地址必须始终对应同一类型。[SceneTransit](../../Assets/Script/UI/System/SceneTransit.cs) 保留两秒加载展示与进出渐变。切换时先停止旧场景的短音效，预热下一场资源。必要资源就绪后才能激活，新场景接管再释放旧引用。音乐声部在[交叉淡化](../规范/音频资源.md#场景接入)结束时归还自己的引用。失败会清除失败句柄，等 0.3 秒自动重试一次。仍失败时点按或回车重试，Esc 或 Android 返回键尝试回营地。
 
 | 生命周期 | 实际分组和持有者 | 回收规则 |
 | --- | --- | --- |

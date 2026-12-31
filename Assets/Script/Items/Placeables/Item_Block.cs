@@ -97,9 +97,9 @@ public class Item_Block : MonoBehaviour, IDamageable
             if (item_id != 0)
             {
                 if (item_id == 10)
-                    AudioManager.Instance.PlaySound("brick_break");
+                    AudioManager.Instance.PlaySound3D("brick_break", transform.position);
                 if (item_id == 11)
-                    AudioManager.Instance.PlaySound("log_break");
+                    AudioManager.Instance.PlaySound3D("log_break", transform.position);
             }
         }
     }

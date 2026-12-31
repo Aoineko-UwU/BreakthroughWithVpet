@@ -103,6 +103,63 @@ public sealed class AddressableManager : Singleton<AddressableManager>
         Request<T>(key, Active, false, value => { if (value) onLoaded(value); });
     }
 
+    /// <summary>按地址发起一次加载。音源自己记录等待状态，重复播放不再登记回调。</summary>
+    /// <param name="key">有效音频地址。</param>
+    internal void RequestAudio(string key)
+    {
+        if (!entries.TryGetValue(key, out var entry))
+        {
+            Request<AudioClip>(key, Active, false, _ => { });
+            return;
+        }
+        if (!entry.Resident && entry.Level != Active) AssignOwner(key, entry, Active, false);
+    }
+
+    /// <summary>查询音频资源与后台解码状态。取消的音源不会因为加载完成而重新播放。</summary>
+    /// <param name="key">已请求的地址。</param>
+    /// <param name="clip">成功时返回片段，加载失败或已释放时为空。</param>
+    /// <returns>加载已结束或失败时为真，尚在等待时为假。</returns>
+    internal bool ResolveAudio(string key, out AudioClip clip)
+    {
+        clip = null;
+        if (!entries.TryGetValue(key, out var entry)) return true;
+        if (!entry.Asset) return false;
+        clip = entry.Asset as AudioClip;
+        if (!clip || clip.loadType == AudioClipLoadType.Streaming) return true;
+        // 导入设置已启用后台预载。遇到尚未解码的缓存片段也不在播放帧同步加载。
+        var state = clip.loadState;
+        if (state == AudioDataLoadState.Unloaded && clip.loadInBackground)
+        {
+            clip.LoadAudioData();
+            state = clip.loadState;
+        }
+        if (state == AudioDataLoadState.Failed) clip = null;
+        return !clip || state == AudioDataLoadState.Loaded;
+    }
+
+    /// <summary>为正在播放的音乐单独保留一次引用，允许旧场景先释放自己的句柄。</summary>
+    /// <param name="key">已经加载的曲目地址。</param>
+    /// <returns>由该声部停止后释放的引用。</returns>
+    internal AsyncOperationHandle RetainMusic(string key)
+    {
+        var handle = entries[key].Handle;
+        Addressables.ResourceManager.Acquire(handle);
+        return handle;
+    }
+
+    /// <summary>确定资源持有范围，缓存命中和首次加载遵循同一交接规则。</summary>
+    /// <param name="key">资源地址。</param>
+    /// <param name="entry">该地址的缓存条目。</param>
+    /// <param name="owner">正在请求的场景。</param>
+    /// <param name="shared">是否由同主题关卡共享。</param>
+    private void AssignOwner(string key, Entry entry, SceneContent owner, bool shared)
+    {
+        if (key.StartsWith("button_", StringComparison.Ordinal)) entry.Resident = true;
+        else if (shared) entry.Theme = owner.Theme;
+        // 淡出时旧场景的最后一个音效不能抢回已由下一场景预热的地址。
+        else if (owner != Active || entry.Level == null || entry.Level == Active) entry.Level = owner;
+    }
+
     /// <summary>按地址合并同一时刻的请求，明确具体类型以支持单精灵纹理</summary>
     /// <typeparam name="T">资源类型</typeparam>
     /// <param name="key">资源地址</param>
@@ -113,10 +170,7 @@ public sealed class AddressableManager : Singleton<AddressableManager>
     {
         bool fresh = !entries.TryGetValue(key, out var entry);
         if (fresh) entries.Add(key, entry = new Entry());
-        if (key.StartsWith("button_", StringComparison.Ordinal)) entry.Resident = true;
-        else if (shared) entry.Theme = owner.Theme;
-        // 淡出时旧场景的最后一个音效不能抢回已由下一场景预热的地址。
-        else if (owner != Active || entry.Level == null || entry.Level == Active) entry.Level = owner;
+        AssignOwner(key, entry, owner, shared);
         if (entry.Asset)
         {
             callback(entry.Asset as T);
@@ -168,6 +222,13 @@ public sealed class AddressableManager : Singleton<AddressableManager>
 
     #region 场景预热与交接
 
+    /// <summary>首段移动、放置与连锁爆炸可能在同一帧用到的短音效。</summary>
+    private static readonly string[] LevelSounds =
+    {
+        "walk", "swim", "fallen", "getHurt", "pickItem", "slot_select", "place_confirm",
+        "bomb_fuse", "bomb_explode", "brick_break", "log_break", "spring_active", "Enemy_die", "Enemy_getHurt"
+    };
+
     /// <summary>并发加载必要的远景、单关布景和常用音频，单次失败自动再试一次</summary>
     /// <param name="plan">即将激活的清单</param>
     /// <returns>全部加载完成或两次尝试失败后结束的迭代器</returns>
@@ -189,6 +250,7 @@ public sealed class AddressableManager : Singleton<AddressableManager>
                 });
             }
             Require<AudioClip>("button_click");
+            Request<AudioClip>("button_hover", plan, false, _ => { });
             Require<AudioClip>(plan.Music);
             if (plan.IsMenu)
             {
@@ -198,6 +260,8 @@ public sealed class AddressableManager : Singleton<AddressableManager>
             {
                 Require<AudioClip>("cat01");
                 Require<AudioClip>("cat02");
+                // 可选音效只在后台准备，个别音效缺失不应阻塞进入关卡。
+                foreach (string key in LevelSounds) Request<AudioClip>(key, plan, false, _ => { });
             }
             Require<Sprite>(plan.Background, !plan.IsMenu);
             Require<Sprite>(plan.Lake, !plan.IsMenu);

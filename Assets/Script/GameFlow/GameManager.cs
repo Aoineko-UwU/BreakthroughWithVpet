@@ -145,8 +145,6 @@ public class GameManager : Singleton<GameManager>
             InitRespawn();
             GameStartInit();
         }
-        AudioManager.Instance.AdjustBGMVolume(1);
-        AudioManager.Instance.ClearBGM();
         AudioManager.Instance.PlayBGM(mapConfig.bgmAddress);
     }
 
@@ -323,7 +321,7 @@ public class GameManager : Singleton<GameManager>
         SceneTransit.Prewarm();
         isAllowPlayerControl = false;                   //禁止玩家操作UI
         cameraScale.DieCameraScale();                   //死亡镜头缩放特写
-        AudioManager.Instance.PauseOrContinueBGM(true); //暂停当前BGM
+        AudioManager.Instance.FadeOutBGM();
         GUICanvasGroup.interactable = GUICanvasGroup.blocksRaycasts = false;
         GUICanvasGroup.DOFade(0, 2f);                   //GUI渐隐
         StartCoroutine(LoseMusicAndAnimation());        //开始播放失败动画
@@ -336,7 +334,7 @@ public class GameManager : Singleton<GameManager>
     IEnumerator LoseMusicAndAnimation()
     {
         yield return new WaitForSeconds(2f);            //等待
-        AudioManager.Instance.PlaySound("LoseMusic");   //播放失败音乐
+        AudioManager.Instance.PlayMusicOnce("LoseMusic");   //播放失败音乐
         yield return new WaitForSeconds(1.5f);          //等待
         losePanel.SetActive(true);                      //设置面板可见
         resultPanelCGroup.DOFade(1, 1f);                //结算面板渐出
@@ -368,7 +366,7 @@ public class GameManager : Singleton<GameManager>
         SceneTransit.Prewarm();
         isAllowPlayerControl = false;                   //禁止玩家操作UI
         cameraScale.WinCameraScale();                   //胜利镜头缩放特写
-        AudioManager.Instance.PauseOrContinueBGM(true); //暂停当前BGM
+        AudioManager.Instance.FadeOutBGM();
         GUICanvasGroup.interactable = GUICanvasGroup.blocksRaycasts = false;
         GUICanvasGroup.DOFade(0, 2f);                   //GUI渐隐
         SetWinPanelInfo();                              //设置胜利面板信息
@@ -382,7 +380,7 @@ public class GameManager : Singleton<GameManager>
     IEnumerator WinMusicAndAnimation()
     {
         yield return new WaitForSeconds(2f);            //等待
-        AudioManager.Instance.PlaySound("WinMusic");    //播放胜利音乐
+        AudioManager.Instance.PlayMusicOnce("WinMusic");    //播放胜利音乐
         winPanel.SetActive(true);                       //设置面板可见
         resultPanelCGroup.DOFade(1, 1f);                //结算面板渐出
     }
@@ -479,7 +477,6 @@ public class GameManager : Singleton<GameManager>
     public void OnClickBtn_BackToMenu()
     {
         DOTween.KillAll();
-        AudioManager.Instance.StopSound("WinMusic");
         SceneTransit.Go("0_MainMenu");
     }
 
@@ -500,14 +497,13 @@ public class GameManager : Singleton<GameManager>
     }
 
     /// <summary>
-    /// 停止补间动画及胜利音效后重新加载当前场景，不在此处写入重生数据。
+    /// 停止补间动画后重新加载当前场景，不在此处写入重生数据。
     /// </summary>
     public void OnClickBtn_Restart()
     {
         GameProgress.BeginAdventure();
         DOTween.KillAll();
         //重新加载当前场景
-        AudioManager.Instance.StopSound("WinMusic");
         SceneTransit.Go(SceneManager.GetActiveScene().name);
     }
 

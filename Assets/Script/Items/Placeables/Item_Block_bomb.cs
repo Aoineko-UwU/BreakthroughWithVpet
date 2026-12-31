@@ -72,12 +72,13 @@ public class Item_Block_bomb : MonoBehaviour, IDamageable, IPoolLifecycle
         healthBar.size = new Vector2(oringinWidth, healthBar.size.y);
         StartCoroutine(SelfHurtEffect()); //开启自损
 
-        AudioManager.Instance.PlaySound("bomb_fuse");
+        AudioManager.Instance.PlaySound3D("bomb_fuse", transform);
     }
 
     /// <summary>熄灭引信并清除上一次瞬爆和受击状态</summary>
     public void OnReturn()
     {
+        if (AudioManager.Instance) AudioManager.Instance.StopSound3D("bomb_fuse", transform);
         StopAllCoroutines();
         accessories = null;
         armed = isInstanctlyExplode = false;
@@ -157,7 +158,7 @@ public class Item_Block_bomb : MonoBehaviour, IDamageable, IPoolLifecycle
         if (detonated) return;
         detonated = true;
         CameraShake.Instance.ShakeScreen();     //屏幕晃动
-        AudioManager.Instance.PlaySound("bomb_explode");                        //播放音效
+        AudioManager.Instance.PlaySound3D("bomb_explode", transform.position);
         ObjectPoolManager.GetOrCreate().Spawn(particlePrefab, transform.position, Quaternion.identity); //生成粒子
         // 检测爆炸范围内的所有物体
         float radius = accessories?.Radius ?? BaseRadius;
