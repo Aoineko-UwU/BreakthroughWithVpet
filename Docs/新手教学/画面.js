@@ -8,6 +8,11 @@ const image=(id,path)=>{
 const forest='Textures/Map/01 Forest/',camp='Textures/UI/Camp/',loading='Textures/UI/Loading/';
 image('land',forest+'BG_Forest.png');image('trees',forest+'EnvAtlas_Forest.png');image('soil',forest+'Surfaces/Forest_Glade.png');
 image('avatar','Textures/UI/Gaming/VpetAvatarState/Heahthy.png');
+const expressions={normal:'平常',joy:'开心',shock:'惊讶',wry:'无奈',sleep:'困倦'};
+for(const key of Object.keys(expressions)){
+ const suffix=key==='normal'?'':key[0].toUpperCase()+key.slice(1);
+ image('cat-'+key,camp+'TutorCat'+suffix+'.png');
+}
 image('book',camp+'Book.png');image('tent',camp+'Tent.png');
 for(let i=0;i<12;i++)image('fire'+i,camp+'Flame'+String(i).padStart(2,'0')+'.png');
 for(const name of pool)image(name,'Resources/UI/Guide/ico_'+name+'.png');
@@ -90,7 +95,7 @@ function scenery(){
  if(m.cam<32&&m.cam>5){
   if(!m.ramp){
    c.save();c.translate(X(19.22),Y(.72));c.rotate(-Math.PI/2);
-   const compression=1-.25*Math.max(0,1-m.bounce%2.4*7);
+   const compression=m.bounce?1-.25*Math.max(0,1-m.bounce%2.4*7):1;
    draw('spring',-s*.79,-s*1.03*compression,s*1.58,s*2.06*compression);c.restore();
   }else plank(X(17),Y(.8),15);
  }
@@ -169,13 +174,8 @@ function pixel(rows,colors,x,y,k){
   if(color)box(x+j*k,y+i*k,k+.15,k+.15,color);
  }
 }
-function cat(x,y,k){
- const blink=Math.sin(clock*2.6)>.986;
- pixel(['..##.........##..','..#p#.......#p#..','..#pp#######pp#..','..#p#########p#..',
- '.###############.','.#####gg#gg#####.','#################',blink?'#################':'####gg#####gg####',
- '####gg#####gg####','########p########','..####g##g#####..','...###########...','....rrrrrrrrr....',
- '....#rrrgrrr##...','...##r#ggg#####..','..###r#########..','..###r#########..','..###pp###pp###..'],
- {'#':'#171326',p:'#ec8899',r:'#b73d61',g:gold},x,y,k);
+function cat(x,y,k,expression='normal'){
+ draw('cat-'+expression,x,y,16*k);
 }
 function backpack(x,y,k){
  pixel(['.....#######.....','....#ggggggg#....','....#t#####t#....','..#############..',
@@ -217,7 +217,7 @@ function dialogue(){
  c.save();c.translate(0,6*(1-ease(m.t/.14)));
  frame(92,400,776,116,'#211c31ef','#947686',10);
  frame(117,416,80,81,'#4d394f','#836071');
- halo(157,450,40,'#fbbe7785');cat(123,420,4);
+ halo(157,450,40,'#fbbe7785');cat(125,424,4,data.expression);
  frame(208,383,119,33,'#fdaab6','#ffd1b1',5);
  text(book.speaker,268,400,Math.min(19,98/Array.from(book.speaker).length),ink);
  const visible=Array.from(data.text).slice(0,Math.floor(m.t*book.charactersPerSecond)).join('');
@@ -291,11 +291,11 @@ function panel(){
   text(hint('bag'),480,311,29);text(hint('bagHint'),480,353,18,rose);
   text(hint('continue'),480,397,16,'#e1cfdd');
  }else if(end){
-  cat(445,142,4);text(hint('finish'),480,254,35,gold);
+  cat(448,142,4,'joy');text(hint('finish'),480,254,35,gold);
   text('搭好斜坡　　喂食成功　　学会收纳',480,304,19);
   button([360,350,240,52],hint('back'));
  }else if(ask){
-  cat(445,149,4);text(hint('ask'),480,269,26);
+  cat(448,149,4);text(hint('ask'),480,269,26);
   button([265,329,192,54],hint('start'));button([498,329,192,54],hint('skip'));
  }else if(home){
   text('暮色营地',480,192,35,gold);text('教学已结束，临时背包已归还',480,260,19);

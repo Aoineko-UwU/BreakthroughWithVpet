@@ -6,138 +6,161 @@ const tutorialScript = {
   "lines": [
     {
       "id": "hello",
+      "expression": "normal",
       "text": "看样子你需要点帮助不是吗喵？",
       "focus": "pet",
       "holdSeconds": 0
     },
     {
       "id": "restless",
+      "expression": "wry",
       "text": "简单来说，你的凑女鹅在你的电脑桌面闲不住了！",
       "focus": "pet",
       "holdSeconds": 0
     },
     {
       "id": "escape",
+      "expression": "joy",
       "text": "趁你不注意她偷溜出门辣！",
       "focus": "pet",
       "holdSeconds": 0
     },
     {
       "id": "responsibility",
+      "expression": "wry",
       "text": "作为她的主人你该起到监管义务！（）",
       "focus": "pet",
       "holdSeconds": 0
     },
     {
       "id": "toolbar",
+      "expression": "normal",
       "text": "这是你的道具栏喵",
       "focus": "toolbar",
       "holdSeconds": 0
     },
     {
       "id": "supply",
+      "expression": "normal",
       "text": "每过一小会，都会随机生成一个道具",
       "focus": "toolbar",
       "holdSeconds": 0
     },
     {
       "id": "protect",
+      "expression": "joy",
       "text": "善加利用，保护好你的凑女鹅喵！",
       "focus": "toolbar",
       "holdSeconds": 0
     },
     {
       "id": "catalog",
+      "expression": "normal",
       "text": "图鉴里整理好了道具的作用，不清楚的话可以去看一眼喵",
       "focus": "catalog",
       "holdSeconds": 0
     },
     {
       "id": "zoom",
+      "expression": "normal",
       "text": "可以通过缩放条，调整你的视野范围喵",
       "focus": "zoom",
       "holdSeconds": 0
     },
     {
       "id": "watch",
+      "expression": "normal",
       "text": "总之你的任务就是看好这个小家伙....",
       "focus": "pet",
       "holdSeconds": 0
     },
     {
       "id": "ranAway",
+      "expression": "shock",
       "text": "喂！别走神了喵！你的凑女鹅跑了！",
       "focus": "chase",
       "holdSeconds": 1.5
     },
     {
       "id": "catchUp",
+      "expression": "normal",
       "text": "总之快跟上吧，看看有没有什么能帮上忙的喵",
       "focus": "chase",
       "holdSeconds": 1.5
     },
     {
       "id": "stuck",
+      "expression": "wry",
       "text": "这萝莉丝扎啤吧喵....",
       "focus": "wall",
       "holdSeconds": 1.5
     },
     {
       "id": "help",
+      "expression": "normal",
       "text": "好了别光看着辣，用道具帮帮她吧",
       "focus": "wall",
       "holdSeconds": 1.5
     },
     {
       "id": "nice",
+      "expression": "joy",
       "text": "干得不错喵！",
       "focus": "ramp",
       "holdSeconds": 1.5
     },
     {
       "id": "allDone",
+      "expression": "joy",
       "text": "好啦我已经没什么可以教你的了喵！",
       "focus": "ramp",
       "holdSeconds": 1.5
     },
     {
       "id": "sleep",
+      "expression": "sleep",
       "text": "我要去睡觉啦喵！",
       "focus": "ramp",
       "holdSeconds": 1.5
     },
     {
       "id": "shock",
+      "expression": "shock",
       "text": "o.O?",
       "focus": "storm",
       "holdSeconds": 1.5
     },
     {
       "id": "laugh",
+      "expression": "wry",
       "text": "气笑了喵",
       "focus": "storm",
       "holdSeconds": 1.5
     },
     {
       "id": "apple",
+      "expression": "normal",
       "text": "没办法，这个给你吧喵",
       "focus": "storm",
       "holdSeconds": 1.5
     },
     {
       "id": "careful",
+      "expression": "wry",
       "text": "真是不能大意呢喵...",
       "focus": "recovery",
       "holdSeconds": 1.5
     },
     {
       "id": "gift",
+      "expression": "joy",
       "text": "哦对了，这个你带上吧喵，可能会对你有点用喵",
       "focus": "recovery",
       "holdSeconds": 1.5
     },
     {
       "id": "farewell",
+      "expression": "joy",
       "text": "本喵只能帮你到这了喵，跟紧你的凑女鹅！",
       "focus": "bag",
       "holdSeconds": 1.5

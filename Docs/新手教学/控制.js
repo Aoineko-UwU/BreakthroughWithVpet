@@ -158,7 +158,11 @@ function formFrom(data){
   const field=document.createElement('span');
   if(i<10)field.textContent='点击继续';
   else field.append(control('input',l.holdSeconds,{type:'number',min:'0.1',max:'30',step:'0.1',required:true}),' 秒');
-  row.append(field);$('lines').append(row);
+  const face=document.createElement('select');
+  face.setAttribute('aria-label','第'+(i+1)+'句表情');
+  for(const [key,label] of Object.entries(expressions))face.add(new Option(label,key));
+  face.value=l.expression||'normal';
+  row.append(face,field);$('lines').append(row);
  });
  for(const h of data.hints){
   const row=document.createElement('div');row.className='hints';
@@ -171,6 +175,7 @@ function readForm(){
  data.speaker=$('speaker').value.trim();data.charactersPerSecond=Number($('speed').value);
  for(const [i,l] of data.lines.entries()){
   const inputs=$('lines').children[i].querySelectorAll('input');
+  l.expression=$('lines').children[i].querySelector('select').value;
   l.text=inputs[0].value.trim();l.holdSeconds=i<10?0:Number(inputs[1].value);
  }
  for(const [i,h] of data.hints.entries()){
@@ -184,6 +189,7 @@ function valid(data){
  return str(data?.speaker,16)&&Number.isInteger(data.charactersPerSecond)&&data.charactersPerSecond>=4&&data.charactersPerSecond<=60
   &&data.lines?.length===book.lines.length&&data.hints?.length===book.hints.length
   &&data.lines.every((v,i)=>v.id===book.lines[i].id&&v.focus===book.lines[i].focus&&str(v.text,56)
+      &&(v.expression===undefined||Object.hasOwn(expressions,v.expression))
       &&(i<10?v.holdSeconds===0:Number.isFinite(v.holdSeconds)&&v.holdSeconds>=.1&&v.holdSeconds<=30))
   &&data.hints.every((v,i)=>v.id===book.hints[i].id&&str(v.desktop,44)&&str(v.mobile,44));
 }

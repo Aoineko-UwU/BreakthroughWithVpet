@@ -18,6 +18,8 @@ public sealed class TutorialHUD : MonoBehaviour, IPointerDownHandler, IPointerUp
     [Tooltip("奖励与结算共用的标题、说明和确认文案")] public TMP_Text title, detail, accept;
     [Tooltip("插画、预览和世界落点")] public Image illustration, ghost, target;
     [Tooltip("轮廓、投喂圈、木桥和背包、神秘猫的图像")] public Sprite outline, ring, bridge, pack, cat;
+    [Tooltip("对话框里的神秘猫")] public Image portrait;
+    [Tooltip("开心、惊讶、无奈与困倦")] public Sprite catJoy, catShock, catWry, catSleep;
     [Tooltip("聚焦遮罩，顺序为左、右、下、上")] public RectTransform[] shades;
     [Tooltip("高亮描边、旋转、取消和指示箭头")] public RectTransform border, rotate, cancel, arrow;
     [Tooltip("闪电和瞬时亮度遮罩")] public Image bolt, flash;
@@ -92,12 +94,25 @@ public sealed class TutorialHUD : MonoBehaviour, IPointerDownHandler, IPointerUp
 
     #region 打字、发奖与雷击
 
+    /// <summary>按对白选择表情，兼容未填写表情的旧剧本</summary>
+    /// <param name="expression">剧本中的表情名</param>
+    /// <returns>当前表情或默认头像</returns>
+    private Sprite Expression(string expression) => expression switch
+    {
+        "joy" => catJoy,
+        "shock" => catShock,
+        "wry" => catWry,
+        "sleep" => catSleep,
+        _ => cat
+    };
+
     /// <summary>展示一行对白，打字完成后才计算自动等待时间</summary>
     /// <param name="index">从一开始的分镜行号</param>
     /// <returns>等候点击或自动翻页</returns>
     public IEnumerator Say(int index)
     {
         var line = words.lines[index - 1];
+        portrait.sprite = Expression(line.expression);
         focus = line.focus switch { "toolbar" => toolbar, "catalog" => book, "zoom" => zoom, _ => null };
         dialogue.gameObject.SetActive(true);
         more.gameObject.SetActive(false);
@@ -141,7 +156,7 @@ public sealed class TutorialHUD : MonoBehaviour, IPointerDownHandler, IPointerUp
         title.text = words.Hint(finished ? "finish" : "reward");
         detail.text = finished ? words.Hint("back") : words.Hint("bag") + "\n" + words.Hint("bagHint");
         accept.text = words.Hint("continue");
-        illustration.sprite = finished ? cat : pack;
+        illustration.sprite = finished ? catJoy : pack;
         for (float t = 0; t < 1; )
         {
             if (isActiveAndEnabled) t += Time.unscaledDeltaTime * 3.5f;

@@ -72,7 +72,7 @@ function previewLine(i){
 function nextSentence(){
  switch(m.index){
  case 9:enter('run');break;
- case 11:enter('follow');m.fromCam=m.cam;m.bounce=0;break;
+ case 11:enter('follow');m.fromCam=m.cam;break;
  case 13:enter('rebound');break;
  case 16:enter('approach');break;
  case 19:enter('apple');m.slots[0]='Golden_Apple';break;
@@ -165,21 +165,22 @@ function tick(dt){
   if(t>2.55)say(0);
  }else if(state==='talk'&&i<10){
   snap('scale',i>=4&&i<=8?47:43);
- }else if(state==='run'||state==='talk'&&i>=10&&i<12){
-  m.pose='walk';m.x=Math.min(18.55,m.x+dt*2.65);
-  if(state==='run'&&m.x>m.cam+540/m.scale)say(10);
-  if(m.x>=18.55)m.pose='idle';
- }else if(state==='follow'||state==='talk'&&i>=12&&i<=13||state==='rebound'){
-  m.bounce+=dt;
-  const phase=(m.bounce%2.4)/2.4;
-  m.x=18.55-5.65*(phase<.22?1-(1-phase/.22)**2:1-(phase-.22)/.78);
+ }else if(state==='run'||state==='follow'||state==='talk'&&i>=10&&i<=13||state==='rebound'){
   m.pose='walk';
+  if(!m.bounce&&m.x<18.55){
+   m.x=Math.min(18.55,m.x+dt*2.65);
+   if(state==='run'&&m.x>m.cam+540/m.scale)say(10);
+  }else{
+   m.bounce+=dt;
+   const phase=m.bounce%2.4;
+   m.x=18.55-5.65*(phase<.82?1-(1-phase/.82)**2:1-(phase-.82)/1.58);
+   if(state==='rebound'&&phase>=.82&&phase<.82+dt){
+    m.x=12.9;m.pose='idle';enter('log');
+   }
+  }
   if(state==='follow'){
    m.cam=smooth(m.fromCam,16.5,t/3);m.scale=smooth(43,50,t/3);
    if(t>=3)say(12);
-  }
-  if(state==='rebound'&&phase>=.21&&phase<.25){
-   m.x=12.9;m.pose='idle';enter('log');
   }
  }else if(state==='talk'&&i>=14&&i<=16||state==='approach'){
   m.x=Math.min(32,m.x+dt*2.65);m.pose=m.x<32?'walk':'idle';

@@ -17,8 +17,8 @@ public sealed class TutorialScript
     [Serializable]
     public sealed class Row
     {
-        /// <summary>演出标记、台词和聚焦区域</summary>
-        public string id, text, focus;
+        /// <summary>演出标记、台词、聚焦区域与神秘猫表情</summary>
+        public string id, text, focus, expression;
         /// <summary>打字结束后额外停留的秒数</summary>
         public float holdSeconds;
     }

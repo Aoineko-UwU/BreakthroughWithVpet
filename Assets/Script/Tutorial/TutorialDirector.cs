@@ -34,6 +34,10 @@ public sealed class TutorialDirector : MonoBehaviour
     private float size;
     /// <summary>跟拍、脚本冻结、手动暂停与自由操作分别管理</summary>
     private bool follow, frozen, paused, free;
+    /// <summary>记录实际弹回次数，让镜头到位后至少看见一次弹回</summary>
+    private int rebounds;
+    /// <summary>第十四句结束后，等下一次落在桥头再冻结操作</summary>
+    private bool finishBouncing, atBridge;
     /// <summary>已进入结算或失败界面</summary>
     public bool Ended { get; private set; }
 
@@ -100,6 +104,7 @@ public sealed class TutorialDirector : MonoBehaviour
         }
         hud.Clear();
         pet.VpetStateSet(1);
+        StartCoroutine(WatchSpring());
         while (lens.WorldToViewportPoint(pet.transform.position).x < 1.06f) yield return null;
         yield return hud.Say(11);
         yield return hud.Say(12);
@@ -113,13 +118,12 @@ public sealed class TutorialDirector : MonoBehaviour
             yield return null;
         }
         aim = WallView();
-        yield return Bounce();
-        pet.VpetStateSet(1);
+        int seen = rebounds;
+        while (rebounds == seen) yield return null;
         yield return hud.Say(13);
-        yield return Bounce();
-        pet.VpetStateSet(1);
         yield return hud.Say(14);
-        yield return Bounce();
+        finishBouncing = true;
+        while (!atBridge || paused) yield return null;
         hud.Clear();
         Freeze(true);
         yield return hud.Practice(log, ramp, true);
@@ -198,21 +202,39 @@ public sealed class TutorialDirector : MonoBehaviour
     /// <returns>相机世界坐标</returns>
     private Vector3 WallView() => new Vector3(ramp.position.x - 1.25f, 1.7f, -10);
 
-    /// <summary>弹簧压缩后把角色弹回木桥左侧，等待下一次跑到墙边</summary>
+    /// <summary>出发后独立监测弹簧，不受镜头和台词进度影响</summary>
+    /// <returns>在物理帧内重复处理接触，直到可以开始搭桥练习</returns>
+    private IEnumerator WatchSpring()
+    {
+        var fixedStep = new WaitForFixedUpdate();
+        while (true)
+        {
+            while (body.position.x < spring.position.x - .72f) yield return fixedStep;
+            yield return Bounce();
+            rebounds++;
+            if (finishBouncing)
+            {
+                atBridge = true;
+                yield break;
+            }
+            pet.VpetStateSet(1);
+        }
+    }
+
+    /// <summary>将桌宠从墙面弹到桥头，弹回期间不再响应接触</summary>
     /// <returns>一次完整的接触和弹回</returns>
     private IEnumerator Bounce()
     {
-        pet.VpetStateSet(1);
-        while (body.position.x < spring.position.x - .72f) yield return null;
         pet.VpetStateSet(0);
         body.velocity = Vector2.zero;
         Vector2 start = body.position;
         Vector3 scale = spring.localScale;
         AudioManager.Instance.PlaySound("place_confirm");
         float t = 0;
+        var fixedStep = new WaitForFixedUpdate();
         while (t < 1)
         {
-            yield return new WaitForFixedUpdate();
+            yield return fixedStep;
             t = Mathf.Min(1, t + Time.fixedDeltaTime / .82f);
             spring.localScale = new Vector3(scale.x, scale.y * (1 - .55f * Mathf.Sin(Mathf.Min(1, t * 4) * Mathf.PI)), scale.z);
             float x = Mathf.Lerp(start.x, ramp.position.x - 4.3f, 1 - (1 - t) * (1 - t));

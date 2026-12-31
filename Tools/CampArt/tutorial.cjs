@@ -1,4 +1,4 @@
-// 与分镜共用神秘猫与小背包的像素稿，生成 Unity 单精灵。
+// 与分镜共用小背包。TutorCat 是单独绘制的头像，不由分镜覆盖。
 const {Art}=require('./pixel.cjs');
 const fs=require('fs');
 const draft=fs.readFileSync('Docs/新手教学/画面.js','utf8');
@@ -9,7 +9,6 @@ function grid(id,name,palette) {
  rows.forEach((row,y)=>[...row].forEach((v,x)=>{if(v!=='.')a.p(x,y,palette[v])}));
  save(a,name);
 }
-grid('cat','TutorCat',{'#':'171326',p:'ec8899',r:'b73d61',g:'ffda84'});
 grid('backpack','TutorBag',{'#':'21172e',g:'ffcf68',t:'9c4751',c:'df7759',h:'ffbd88'});
 let a=new Art(100,10);
 a.box(1,0,98,10,'412339');a.box(0,1,100,8,'412339');

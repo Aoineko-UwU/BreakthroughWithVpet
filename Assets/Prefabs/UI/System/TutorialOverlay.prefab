@@ -2027,6 +2027,11 @@ MonoBehaviour:
   bridge: {fileID: 21300000, guid: cca2f680055d47bb96a54e38441dac40, type: 3}
   pack: {fileID: 21300000, guid: 7501c7db1ae04fc49ca2ef4b78303652, type: 3}
   cat: {fileID: 21300000, guid: a86d6f3bfd0442589884930ecb85c686, type: 3}
+  portrait: {fileID: 8080612787164738065}
+  catJoy: {fileID: 21300000, guid: 6fbe7e4ab6434a8f8839edd6140450ef, type: 3}
+  catShock: {fileID: 21300000, guid: 9bb0b8555e8940b188c32f2339f3f64e, type: 3}
+  catWry: {fileID: 21300000, guid: 7ceb4531238e462ab6272c62d1b86f8b, type: 3}
+  catSleep: {fileID: 21300000, guid: a5c6eb7a57e84af898e54d22dc763d81, type: 3}
   shades:
   - {fileID: 9221927918571079321}
   - {fileID: 8907243643480874927}

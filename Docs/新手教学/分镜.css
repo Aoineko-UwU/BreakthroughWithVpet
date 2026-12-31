@@ -32,11 +32,12 @@ dialog::backdrop{background:#100b1cbb}form{padding:18px}
 .scroll{overflow:auto;max-height:59vh;padding-right:12px;margin:15px 0}
 .fields{margin:12px 0}.fields input{max-width:132px}
 .scroll p{font-size:13px;color:var(--weak);margin:8px 0 14px}
-.line,.hints{display:grid;grid-template-columns:36px 1fr 115px;align-items:center;gap:6px;margin:5px 0}
+.line,.hints{display:grid;grid-template-columns:36px minmax(0,1fr) 80px 115px;align-items:center;gap:6px;margin:5px 0}
 .line span{color:var(--gold)}.line button{padding:6px 0;font:14px monospace}
+.line select{padding:7px 4px;min-width:0}
 .line input[type=number]{width:80px}
 .hints{grid-template-columns:1fr 1fr}.line input,.hints textarea{width:100%;min-width:0;background:#1b1727}
 .hints textarea{resize:vertical}#message{color:var(--gold)}
-@media(max-width:760px){main{padding:10px 0}h1{font-size:19px}button,select{font-size:13px;padding:6px 9px}nav{grid-template-columns:repeat(4,1fr)}.line{grid-template-columns:32px 1fr 76px}.line input[type=number]{width:52px;padding:5px}.scroll{max-height:52vh}form{padding:10px}#status{font-size:13px}}
+@media(max-width:760px){main{padding:10px 0}h1{font-size:19px}button,select{font-size:13px;padding:6px 9px}nav{grid-template-columns:repeat(4,1fr)}.line{grid-template-columns:32px minmax(0,1fr) 72px}.line input[type=text],.line>input{grid-column:2/4}.line select{grid-column:2;width:80px}.line input[type=number]{width:52px;padding:5px}.scroll{max-height:52vh}form{padding:10px}#status{font-size:13px}}
 @media(orientation:landscape) and (max-height:540px){main{width:100%;min-width:0;padding:0}header{padding:8px 12px;margin:0}header small,header .cat{display:none}#viewer{width:min(100vw,calc((100dvh - 50px)*1.778))}.transport,nav,footer{margin:8px 12px}}
 #guide{padding:24px;width:min(90%,500px)}#entries p{margin:16px 0;color:var(--gold)}
