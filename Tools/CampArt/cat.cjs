@@ -63,10 +63,12 @@ function tutor(mood){
    stamp(18,29,['pkkkkp','kfwddk','.pccp.','..pp..']);
  }else if(mood==='Shock'){
    eyes(['..ppp...','..kkkk..','.kwwwwk.','.kwpawwk','.kwakewk','.kweeywk','..wwwwk.']);
-   stamp(19,29,['.pp.','pkkp','.cc.']);
+   // 惊呼保留上唇、暗口腔和一条短舌尖，避免上下对称的菱形。
+   stamp(19,29,['.pp.','pkkp','pccp','.pp.']);
  }else if(mood==='Sleep'){
    eyes(['........','........','........','........','k.....k.','.kkkkk..']);
-   stamp(19,30,['.pp.','pccp','.pp.']);
+   // 困倦时嘴巴自然合上，嘴角略抬，留出下颌处的肤色。
+   stamp(19,30,['p...p','.ppp.']);
    stamp(27,0,['kkkkk','...kk','..kk.','.kk..','kkkkk']);
  }else if(mood==='Wry'){
    eyes(['.pp.....','...ppp..','........','kkkkkkkk','.kwakky.','.kweeyy.','..wyyyp.']);
