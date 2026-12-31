@@ -225,7 +225,7 @@ public sealed class AddressableManager : Singleton<AddressableManager>
     /// <summary>首段移动、放置与连锁爆炸可能在同一帧用到的短音效。</summary>
     private static readonly string[] LevelSounds =
     {
-        "walk", "swim", "fallen", "getHurt", "pickItem", "slot_select", "place_confirm",
+        "walk", "swim", "fallen", "getHurt", "pickItem", "slot_select", "slot_cancel", "place_confirm", "place_forbid",
         "bomb_fuse", "bomb_explode", "brick_break", "log_break", "spring_active", "Enemy_die", "Enemy_getHurt"
     };
 
@@ -251,6 +251,8 @@ public sealed class AddressableManager : Singleton<AddressableManager>
             }
             Require<AudioClip>("button_click");
             Request<AudioClip>("button_hover", plan, false, _ => { });
+            Request<AudioClip>("ui_page", plan, false, _ => { });
+            Request<AudioClip>("ui_back", plan, false, _ => { });
             Require<AudioClip>(plan.Music);
             if (plan.IsMenu)
             {
@@ -260,6 +262,13 @@ public sealed class AddressableManager : Singleton<AddressableManager>
             {
                 Require<AudioClip>("cat01");
                 Require<AudioClip>("cat02");
+                if (plan.IsTutorial)
+                {
+                    Request<AudioClip>("ui_card", plan, false, _ => { });
+                    Request<AudioClip>("ui_type_01", plan, false, _ => { });
+                    Request<AudioClip>("ui_type_02", plan, false, _ => { });
+                    Request<AudioClip>("ui_type_03", plan, false, _ => { });
+                }
                 // 可选音效只在后台准备，个别音效缺失不应阻塞进入关卡。
                 foreach (string key in LevelSounds) Request<AudioClip>(key, plan, false, _ => { });
             }

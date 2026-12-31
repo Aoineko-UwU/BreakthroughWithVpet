@@ -34,6 +34,8 @@ internal sealed class SoundVoicePool
         }
     }
 
+    /// <summary>打字声在繁忙时优先让出声部，等待时间也短于一般音效。</summary>
+    private const int TypePriority = 208;
     private readonly Voice[] voices;
     private readonly AddressableManager assets;
     private readonly bool spatial;
@@ -90,7 +92,9 @@ internal sealed class SoundVoicePool
     {
         "button_click" or "cat01" or "cat02" or "die" or "win" or "getHurt" or "setRespawnPoint" => 32,
         "bomb_explode" or "spring_active" or "place_confirm" or "place_forbid" or "pickItem" => 64,
+        "ui_card" or "ui_back" => 64,
         "walk" or "swim" or "button_hover" or "Enemy_bear_walk" or "Enemy_frog_idle" or "Enemy_bat_wingbeat" => 192,
+        "ui_type_01" or "ui_type_02" or "ui_type_03" => TypePriority,
         _ => 112
     };
 
@@ -152,7 +156,9 @@ internal sealed class SoundVoicePool
     /// <param name="voice">仍在等待的声部。</param>
     private void TryStart(Voice voice)
     {
-        if (Time.unscaledTime - voice.RequestedAt > .3f)
+        // 错过字出现的时机就略过该音节，避免翻页后补响。
+        float timeout = voice.Priority == TypePriority ? .06f : .3f;
+        if (Time.unscaledTime - voice.RequestedAt > timeout)
         {
             voice.Reset();
             return;

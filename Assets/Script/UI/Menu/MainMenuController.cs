@@ -78,7 +78,9 @@ public sealed class MainMenuController : MonoBehaviour
         {
             var window = UIManager.GetOpenUI(key);
             if (!window) continue;
-            if (window.State == UIWindowState.Open && !(window is MenuSaveWindow saves && saves.CancelDelete()) &&
+            if (window.State != UIWindowState.Open) return;
+            AudioManager.Instance.PlaySound("ui_back");
+            if (!(window is MenuSaveWindow saves && saves.CancelDelete()) &&
                 !(window is MenuAccessoryWindow wardrobe && wardrobe.CancelSwap()))
                 UIManager.CloseUI(key);
             return;
@@ -132,6 +134,7 @@ public sealed class MainMenuController : MonoBehaviour
     {
         if (!Available || !inCamp) return;
         inCamp = false;
+        AudioManager.Instance.PlaySound("ui_back");
         AudioManager.Instance.PlayMenuMusic();
         mainMenuView.Travel(camp, false);
     }
@@ -139,7 +142,9 @@ public sealed class MainMenuController : MonoBehaviour
     /// <summary>打开当前账号的三位置选择器</summary>
     public void OpenSlots()
     {
-        if (Available && !inCamp) UIManager.OpenUI("Saves", this);
+        if (!Available || inCamp) return;
+        AudioManager.Instance.PlaySound("button_click");
+        UIManager.OpenUI("Saves", this);
     }
 
     /// <summary>切换存档前预热远景，避免失败时切到半加载的档位</summary>

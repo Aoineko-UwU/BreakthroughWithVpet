@@ -448,7 +448,7 @@ public class GameManager : Singleton<GameManager>
         if (tutorial) tutorial.SetPaused(false);
         else Time.timeScale = 1;
         isPaused = false;
-        AudioManager.Instance.PlaySound("button_click");
+        AudioManager.Instance.PlaySound("ui_back");
         settingPanel.GetComponent<UIAnimation>().Kill();
         settingPanel.SetActive(false);
     }
@@ -467,7 +467,7 @@ public class GameManager : Singleton<GameManager>
     /// </summary>
     public void OnClickBtn_GameSetClose()
     {
-        AudioManager.Instance.PlaySound("button_click");
+        AudioManager.Instance.PlaySound("ui_back");
         UIManager.CloseUI("Settings");   //关闭设置面板
     }
 

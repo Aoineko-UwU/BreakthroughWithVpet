@@ -36,7 +36,10 @@ public sealed class MenuSaveWindow : UIWindow
             remove[i].onClick.AddListener(() => Ask(index));
         }
         erase.onClick.AddListener(Erase);
-        cancel.onClick.AddListener(Refresh);
+        cancel.onClick.AddListener(() =>
+        {
+            if (CancelDelete()) AudioManager.Instance.PlaySound("ui_back");
+        });
     }
 
     /// <summary>显示当前账号的位置</summary>
@@ -94,6 +97,7 @@ public sealed class MenuSaveWindow : UIWindow
     private void Select(int index)
     {
         if (State != UIWindowState.Open || pending != null || previews[index].ReadOnly) return;
+        AudioManager.Instance.PlaySound("button_click");
         target = previews[index];
         CloseSelf();
     }
@@ -103,6 +107,7 @@ public sealed class MenuSaveWindow : UIWindow
     private void Ask(int index)
     {
         if (State != UIWindowState.Open || !previews[index].Created) return;
+        AudioManager.Instance.PlaySound("button_click");
         pending = previews[index];
         title.text = string.Format(GameWords.Get("slotConfirm"), pending.Slot);
         detail.text = Summary(pending);
@@ -114,6 +119,7 @@ public sealed class MenuSaveWindow : UIWindow
     private void Erase()
     {
         if (State != UIWindowState.Open || pending == null) return;
+        AudioManager.Instance.PlaySound("button_click");
         if (!pending.Delete())
         {
             UIMessageService.ShowToast(GameWords.Get("saveError"));

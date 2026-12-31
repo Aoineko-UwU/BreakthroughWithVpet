@@ -141,6 +141,7 @@ public sealed class MenuAccessoryWindow : UIWindow
             return;
         }
         replacing = false;
+        AudioManager.Instance.PlaySound("button_click");
         selected = equipped ? data.equipped[index] : catalog.items[index].id;
         Refresh();
         portrait.rectTransform.DOKill();

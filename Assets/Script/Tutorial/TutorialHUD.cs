@@ -94,6 +94,12 @@ public sealed class TutorialHUD : MonoBehaviour, IPointerDownHandler, IPointerUp
 
     #region 打字、发奖与雷击
 
+    /// <summary>打字声沿固定的音色顺序轮换，不改变关卡随机数。</summary>
+    private static readonly string[] TypeSounds =
+    {
+        "ui_type_01", "ui_type_02", "ui_type_01", "ui_type_03", "ui_type_02", "ui_type_03"
+    };
+
     /// <summary>按对白选择表情，兼容未填写表情的旧剧本</summary>
     /// <param name="expression">剧本中的表情名</param>
     /// <returns>当前表情或默认头像</returns>
@@ -120,13 +126,24 @@ public sealed class TutorialHUD : MonoBehaviour, IPointerDownHandler, IPointerUp
         body.maxVisibleCharacters = 0;
         advance = false;
         AudioManager.Instance.PlaySound(index % 3 == 1 ? "cat02" : "cat01");
+        // 让句首提示先响完。随后每两三个字响一次，长帧只处理本帧最后显示的字。
+        int tone = (index - 1) % TypeSounds.Length;
+        int nextCharacter = 5;
+        float nextSound = .24f;
         float elapsed = 0;
         while (body.maxVisibleCharacters < line.text.Length)
         {
             yield return null;
             if (!isActiveAndEnabled) continue;
             elapsed += Time.unscaledDeltaTime;
-            body.maxVisibleCharacters = Mathf.FloorToInt(elapsed * Mathf.Max(1, words.charactersPerSecond));
+            int visible = Mathf.Min(line.text.Length, Mathf.FloorToInt(elapsed * Mathf.Max(1, words.charactersPerSecond)));
+            if (visible <= body.maxVisibleCharacters) continue;
+            body.maxVisibleCharacters = visible;
+            if (visible < nextCharacter || elapsed < nextSound || !char.IsLetterOrDigit(line.text[visible - 1])) continue;
+            AudioManager.Instance.PlaySound(TypeSounds[tone]);
+            nextCharacter = visible + (tone % 3 == 2 ? 3 : 2);
+            nextSound = elapsed + .10f;
+            tone = (tone + 1) % TypeSounds.Length;
         }
         if (line.holdSeconds > 0) yield return new WaitForSeconds(line.holdSeconds);
         else
@@ -153,6 +170,7 @@ public sealed class TutorialHUD : MonoBehaviour, IPointerDownHandler, IPointerUp
     {
         Clear();
         card.parent.gameObject.SetActive(true);
+        AudioManager.Instance.PlaySound("ui_card");
         title.text = words.Hint(finished ? "finish" : "reward");
         detail.text = finished ? words.Hint("back") : words.Hint("bag") + "\n" + words.Hint("bagHint");
         accept.text = words.Hint("continue");
@@ -289,19 +307,31 @@ public sealed class TutorialHUD : MonoBehaviour, IPointerDownHandler, IPointerUp
             if (!success) CancelInput();
             return;
         }
-        if (Hit(cancel, cursor)) { CancelInput(); return; }
+        if (Hit(cancel, cursor)) { CancelSelection(); return; }
         if (Building && Hit(rotate, cursor)) { Turn(); return; }
         if (Hit(slot, cursor) || (fromSlot && !moved)) return;
         if (Building && !rotated) { ShowHint(); return; }
         Vector2 difference = Local(cursor) - Project(destination.position);
         success = Building ? Mathf.Abs(difference.x) < 115 && Mathf.Abs(difference.y) < 68 :
             difference.sqrMagnitude < 58 * 58;
-        if (!success) hint.text = words.Hint("invalid");
+        if (!success)
+        {
+            AudioManager.Instance.PlaySound("place_forbid");
+            hint.text = words.Hint("invalid");
+        }
+    }
+
+    /// <summary>玩家主动取消已选道具时给出声音反馈，系统中断则静默清理。</summary>
+    private void CancelSelection()
+    {
+        if (selected) AudioManager.Instance.PlaySound("slot_cancel");
+        CancelInput();
     }
 
     /// <summary>斜坡练习只需旋转一格</summary>
     private void Turn()
     {
+        if (!rotated) AudioManager.Instance.PlaySound("slot_select");
         rotated = true;
         ShowHint();
     }
@@ -349,7 +379,7 @@ public sealed class TutorialHUD : MonoBehaviour, IPointerDownHandler, IPointerUp
             SetShade(3, x, y + half.y + 1200, half.x * 2, 2400);
         }
         if (!tool) return;
-        if (Input.GetMouseButtonDown(1)) CancelInput();
+        if (Input.GetMouseButtonDown(1)) CancelSelection();
         if (selected && Building && Input.mouseScrollDelta.y > 0) Turn();
         if (!DisplayOptions.Mobile && !pressed) cursor = Input.mousePosition;
         ghost.rectTransform.anchoredPosition = Local(cursor);

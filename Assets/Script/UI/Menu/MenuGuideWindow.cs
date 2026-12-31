@@ -65,6 +65,7 @@ public sealed class MenuGuideWindow : UIWindow
     private void Replay()
     {
         if (!menu || State != UIWindowState.Open) return;
+        AudioManager.Instance.PlaySound("button_click");
         closed = menu.ReplayTutorial;
         CloseSelf();
     }
@@ -91,6 +92,8 @@ public sealed class MenuGuideWindow : UIWindow
             return;
 
         index = Mathf.Clamp(index, 0, pages.Length - 1);
+        if (State == UIWindowState.Open && pageIndex != index)
+            AudioManager.Instance.PlaySound("ui_page");
         pageIndex = index;
         if (pageTitle != null && catalog?.pages != null && index < catalog.pages.Length)
             pageTitle.text = catalog.pages[index].title;

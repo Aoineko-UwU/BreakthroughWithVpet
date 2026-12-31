@@ -20,6 +20,8 @@ public sealed class UICloseButton : MonoBehaviour
             return;
         }
 
+        if (window.State == UIWindowState.Open && AudioManager.Instance)
+            AudioManager.Instance.PlaySound("ui_back");
         if (UIManager.CloseUI(window))
             return;
 
