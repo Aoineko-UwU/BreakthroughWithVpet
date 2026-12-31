@@ -12,6 +12,8 @@ public sealed class SceneTransit : MonoBehaviour
 {
     #region 配置与运行状态
 
+    [Tooltip("加载内容单独渐变，避免和原场景的角色及文字重叠")]
+    [SerializeField] private CanvasGroup content;
     [Tooltip("桌宠图像与进食动作使用的物品图像")]
     [SerializeField] private Image actor, food;
     [Tooltip("加载标题和提示文本")]
@@ -22,6 +24,10 @@ public sealed class SceneTransit : MonoBehaviour
     private static SceneTransit current;
     /// <summary>上次播放的动作编号，用于排除连续重复</summary>
     private static int lastPose = -1;
+    /// <summary>独立抽取过渡动作和进食物品的随机源</summary>
+    private static readonly System.Random random = new System.Random();
+    /// <summary>下一次切换预取的单套动作和可选食物</summary>
+    private static ResourceRequest pendingPose, pendingFood;
     /// <summary>正在播放的动作帧表</summary>
     private LoadingPose pose;
     /// <summary>动作计时，单位为秒</summary>
@@ -37,11 +43,27 @@ public sealed class SceneTransit : MonoBehaviour
 
     #region 场景切换与动作播放
 
+    /// <summary>提前只取下一次需要的动作和食物，重复进入暂停面板共用同一次抽取</summary>
+    public static void Prewarm()
+    {
+        if (Busy || pendingPose != null) return;
+        // 加载画面的装饰随机数不改变关卡补给和敌人的随机序列。
+        int index = lastPose < 0 ? random.Next(6) : (lastPose + random.Next(1, 6)) % 6;
+        lastPose = index;
+        pendingPose = Resources.LoadAsync<LoadingPose>("Loading/" + index);
+        if (index == 1)
+        {
+            string[] items = { "Golden_Apple", "cola", "sprite", "SleepingRedtea", "Shenbao" };
+            pendingFood = Resources.LoadAsync<Sprite>("UI/Guide/ico_" + items[random.Next(items.Length)]);
+        }
+    }
+
     /// <summary>创建唯一加载界面并开始切换</summary>
     /// <param name="target">目标场景名称</param>
     public static void Go(string target)
     {
         if (Busy) return;
+        Prewarm();
         current = Instantiate(Resources.Load<SceneTransit>("UI/Loading"));
         DontDestroyOnLoad(current.gameObject);
         current.StartCoroutine(current.Cross(target));
@@ -54,40 +76,30 @@ public sealed class SceneTransit : MonoBehaviour
     {
         bool menu = target == "0_MainMenu";
         var group = GetComponent<CanvasGroup>();
+        content.alpha = group.alpha = 0;
         Time.timeScale = 0;
         if (AudioManager.Instance) AudioManager.Instance.EndScene();
         heading.text = GameWords.Get(menu ? "toMenu" : "toGame");
         tip.text = GameWords.RandomTip();
-        int index = lastPose < 0 ? Random.Range(0, 6) : (lastPose + Random.Range(1, 6)) % 6;
-        lastPose = index;
-        // The small ribbon is the first-frame placeholder while the chosen atlas streams in.
-        actor.enabled = true;
-        actor.rectTransform.localScale = Vector3.one * .32f;
-        food.enabled = false;
-        var request = Resources.LoadAsync<LoadingPose>("Loading/" + index);
         var prepare = StartCoroutine(AddressableManager.GetOrCreate().PrepareScene(menu));
-        for (group.alpha = 0; group.alpha < 1; group.alpha += Time.unscaledDeltaTime * 7)
-            yield return null;
-
-        yield return request;
-        pose = request.asset as LoadingPose;
-        if (pose)
-        {
-            actor.sprite = pose.Sample(0);
-            actor.rectTransform.localScale = Vector3.one;
-        }
-        if (index == 1 && pose)
-        {
-            string[] items = { "Golden_Apple", "cola", "sprite", "SleepingRedtea", "Shenbao" };
-            food.sprite = Resources.Load<Sprite>("UI/Guide/ico_" + items[Random.Range(0, items.Length)]);
-            food.enabled = food.sprite;
-        }
+        // 直接调用 Go 或设备读取较慢时也不展示占位图。
+        if (!pendingPose.isDone) yield return pendingPose;
+        if (pendingFood != null && !pendingFood.isDone) yield return pendingFood;
+        pose = pendingPose.asset as LoadingPose;
+        food.sprite = pendingFood?.asset as Sprite;
+        pendingPose = pendingFood = null;
+        actor.enabled = pose;
+        food.enabled = pose && food.sprite;
         elapsed = 0;
+        RenderFrame();
+        Canvas.ForceUpdateCanvases();
+        yield return Fade(group, true, .44f);
+        float earliestExit = elapsed + 2f;
         yield return prepare;
         // 场景加载到九成后会阻塞异步队列，因此先完成音频和动作预热。
         var op = SceneManager.LoadSceneAsync(target);
         op.allowSceneActivation = false;
-        while (op.progress < .9f || elapsed < 2f) yield return null;
+        while (op.progress < .9f || elapsed < earliestExit) yield return null;
         Time.timeScale = 1;
         op.allowSceneActivation = true;
         yield return op;
@@ -95,21 +107,41 @@ public sealed class SceneTransit : MonoBehaviour
         // 激活场景可能引起长帧，按可见帧限步，避免一帧跳完整个淡出。
         Canvas.ForceUpdateCanvases();
         group.alpha = 1;
-        revealing = true;
-        float fade = 0;
-        while (fade < 1)
-        {
-            yield return null;
-            fade = Mathf.MoveTowards(fade, 1, Mathf.Min(.05f, Time.unscaledDeltaTime) / .56f);
-            group.alpha = 1 - Mathf.SmoothStep(0, 1, fade);
-        }
+        yield return Fade(group, false, .56f);
         Destroy(gameObject);
     }
 
-    /// <summary>按独立计时更新桌宠动作、食物和跳动圆点</summary>
+    /// <summary>使用不受暂停影响的计时淡入或淡出，限制长帧的透明度变化</summary>
+    /// <param name="group">跨场景加载画布</param>
+    /// <param name="show">为真时遮盖旧场景，否则揭开新场景</param>
+    /// <param name="duration">渐变时长，单位为秒</param>
+    /// <returns>每个渲染帧执行一步的渐变过程</returns>
+    private IEnumerator Fade(CanvasGroup group, bool show, float duration)
+    {
+        float progress = 0;
+        while (progress < 1)
+        {
+            yield return null;
+            progress = Mathf.MoveTowards(progress, 1, Mathf.Min(.05f, Time.unscaledDeltaTime) / duration);
+            // 背景完全盖住场景后才显出角色，退场时先收起角色再揭开目标场景。
+            float amount = show ? progress : 1 - progress;
+            group.alpha = Mathf.SmoothStep(0, 1, amount * 2);
+            content.alpha = Mathf.SmoothStep(0, 1, amount * 2 - 1);
+            if (!show && amount <= .5f) revealing = true;
+        }
+    }
+
+    /// <summary>按独立计时推进过渡动画</summary>
     private void Update()
     {
+        if (content.alpha <= 0) return;
         elapsed += Mathf.Min(.1f, Time.unscaledDeltaTime);
+        RenderFrame();
+    }
+
+    /// <summary>首帧和后续各帧使用同一套动作、食物位置和圆点采样</summary>
+    private void RenderFrame()
+    {
         if (pose) actor.sprite = pose.Sample(elapsed);
         if (food.enabled)
         {

@@ -290,6 +290,7 @@ public class GameManager : Singleton<GameManager>
     /// </summary>
     public void VpetDeadHandle()
     {
+        SceneTransit.Prewarm();
         isAllowPlayerControl = false;                   //禁止玩家操作UI
         cameraScale.DieCameraScale();                   //死亡镜头缩放特写
         AudioManager.Instance.PauseOrContinueBGM(true); //暂停当前BGM
@@ -333,6 +334,7 @@ public class GameManager : Singleton<GameManager>
     /// </summary>
     public void VpetWinHandle()
     {
+        SceneTransit.Prewarm();
         isAllowPlayerControl = false;                   //禁止玩家操作UI
         cameraScale.WinCameraScale();                   //胜利镜头缩放特写
         AudioManager.Instance.PauseOrContinueBGM(true); //暂停当前BGM
@@ -401,6 +403,7 @@ public class GameManager : Singleton<GameManager>
         Time.timeScale = 0;     //暂停游戏
         isPaused = true;
         AudioManager.Instance.PlaySound("button_click");
+        SceneTransit.Prewarm();
         settingPanel.SetActive(true);
         var intro = settingPanel.GetComponent<UIAnimation>();
         intro.PrepareForOpen();

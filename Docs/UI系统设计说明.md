@@ -65,7 +65,7 @@ UIMessageService.ShowToast("Saved", 2f);
 - 菜单、难度、设置、手册、关于和 Toast 在 `Assets/Prefabs/UI/System`。关卡里的 Canvas_GUI 连接同目录下的 `GameHUD.prefab`。按钮到 GameManager 的回调、角色和虚拟相机等跨场景对象引用留在场景实例上。
 - 设置和手册由菜单与关卡共用。手册有两个滚动页，第一页展示玩法专用图标，第二页按游戏里的实际图像辨认道具。新增条目只需要修改目录和图标。
 - `DisplayOptions` 保存帧率、画质和窗口模式。Android 的无限制以当前显示刷新率为目标，系统仍可受刷新率、功耗和温度限制。流畅减少环境粒子、阴影和后处理，默认保留场景基准，极致增加局部光、阴影和调色。
-- 进关、重生、重新出发和返回营地统一使用 `SceneTransit.Go`。加载界面在 `Assets/Resources/UI/Loading.prefab`。每次按需读取一套 LoadingPose，随机避开上次动作。动作准备好并完全盖住场景后，至少展示两秒。目标场景激活并完成首帧布局后，用约 0.56 秒平滑淡出。更新角色动画后可在 Unity 的 Tools → 暮色营地 → 重建加载动画 中更新六张图集和时间轴。
+- 进关、重生、重新出发和返回营地统一使用 `SceneTransit.Go`。加载界面在 `Assets/Resources/UI/Loading.prefab`。确定难度、暂停或结算时调用 `SceneTransit.Prewarm`，只预取下一套 LoadingPose 及可选食物，随机避开上次动作。未预热就切换时先等首帧就绪。预制体根节点和 SafeArea/Content 上各有一个 CanvasGroup，默认透明，Actor 默认禁用且不挂占位图。约 0.44 秒内先淡入底色再显示内容，内容完全可见后至少停留两秒。目标场景激活并完成首帧布局后，用约 0.56 秒先收起内容再淡出底色。更新角色动画后可在 Unity 的 Tools → 暮色营地 → 重建加载动画 中更新六张图集和时间轴。
 - Addressables 的 Audio Group 按资源分包。切场景先停止旧音源，释放不用的音频句柄，保留公共按钮音效。只预取目标场景所需的起始音频。新增关卡时需同步更新 PrepareScene 和地图音乐地址。正式发布前需为目标平台重新构建 Addressables 内容。
 
 ## 游戏文案

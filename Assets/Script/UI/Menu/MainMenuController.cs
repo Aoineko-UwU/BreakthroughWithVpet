@@ -85,6 +85,7 @@ public sealed class MainMenuController : MonoBehaviour
             return;
         startingGame = true;
         GameDifficultySystem.Instance.SetDifficulty(difficulty);
+        SceneTransit.Prewarm();
         camp.Depart();
         StartCoroutine(StartAnimation());
     }

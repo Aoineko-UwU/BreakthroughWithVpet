@@ -525,7 +525,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2966279061680408382}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
@@ -538,7 +538,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 3ba1ddbcc5d8d686ad51178557ec30ba, type: 3}
+  m_Sprite: {fileID: 0}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -662,7 +662,7 @@ CanvasGroup:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3097203343689716931}
   m_Enabled: 1
-  m_Alpha: 1
+  m_Alpha: 0
   m_Interactable: 1
   m_BlocksRaycasts: 1
   m_IgnoreParentGroups: 0
@@ -716,6 +716,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d0c01313cf16fb8489827ed0bb4bd240, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  content: {fileID: 2948513036593007555}
   actor: {fileID: 7214479566754709889}
   food: {fileID: 2832939343266288466}
   heading: {fileID: 4248523502688125737}
@@ -1294,6 +1295,7 @@ GameObject:
   m_Component:
   - component: {fileID: 9206187122222990398}
   - component: {fileID: 7216631531242819385}
+  - component: {fileID: 2948513036593007555}
   m_Layer: 5
   m_Name: Content
   m_TagString: Untagged
@@ -1346,6 +1348,18 @@ MonoBehaviour:
   designSize: {x: 1200, y: 668}
   preferredScale: 1.5
   margin: 24
+--- !u!225 &2948513036593007555
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7478250459647234970}
+  m_Enabled: 1
+  m_Alpha: 0
+  m_Interactable: 0
+  m_BlocksRaycasts: 0
+  m_IgnoreParentGroups: 0
 --- !u!1 &8070797583017259821
 GameObject:
   m_ObjectHideFlags: 0
