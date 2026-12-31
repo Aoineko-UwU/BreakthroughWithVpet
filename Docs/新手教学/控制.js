@@ -219,6 +219,10 @@ $('upload').onchange=async e=>{
  try{
   if(f.size>120000)throw Error();
   const data=JSON.parse(await f.text());
+  // Unity 通过模式卡进入教学，导入正式剧本时沿用本页的首次询问
+  const previewOnly=book.hints.filter(h=>['ask','start','skip'].includes(h.id));
+  if(Array.isArray(data.hints)&&data.hints.length===book.hints.length-previewOnly.length)
+   data.hints.push(...previewOnly);
   if(!valid(data))throw Error();
   formFrom(data);$('message').textContent='已读入，点击「应用修改」试播';
  }catch{$('message').textContent='格式不符，请检查对白 ID、顺序、字数和停留时间'}
