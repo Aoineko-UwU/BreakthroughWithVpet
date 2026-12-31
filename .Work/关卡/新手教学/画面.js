@@ -5,7 +5,7 @@ const image=(id,path)=>{
  const im=new Image();images[id]=im;im.src=window.inlineArt?.[path]||'../../../Assets/'+path;
  assets.push(im.decode().catch(()=>{throw Error(path)}));
 };
-const forest='Textures/Map/01 Forest/',camp='Textures/UI/Camp/',sky=forest+'Environment/',loading='Textures/UI/Loading/';
+const forest='Textures/Map/01 Forest/',camp='Textures/UI/Camp/',sky=forest+'Environment/';
 image('land',sky+'BG_Forest.png');image('lake',sky+'Lake.png');image('trees',forest+'EnvAtlas_Forest.png');image('soil',forest+'Surfaces/Forest_Glade.png');
 image('avatar','Textures/UI/Gaming/VpetAvatarState/Heahthy.png');
 const expressions={normal:'平常',joy:'开心',shock:'惊讶',wry:'无奈',sleep:'困倦'};
@@ -18,10 +18,9 @@ for(let i=0;i<12;i++)image('fire'+i,sky+'Flame'+String(i).padStart(2,'0')+'.png'
 for(const name of pool)image(name,'Resources/UI/Guide/ico_'+name+'.png');
 for(let i=1;i<=4;i++){
  image('frog'+i,'ExtraPackages/SunnyLand Artwork/Sprites/Enemies/frog/idle/frog-idle-'+i+'.png');
- image('climb'+i,'Textures/Vpet_Image/climb/B_Happy/从右边爬上000'+(i*2)+'.png_00'+(i-1)+'_250.png');
 }
-const sheets={idle:['idle01',13,9],walk:['01_walking',10,8],fall:['02_falling',7,8],eat:['eat',19,8],sleep:['03_sleeping',6,6]};
-for(const [id,[file]] of Object.entries(sheets))image(id,loading+file+'.png');
+const actorRates={idle:9,walk:8,fall:8,eat:8,sleep:6,climb:5};
+actorPages.forEach((file,i)=>image('actor'+i,'Textures/Vpet_Image/ActionAtlases/'+file));
 function box(x,y,w,h,color){c.fillStyle=color;c.fillRect(x,y,w,h)}
 function draw(id,x,y,w,h=w){c.drawImage(images[id],Math.round(x),Math.round(y),w,h)}
 function frame(x,y,w,h,fill=slate,edge='#9a7994',r=7){
@@ -130,14 +129,11 @@ function actor(){
  }
  if((m.mode==='strike'&&m.t>.28&&m.t<.65)||m.hurt>0)c.globalAlpha=.5+.5*Math.cos(clock*34);
  c.imageSmoothingEnabled=true;
- const foot=pose==='walk'?.92:pose==='sleep'?.97:.955;
- if(pose==='climb')draw('climb'+(Math.floor(m.motion*5)%4+1),x-sz/2,y-sz*.9,sz);
- else{
-  const im=images[pose],spec=sheets[pose];
-  const k=Math.floor((pose==='eat'?Math.max(0,m.t-.42):m.motion)*spec[2])%spec[1];
-  const cols=im.width/256;
-  c.drawImage(im,k%cols*256,im.height-256*(1+Math.floor(k/cols)),256,256,x-sz*.5,y-sz*foot,sz,sz);
- }
+ const track=actorFrames[pose],time=pose==='eat'?Math.max(0,m.t-.42):m.motion;
+ const [page,sx,sy,w,h,dx,dy]=track[Math.floor(time*actorRates[pose])%track.length];
+ const foot=pose==='walk'?.92:pose==='sleep'?.97:pose==='climb'?.9:.955;
+ const k=sz/512;
+ c.drawImage(images['actor'+page],sx,sy,w,h,x-sz*.5+dx*k,y-sz*foot+dy*k,w*k,h*k);
  c.restore();
  if(m.mode==='eat'&&m.t<1.9){
   const f=clip(m.t/.42),a=39-20*clip(m.t-1);

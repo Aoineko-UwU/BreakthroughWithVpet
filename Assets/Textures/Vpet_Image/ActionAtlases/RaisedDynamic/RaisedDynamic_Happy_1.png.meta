@@ -1,0 +1,395 @@
+fileFormatVersion: 2
+guid: 3b5a788709def9bd60808135b089d7b4
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 1
+    enableMipMap: 1
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 2
+    aniso: 1
+    mipBias: -0.55
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 51.2
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: iPhone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: RaisedDynamic_Happy_main_004
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 1744
+        width: 412
+        height: 296
+      alignment: 9
+      pivot: {x: 0.5242718446601942, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a70b215e8f56713e0000000000000000
+      internalID: -2083084182966062982
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RaisedDynamic_Happy_main_005
+      rect:
+        serializedVersion: 2
+        x: 436
+        y: 1744
+        width: 412
+        height: 296
+      alignment: 9
+      pivot: {x: 0.5339805825242718, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 879376d39ae3461a0000000000000000
+      internalID: -6817255039331518088
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RaisedDynamic_Happy_main_007
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 1432
+        width: 412
+        height: 296
+      alignment: 9
+      pivot: {x: 0.5242718446601942, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c40b981368db5f6a0000000000000000
+      internalID: -6416013710065029044
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RaisedDynamic_Happy_main_000
+      rect:
+        serializedVersion: 2
+        x: 436
+        y: 1428
+        width: 364
+        height: 300
+      alignment: 9
+      pivot: {x: 0.4945054945054945, y: 0.56}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17aba1033e476cb70000000000000000
+      internalID: 8918944631167302257
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RaisedDynamic_Happy_main_001
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 1116
+        width: 364
+        height: 300
+      alignment: 9
+      pivot: {x: 0.5054945054945055, y: 0.56}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63a28f1a1b95e0c40000000000000000
+      internalID: 5480416416017951286
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RaisedDynamic_Happy_main_010
+      rect:
+        serializedVersion: 2
+        x: 388
+        y: 1112
+        width: 364
+        height: 300
+      alignment: 9
+      pivot: {x: 0.5054945054945055, y: 0.56}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f11c9401154bfce0000000000000000
+      internalID: -1370425722210086408
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RaisedDynamic_Happy_main_003
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 800
+        width: 352
+        height: 300
+      alignment: 9
+      pivot: {x: 0.5227272727272727, y: 0.56}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e6c4faf9dadebc30000000000000000
+      internalID: 4377176517603804897
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RaisedDynamic_Happy_main_008
+      rect:
+        serializedVersion: 2
+        x: 376
+        y: 796
+        width: 352
+        height: 300
+      alignment: 9
+      pivot: {x: 0.5227272727272727, y: 0.56}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9b912dda269f02a0000000000000000
+      internalID: -6769026604071806049
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RaisedDynamic_Happy_main_006
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 492
+        width: 348
+        height: 292
+      alignment: 9
+      pivot: {x: 0.5057471264367817, y: 0.547945205479452}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 648ebcd14b37fe630000000000000000
+      internalID: 3958509814913165382
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RaisedDynamic_Happy_main_009
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 184
+        width: 348
+        height: 292
+      alignment: 9
+      pivot: {x: 0.5057471264367817, y: 0.547945205479452}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e11c45f1db3876d60000000000000000
+      internalID: 7883414521033048350
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RaisedDynamic_Happy_main_002
+      rect:
+        serializedVersion: 2
+        x: 372
+        y: 492
+        width: 352
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5227272727272727, y: 0.5416666666666666}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af213c94c5a671390000000000000000
+      internalID: -7847686881062743302
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      RaisedDynamic_Happy_main_004: -2083084182966062982
+      RaisedDynamic_Happy_main_005: -6817255039331518088
+      RaisedDynamic_Happy_main_007: -6416013710065029044
+      RaisedDynamic_Happy_main_000: 8918944631167302257
+      RaisedDynamic_Happy_main_001: 5480416416017951286
+      RaisedDynamic_Happy_main_010: -1370425722210086408
+      RaisedDynamic_Happy_main_003: 4377176517603804897
+      RaisedDynamic_Happy_main_008: -6769026604071806049
+      RaisedDynamic_Happy_main_006: 3958509814913165382
+      RaisedDynamic_Happy_main_009: 7883414521033048350
+      RaisedDynamic_Happy_main_002: -7847686881062743302
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

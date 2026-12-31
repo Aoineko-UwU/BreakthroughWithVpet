@@ -17,21 +17,22 @@ MonoBehaviour:
   - {fileID: 7656191700974849005, guid: 7b13dd9415b941a4badc7dedfb874bfb, type: 3}
   - {fileID: -6767717347168878624, guid: 7b13dd9415b941a4badc7dedfb874bfb, type: 3}
   - {fileID: 5704046821602086630, guid: 7b13dd9415b941a4badc7dedfb874bfb, type: 3}
+  - {fileID: -6767717347168878624, guid: 7b13dd9415b941a4badc7dedfb874bfb, type: 3}
+  - {fileID: 2233070084082456126, guid: 7b13dd9415b941a4badc7dedfb874bfb, type: 3}
   - {fileID: -1102170332224570381, guid: 7b13dd9415b941a4badc7dedfb874bfb, type: 3}
   - {fileID: 5468129102912592350, guid: 7b13dd9415b941a4badc7dedfb874bfb, type: 3}
   - {fileID: -2036216971123238181, guid: 7b13dd9415b941a4badc7dedfb874bfb, type: 3}
   - {fileID: 3534337653540885620, guid: 7b13dd9415b941a4badc7dedfb874bfb, type: 3}
-  - {fileID: -3425917469152786625, guid: 7b13dd9415b941a4badc7dedfb874bfb, type: 3}
-  - {fileID: 3774365912069038726, guid: 7b13dd9415b941a4badc7dedfb874bfb, type: 3}
   times:
   - 0
-  - 0.16666667
+  - 0.125
   - 0.25
-  - 0.41666666
-  - 0.5833333
-  - 0.5833333
+  - 0.375
+  - 0.5
+  - 0.625
   - 0.75
-  - 0.9166667
+  - 0.875
   - 1
-  - 1.1666666
+  - 1.125
   duration: 1.25
+  meal: []

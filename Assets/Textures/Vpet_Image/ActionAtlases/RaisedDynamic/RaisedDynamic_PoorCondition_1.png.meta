@@ -1,0 +1,395 @@
+fileFormatVersion: 2
+guid: 602a4f40fe69421ed10c1fbc5a291251
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 1
+    enableMipMap: 1
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 2
+    aniso: 1
+    mipBias: -0.55
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 51.2
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: iPhone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: RaisedDynamic_PoorCondition_main_004
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 1744
+        width: 412
+        height: 296
+      alignment: 9
+      pivot: {x: 0.5242718446601942, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d52df04274717f780000000000000000
+      internalID: -8649418965026614691
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RaisedDynamic_PoorCondition_main_005
+      rect:
+        serializedVersion: 2
+        x: 436
+        y: 1744
+        width: 412
+        height: 296
+      alignment: 9
+      pivot: {x: 0.5339805825242718, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c1f9b2d0d3205040000000000000000
+      internalID: 4634243396359811526
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RaisedDynamic_PoorCondition_main_007
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 1432
+        width: 412
+        height: 296
+      alignment: 9
+      pivot: {x: 0.5242718446601942, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 385ce9abb20ba5470000000000000000
+      internalID: 8384207358164649347
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RaisedDynamic_PoorCondition_main_000
+      rect:
+        serializedVersion: 2
+        x: 436
+        y: 1428
+        width: 364
+        height: 300
+      alignment: 9
+      pivot: {x: 0.4945054945054945, y: 0.56}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a78ee3486a07c8080000000000000000
+      internalID: -9183841679629686662
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RaisedDynamic_PoorCondition_main_001
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 1116
+        width: 364
+        height: 300
+      alignment: 9
+      pivot: {x: 0.5054945054945055, y: 0.56}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d663524978c79f950000000000000000
+      internalID: 6483350060324435565
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RaisedDynamic_PoorCondition_main_010
+      rect:
+        serializedVersion: 2
+        x: 388
+        y: 1112
+        width: 364
+        height: 300
+      alignment: 9
+      pivot: {x: 0.5054945054945055, y: 0.56}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e66f0750f5f20fe0000000000000000
+      internalID: -1224145736089770267
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RaisedDynamic_PoorCondition_main_003
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 800
+        width: 352
+        height: 300
+      alignment: 9
+      pivot: {x: 0.5227272727272727, y: 0.56}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e71f55352cf345340000000000000000
+      internalID: 4851572802439213438
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RaisedDynamic_PoorCondition_main_008
+      rect:
+        serializedVersion: 2
+        x: 376
+        y: 796
+        width: 352
+        height: 300
+      alignment: 9
+      pivot: {x: 0.5227272727272727, y: 0.56}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40fbed363e2394b50000000000000000
+      internalID: 6577844682965827332
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RaisedDynamic_PoorCondition_main_006
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 492
+        width: 348
+        height: 292
+      alignment: 9
+      pivot: {x: 0.5057471264367817, y: 0.547945205479452}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9690debfaed0e34e0000000000000000
+      internalID: -2000145881605797527
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RaisedDynamic_PoorCondition_main_009
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 184
+        width: 348
+        height: 292
+      alignment: 9
+      pivot: {x: 0.5057471264367817, y: 0.547945205479452}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce13e36e9b0871650000000000000000
+      internalID: 6203568547646288364
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RaisedDynamic_PoorCondition_main_002
+      rect:
+        serializedVersion: 2
+        x: 372
+        y: 492
+        width: 352
+        height: 288
+      alignment: 9
+      pivot: {x: 0.5227272727272727, y: 0.5416666666666666}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5890e9cce422674d0000000000000000
+      internalID: -3137282368581269115
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      RaisedDynamic_PoorCondition_main_004: -8649418965026614691
+      RaisedDynamic_PoorCondition_main_005: 4634243396359811526
+      RaisedDynamic_PoorCondition_main_007: 8384207358164649347
+      RaisedDynamic_PoorCondition_main_000: -9183841679629686662
+      RaisedDynamic_PoorCondition_main_001: 6483350060324435565
+      RaisedDynamic_PoorCondition_main_010: -1224145736089770267
+      RaisedDynamic_PoorCondition_main_003: 4851572802439213438
+      RaisedDynamic_PoorCondition_main_008: 6577844682965827332
+      RaisedDynamic_PoorCondition_main_006: -2000145881605797527
+      RaisedDynamic_PoorCondition_main_009: 6203568547646288364
+      RaisedDynamic_PoorCondition_main_002: -3137282368581269115
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

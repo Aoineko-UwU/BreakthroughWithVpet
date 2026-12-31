@@ -51,9 +51,6 @@ public sealed class VpetState_Climb : VpetStateBase
         if (animator == null || rigMotion == null)
             return;
 
-        animator.ResetTrigger("ClimbEnd");
-        animator.SetBool("isClimbing", true);
-
         if (climbAudioTimer <= 0f)
         {
             climbAudioTimer = ClimbAudioCooldown;
@@ -71,6 +68,7 @@ public sealed class VpetState_Climb : VpetStateBase
             return;
 
         rigMotion.ResetVelocity();
+        animator.SetBool("isClimbing", true);
         animator.SetTrigger("ClimbStart");
     }
 
@@ -81,7 +79,7 @@ public sealed class VpetState_Climb : VpetStateBase
             return;
 
         animator.SetBool("isClimbing", false);
-        animator.SetTrigger("ClimbEnd");
+        animator.ResetTrigger("ClimbStart");
     }
 
     #endregion

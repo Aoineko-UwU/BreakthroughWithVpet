@@ -1,0 +1,615 @@
+fileFormatVersion: 2
+guid: fa8338fbda4faf541398d19c0724f8a5
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 1
+    enableMipMap: 1
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 2
+    aniso: 1
+    mipBias: -0.55
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 51.2
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: iPhone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Dance_Base_Happy_2_000
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 1568
+        width: 312
+        height: 472
+      alignment: 9
+      pivot: {x: 0.5641025641025641, y: 0.5169491525423728}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 727b65cc4a52d9e00000000000000000
+      internalID: 1053039277607663399
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dance_Base_Happy_2_012
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 1080
+        width: 304
+        height: 472
+      alignment: 9
+      pivot: {x: 0.5263157894736842, y: 0.5169491525423728}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3303012c636993d00000000000000000
+      internalID: 952957958093811763
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dance_Base_Happy_2_009
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 584
+        width: 296
+        height: 480
+      alignment: 9
+      pivot: {x: 0.5675675675675675, y: 0.5083333333333333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72e9ab72ece08dc40000000000000000
+      internalID: 5537192020444618279
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dance_Base_Happy_2_004
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 96
+        width: 300
+        height: 472
+      alignment: 9
+      pivot: {x: 0.49333333333333335, y: 0.5169491525423728}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7acbd6b523b4d8e30000000000000000
+      internalID: 4507341481722100903
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dance_Base_Happy_2_001
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 584
+        width: 292
+        height: 480
+      alignment: 9
+      pivot: {x: 0.4520547945205479, y: 0.5083333333333333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d619426531c5af3c0000000000000000
+      internalID: -4325043254016568979
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dance_Base_Happy_2_010
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 1084
+        width: 292
+        height: 468
+      alignment: 9
+      pivot: {x: 0.5616438356164384, y: 0.5213675213675214}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71edac2451e27c160000000000000000
+      internalID: 7045650810894212631
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dance_Base_Happy_2_014
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 1572
+        width: 292
+        height: 468
+      alignment: 9
+      pivot: {x: 0.5616438356164384, y: 0.5213675213675214}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60c1513ce33273cf0000000000000000
+      internalID: -272710499964740602
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dance_Base_Happy_2_002
+      rect:
+        serializedVersion: 2
+        x: 324
+        y: 100
+        width: 288
+        height: 468
+      alignment: 9
+      pivot: {x: 0.4583333333333333, y: 0.5213675213675214}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e064960f70388dd90000000000000000
+      internalID: -7072759144663923186
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dance_Base_Happy_1_011
+      rect:
+        serializedVersion: 2
+        x: 628
+        y: 580
+        width: 276
+        height: 488
+      alignment: 9
+      pivot: {x: 0.391304347826087, y: 0.4918032786885246}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a020c7ed5bf53ea10000000000000000
+      internalID: 1937497499425833482
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dance_Base_Happy_2_011
+      rect:
+        serializedVersion: 2
+        x: 636
+        y: 1092
+        width: 288
+        height: 464
+      alignment: 9
+      pivot: {x: 0.5694444444444444, y: 0.5258620689655172}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afb8591b28eac12c0000000000000000
+      internalID: -4459497654655284230
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dance_Base_Happy_2_015
+      rect:
+        serializedVersion: 2
+        x: 644
+        y: 1576
+        width: 288
+        height: 464
+      alignment: 9
+      pivot: {x: 0.5694444444444444, y: 0.5258620689655172}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af0220e93f83638e0000000000000000
+      internalID: -1714119989188747014
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dance_Base_Happy_1_000
+      rect:
+        serializedVersion: 2
+        x: 628
+        y: 80
+        width: 276
+        height: 484
+      alignment: 9
+      pivot: {x: 0.6086956521739131, y: 0.48760330578512395}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f516b2fc0f979060000000000000000
+      internalID: 6960206627084834289
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dance_Base_Happy_1_001
+      rect:
+        serializedVersion: 2
+        x: 920
+        y: 604
+        width: 280
+        height: 472
+      alignment: 9
+      pivot: {x: 0.5714285714285714, y: 0.5169491525423728}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7bad29331ff622b0000000000000000
+      internalID: -5609515827814618241
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dance_Base_Happy_2_003
+      rect:
+        serializedVersion: 2
+        x: 940
+        y: 1096
+        width: 284
+        height: 464
+      alignment: 9
+      pivot: {x: 0.4507042253521127, y: 0.5258620689655172}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5fac3ed7df4abba00000000000000000
+      internalID: 773393169669933813
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dance_Base_Happy_1_012
+      rect:
+        serializedVersion: 2
+        x: 920
+        y: 120
+        width: 280
+        height: 468
+      alignment: 9
+      pivot: {x: 0.45714285714285713, y: 0.5213675213675214}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ddd7111d806f3de80000000000000000
+      internalID: -8154903982510080547
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dance_Base_Happy_1_003
+      rect:
+        serializedVersion: 2
+        x: 948
+        y: 1588
+        width: 272
+        height: 452
+      alignment: 9
+      pivot: {x: 0.6029411764705882, y: 0.5398230088495575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 269ff1a179a243150000000000000000
+      internalID: 5851348644327848290
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dance_Base_Happy_1_007
+      rect:
+        serializedVersion: 2
+        x: 1236
+        y: 1588
+        width: 272
+        height: 452
+      alignment: 9
+      pivot: {x: 0.6029411764705882, y: 0.5398230088495575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fcd9bc9ad4a2ad4e0000000000000000
+      internalID: -1956204575089517105
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dance_Base_Happy_1_014
+      rect:
+        serializedVersion: 2
+        x: 1524
+        y: 1588
+        width: 272
+        height: 452
+      alignment: 9
+      pivot: {x: 0.4411764705882353, y: 0.5398230088495575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5a6145d62db26030000000000000000
+      internalID: 3486557036022426207
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dance_Base_Happy_1_018
+      rect:
+        serializedVersion: 2
+        x: 1240
+        y: 1120
+        width: 272
+        height: 452
+      alignment: 9
+      pivot: {x: 0.4411764705882353, y: 0.5398230088495575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c9610584e374d3a0000000000000000
+      internalID: -6641556125143438906
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dance_Base_Happy_1_002
+      rect:
+        serializedVersion: 2
+        x: 1528
+        y: 1116
+        width: 268
+        height: 456
+      alignment: 9
+      pivot: {x: 0.5970149253731343, y: 0.5350877192982456}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aee40928a2d9a6530000000000000000
+      internalID: 3849061637446192874
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dance_Base_Happy_1_013
+      rect:
+        serializedVersion: 2
+        x: 1240
+        y: 648
+        width: 268
+        height: 456
+      alignment: 9
+      pivot: {x: 0.44776119402985076, y: 0.5350877192982456}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d210ee9ed1506ccb0000000000000000
+      internalID: -4844178723153510099
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      Dance_Base_Happy_2_000: 1053039277607663399
+      Dance_Base_Happy_2_012: 952957958093811763
+      Dance_Base_Happy_2_009: 5537192020444618279
+      Dance_Base_Happy_2_004: 4507341481722100903
+      Dance_Base_Happy_2_001: -4325043254016568979
+      Dance_Base_Happy_2_010: 7045650810894212631
+      Dance_Base_Happy_2_014: -272710499964740602
+      Dance_Base_Happy_2_002: -7072759144663923186
+      Dance_Base_Happy_1_011: 1937497499425833482
+      Dance_Base_Happy_2_011: -4459497654655284230
+      Dance_Base_Happy_2_015: -1714119989188747014
+      Dance_Base_Happy_1_000: 6960206627084834289
+      Dance_Base_Happy_1_001: -5609515827814618241
+      Dance_Base_Happy_2_003: 773393169669933813
+      Dance_Base_Happy_1_012: -8154903982510080547
+      Dance_Base_Happy_1_003: 5851348644327848290
+      Dance_Base_Happy_1_007: -1956204575089517105
+      Dance_Base_Happy_1_014: 3486557036022426207
+      Dance_Base_Happy_1_018: -6641556125143438906
+      Dance_Base_Happy_1_002: 3849061637446192874
+      Dance_Base_Happy_1_013: -4844178723153510099
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

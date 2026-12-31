@@ -25,31 +25,127 @@ MonoBehaviour:
   - {fileID: 1624068422383754951, guid: ddbd8db09cb8b0942942d16b940ea4a7, type: 3}
   - {fileID: -7593169859356837945, guid: ddbd8db09cb8b0942942d16b940ea4a7, type: 3}
   - {fileID: -7314139959979508484, guid: ddbd8db09cb8b0942942d16b940ea4a7, type: 3}
+  - {fileID: 2698848003897356781, guid: ddbd8db09cb8b0942942d16b940ea4a7, type: 3}
+  - {fileID: 1624068422383754951, guid: ddbd8db09cb8b0942942d16b940ea4a7, type: 3}
+  - {fileID: -7593169859356837945, guid: ddbd8db09cb8b0942942d16b940ea4a7, type: 3}
+  - {fileID: -7314139959979508484, guid: ddbd8db09cb8b0942942d16b940ea4a7, type: 3}
+  - {fileID: -4755538185554004576, guid: ddbd8db09cb8b0942942d16b940ea4a7, type: 3}
+  - {fileID: 1817016442055234066, guid: ddbd8db09cb8b0942942d16b940ea4a7, type: 3}
   - {fileID: -766547644379621676, guid: ddbd8db09cb8b0942942d16b940ea4a7, type: 3}
-  - {fileID: -3481783677275687398, guid: ddbd8db09cb8b0942942d16b940ea4a7, type: 3}
-  - {fileID: -8725898286105452863, guid: ddbd8db09cb8b0942942d16b940ea4a7, type: 3}
-  - {fileID: -5171293147960088629, guid: ddbd8db09cb8b0942942d16b940ea4a7, type: 3}
-  - {fileID: 6871004826888136367, guid: ddbd8db09cb8b0942942d16b940ea4a7, type: 3}
-  - {fileID: -379771913332934092, guid: ddbd8db09cb8b0942942d16b940ea4a7, type: 3}
-  - {fileID: -5227079816975082908, guid: ddbd8db09cb8b0942942d16b940ea4a7, type: 3}
   times:
   - 0
-  - 0.13333334
-  - 0.26666668
-  - 0.4
-  - 0.53333336
-  - 0.6666667
-  - 0.8
-  - 0.93333334
-  - 1.0666667
-  - 1.2
-  - 1.3166667
-  - 1.45
-  - 1.5833334
-  - 1.7166667
-  - 1.85
-  - 1.9833333
-  - 2.1166666
+  - 0.125
+  - 0.25
+  - 0.375
+  - 0.5
+  - 0.625
+  - 0.75
+  - 0.875
+  - 1.25
+  - 1.375
+  - 1.5
+  - 1.625
+  - 1.75
+  - 1.875
+  - 2
+  - 2.125
   - 2.25
-  - 2.3833334
-  duration: 2.4
+  - 2.375
+  - 2.5
+  duration: 2.625
+  meal:
+  - hand: {fileID: 0}
+    offset: {x: 0.24200001, y: 0.355}
+    size: 0.13
+    angle: 0
+    alpha: 0.35
+  - hand: {fileID: 0}
+    offset: {x: 0.21300001, y: 0.268}
+    size: 0.136
+    angle: -22
+    alpha: 0.55
+  - hand: {fileID: 0}
+    offset: {x: 0.158, y: 0.16}
+    size: 0.139
+    angle: 16
+    alpha: 0.85
+  - hand: {fileID: 0}
+    offset: {x: 0.049000002, y: 0.079}
+    size: 0.14299999
+    angle: 6
+    alpha: 1
+  - hand: {fileID: 5325345007002565930, guid: 1eed40bed1a6f6a4c9a5a57d45d8af0e, type: 3}
+    offset: {x: -0.01, y: 0.05}
+    size: 0.148
+    angle: 0
+    alpha: 1
+  - hand: {fileID: -8638408669266519343, guid: 1eed40bed1a6f6a4c9a5a57d45d8af0e, type: 3}
+    offset: {x: -0.01, y: 0.042}
+    size: 0.148
+    angle: 0
+    alpha: 1
+  - hand: {fileID: -8638408669266519343, guid: 1eed40bed1a6f6a4c9a5a57d45d8af0e, type: 3}
+    offset: {x: -0.01, y: 0.042}
+    size: 0.148
+    angle: 0
+    alpha: 1
+  - hand: {fileID: -8638408669266519343, guid: 1eed40bed1a6f6a4c9a5a57d45d8af0e, type: 3}
+    offset: {x: -0.01, y: 0.042}
+    size: 0.148
+    angle: 0
+    alpha: 1
+  - hand: {fileID: 3512456644451221283, guid: 1eed40bed1a6f6a4c9a5a57d45d8af0e, type: 3}
+    offset: {x: -0.012999999, y: 0.11}
+    size: 0.14199999
+    angle: 0
+    alpha: 1
+  - hand: {fileID: 70926098082110791, guid: 1eed40bed1a6f6a4c9a5a57d45d8af0e, type: 3}
+    offset: {x: -0.009000001, y: 0.055}
+    size: 0.126
+    angle: 0
+    alpha: 1
+  - hand: {fileID: 70926098082110791, guid: 1eed40bed1a6f6a4c9a5a57d45d8af0e, type: 3}
+    offset: {x: -0.009000001, y: 0.055}
+    size: 0.126
+    angle: 0
+    alpha: 1
+  - hand: {fileID: 70926098082110791, guid: 1eed40bed1a6f6a4c9a5a57d45d8af0e, type: 3}
+    offset: {x: -0.009000001, y: 0.055}
+    size: 0.126
+    angle: 0
+    alpha: 1
+  - hand: {fileID: 3512456644451221283, guid: 1eed40bed1a6f6a4c9a5a57d45d8af0e, type: 3}
+    offset: {x: -0.012999999, y: 0.112}
+    size: 0.116
+    angle: 0
+    alpha: 1
+  - hand: {fileID: 70926098082110791, guid: 1eed40bed1a6f6a4c9a5a57d45d8af0e, type: 3}
+    offset: {x: -0.01, y: 0.055}
+    size: 0.116
+    angle: 0
+    alpha: 0
+  - hand: {fileID: 70926098082110791, guid: 1eed40bed1a6f6a4c9a5a57d45d8af0e, type: 3}
+    offset: {x: -0.01, y: 0.055}
+    size: 0.116
+    angle: 0
+    alpha: 0
+  - hand: {fileID: 70926098082110791, guid: 1eed40bed1a6f6a4c9a5a57d45d8af0e, type: 3}
+    offset: {x: -0.01, y: 0.055}
+    size: 0.116
+    angle: 0
+    alpha: 0
+  - hand: {fileID: 0}
+    offset: {x: -0.01, y: 0.055}
+    size: 0.116
+    angle: 0
+    alpha: 0
+  - hand: {fileID: 0}
+    offset: {x: -0.01, y: 0.055}
+    size: 0.116
+    angle: 0
+    alpha: 0
+  - hand: {fileID: 0}
+    offset: {x: -0.01, y: 0.055}
+    size: 0.116
+    angle: 0
+    alpha: 0

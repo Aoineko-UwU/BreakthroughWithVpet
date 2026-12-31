@@ -74,7 +74,7 @@ SpriteRenderer:
   m_SortingLayerID: -1143309447
   m_SortingLayer: 4
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: 41e9cd74f4e4b5147ac586881309cacf, type: 3}
+  m_Sprite: {fileID: -3857254962185415936, guid: 5adcac860bc4b3e79f897139e64dcdb7, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -95,7 +95,7 @@ Animator:
   m_GameObject: {fileID: 4385645270478287710}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: e4f7a542acf100f4e895d40305a6d279, type: 2}
+  m_Controller: {fileID: 9100000, guid: 60ac6bad78b6f4f4ca3a85ef4be2fb17, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0

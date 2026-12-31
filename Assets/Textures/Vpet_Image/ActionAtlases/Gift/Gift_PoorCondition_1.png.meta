@@ -1,0 +1,725 @@
+fileFormatVersion: 2
+guid: aee1ae3f498f076a12c7295e1d2704e5
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 1
+    enableMipMap: 1
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 2
+    aniso: 1
+    mipBias: -0.55
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 51.2
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: iPhone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Gift_PoorCondition_back_002
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 1552
+        width: 356
+        height: 488
+      alignment: 9
+      pivot: {x: 0.5056179775280899, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bada929eb9ce4b480000000000000000
+      internalID: -8884216010519237205
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gift_PoorCondition_back_013
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 1072
+        width: 268
+        height: 464
+      alignment: 9
+      pivot: {x: 0.5223880597014925, y: 0.5431034482758621}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: edf604c2b906c16c0000000000000000
+      internalID: -4171352935273304098
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gift_PoorCondition_back_003
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 572
+        width: 256
+        height: 484
+      alignment: 9
+      pivot: {x: 0.53125, y: 0.47107438016528924}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6cef3ace137d74c0000000000000000
+      internalID: -4288144694107444116
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gift_PoorCondition_back_004
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 96
+        width: 268
+        height: 460
+      alignment: 9
+      pivot: {x: 0.5074626865671642, y: 0.5391304347826087}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f6fa17059e077210000000000000000
+      internalID: 1330548248143394552
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gift_PoorCondition_back_005
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 616
+        width: 240
+        height: 440
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5636363636363636}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35179bd518c6aa090000000000000000
+      internalID: -8022480483328102061
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gift_PoorCondition_back_000
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 92
+        width: 204
+        height: 508
+      alignment: 9
+      pivot: {x: 0.49019607843137253, y: 0.49606299212598426}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9215f76002e51c390000000000000000
+      internalID: -7799849587988016855
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gift_PoorCondition_back_011
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 92
+        width: 204
+        height: 508
+      alignment: 9
+      pivot: {x: 0.49019607843137253, y: 0.49606299212598426}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 489229a48bc647d90000000000000000
+      internalID: -7100931173675554428
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gift_PoorCondition_back_014
+      rect:
+        serializedVersion: 2
+        x: 380
+        y: 1532
+        width: 204
+        height: 508
+      alignment: 9
+      pivot: {x: 0.49019607843137253, y: 0.49606299212598426}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73e6bf82e77058ca0000000000000000
+      internalID: -6015393488848589257
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gift_PoorCondition_back_015
+      rect:
+        serializedVersion: 2
+        x: 536
+        y: 1008
+        width: 196
+        height: 508
+      alignment: 9
+      pivot: {x: 0.5714285714285714, y: 0.49606299212598426}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de45a664263e691f0000000000000000
+      internalID: -1038392652834646803
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gift_PoorCondition_back_001
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 1536
+        width: 196
+        height: 504
+      alignment: 9
+      pivot: {x: 0.42857142857142855, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c64b75e5aba299650000000000000000
+      internalID: 6240065738633622636
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gift_PoorCondition_back_009
+      rect:
+        serializedVersion: 2
+        x: 732
+        y: 488
+        width: 196
+        height: 504
+      alignment: 9
+      pivot: {x: 0.42857142857142855, y: 0.49206349206349204}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04379a28692c64800000000000000000
+      internalID: 596377952366195520
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gift_PoorCondition_back_010
+      rect:
+        serializedVersion: 2
+        x: 748
+        y: 1016
+        width: 196
+        height: 504
+      alignment: 9
+      pivot: {x: 0.42857142857142855, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75f4106c3b2bf81a0000000000000000
+      internalID: -6805024026742665385
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gift_PoorCondition_back_007
+      rect:
+        serializedVersion: 2
+        x: 812
+        y: 1540
+        width: 196
+        height: 500
+      alignment: 9
+      pivot: {x: 0.4489795918367347, y: 0.496}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a65651cc0a5a05f0000000000000000
+      internalID: -789719773820332375
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gift_PoorCondition_back_012
+      rect:
+        serializedVersion: 2
+        x: 732
+        y: 20
+        width: 212
+        height: 452
+      alignment: 9
+      pivot: {x: 0.5283018867924528, y: 0.5486725663716814}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aafeac02ff9c43610000000000000000
+      internalID: 1600125865227382698
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gift_PoorCondition_back_006
+      rect:
+        serializedVersion: 2
+        x: 944
+        y: 504
+        width: 192
+        height: 496
+      alignment: 9
+      pivot: {x: 0.4791666666666667, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f093e8163c6689ba0000000000000000
+      internalID: -6081998307422488305
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gift_PoorCondition_back_008
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 1028
+        width: 192
+        height: 496
+      alignment: 9
+      pivot: {x: 0.4583333333333333, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26783a7de6a3c74d0000000000000000
+      internalID: -3135566992818075806
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gift_PoorCondition_back_016
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 504
+        width: 180
+        height: 508
+      alignment: 9
+      pivot: {x: 0.4888888888888889, y: 0.49606299212598426}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff91bc8e01c53d810000000000000000
+      internalID: 1788874704691075583
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gift_PoorCondition_back_017
+      rect:
+        serializedVersion: 2
+        x: 1168
+        y: 1532
+        width: 180
+        height: 508
+      alignment: 9
+      pivot: {x: 0.4888888888888889, y: 0.49606299212598426}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8bc792136d379830000000000000000
+      internalID: 4077795483330268047
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gift_PoorCondition_back_018
+      rect:
+        serializedVersion: 2
+        x: 1364
+        y: 1532
+        width: 180
+        height: 508
+      alignment: 9
+      pivot: {x: 0.4888888888888889, y: 0.49606299212598426}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e74fbacc22f0d3400000000000000000
+      internalID: 305416991868187774
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gift_PoorCondition_back_019
+      rect:
+        serializedVersion: 2
+        x: 1560
+        y: 1532
+        width: 180
+        height: 508
+      alignment: 9
+      pivot: {x: 0.4888888888888889, y: 0.49606299212598426}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 426da56dac6f2bb20000000000000000
+      internalID: 3148850440525501988
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gift_PoorCondition_front_002
+      rect:
+        serializedVersion: 2
+        x: 1756
+        y: 1712
+        width: 240
+        height: 328
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7560975609756098}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30ddabcc3e37c4f70000000000000000
+      internalID: 9172833963276426499
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gift_PoorCondition_front_005
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 1164
+        width: 192
+        height: 352
+      alignment: 9
+      pivot: {x: 0.4583333333333333, y: 0.7045454545454546}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d81e76bf988d809f0000000000000000
+      internalID: -501913271311801971
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gift_PoorCondition_front_006
+      rect:
+        serializedVersion: 2
+        x: 1756
+        y: 1360
+        width: 196
+        height: 336
+      alignment: 9
+      pivot: {x: 0.42857142857142855, y: 0.7380952380952381}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc5f99492b61ed4a0000000000000000
+      internalID: -6566786250406496820
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gift_PoorCondition_front_004
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 160
+        width: 196
+        height: 328
+      alignment: 9
+      pivot: {x: 0.4489795918367347, y: 0.7560975609756098}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 554daa67604e69640000000000000000
+      internalID: 5086503545573397589
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gift_PoorCondition_front_003
+      rect:
+        serializedVersion: 2
+        x: 1172
+        y: 160
+        width: 192
+        height: 328
+      alignment: 9
+      pivot: {x: 0.4791666666666667, y: 0.7560975609756098}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f21b80a4de3430b0000000000000000
+      internalID: -5749901741297822992
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gift_PoorCondition_front_001
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1944
+        width: 104
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5769230769230769, y: 0.041666666666666664}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1db7a76c253df8bc0000000000000000
+      internalID: -3778569209869861935
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      Gift_PoorCondition_back_002: -8884216010519237205
+      Gift_PoorCondition_back_013: -4171352935273304098
+      Gift_PoorCondition_back_003: -4288144694107444116
+      Gift_PoorCondition_back_004: 1330548248143394552
+      Gift_PoorCondition_back_005: -8022480483328102061
+      Gift_PoorCondition_back_000: -7799849587988016855
+      Gift_PoorCondition_back_011: -7100931173675554428
+      Gift_PoorCondition_back_014: -6015393488848589257
+      Gift_PoorCondition_back_015: -1038392652834646803
+      Gift_PoorCondition_back_001: 6240065738633622636
+      Gift_PoorCondition_back_009: 596377952366195520
+      Gift_PoorCondition_back_010: -6805024026742665385
+      Gift_PoorCondition_back_007: -789719773820332375
+      Gift_PoorCondition_back_012: 1600125865227382698
+      Gift_PoorCondition_back_006: -6081998307422488305
+      Gift_PoorCondition_back_008: -3135566992818075806
+      Gift_PoorCondition_back_016: 1788874704691075583
+      Gift_PoorCondition_back_017: 4077795483330268047
+      Gift_PoorCondition_back_018: 305416991868187774
+      Gift_PoorCondition_back_019: 3148850440525501988
+      Gift_PoorCondition_front_002: 9172833963276426499
+      Gift_PoorCondition_front_005: -501913271311801971
+      Gift_PoorCondition_front_006: -6566786250406496820
+      Gift_PoorCondition_front_004: 5086503545573397589
+      Gift_PoorCondition_front_003: -5749901741297822992
+      Gift_PoorCondition_front_001: -3778569209869861935
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

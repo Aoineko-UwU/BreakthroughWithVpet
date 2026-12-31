@@ -1,0 +1,813 @@
+fileFormatVersion: 2
+guid: 4970d3d0aa7caed9fa2913161e8f300e
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 1
+    enableMipMap: 1
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 2
+    aniso: 1
+    mipBias: -0.55
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 51.2
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: iPhone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Gift_Happy_back_000
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 1532
+        width: 204
+        height: 508
+      alignment: 9
+      pivot: {x: 0.49019607843137253, y: 0.49606299212598426}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0024844a3f3026c00000000000000000
+      internalID: 892280021140914688
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gift_Happy_back_022
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 1008
+        width: 204
+        height: 508
+      alignment: 9
+      pivot: {x: 0.49019607843137253, y: 0.49606299212598426}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7734233125677d1d0000000000000000
+      internalID: -3326059704908364937
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gift_Happy_back_025
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 484
+        width: 244
+        height: 508
+      alignment: 9
+      pivot: {x: 0.4918032786885246, y: 0.49606299212598426}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3d3ff9879d11eb30000000000000000
+      internalID: 4314762454690118970
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gift_Happy_back_027
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 1532
+        width: 284
+        height: 508
+      alignment: 9
+      pivot: {x: 0.5352112676056338, y: 0.49606299212598426}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 026ab12c5cf3d1970000000000000000
+      internalID: 8727201771511588384
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gift_Happy_back_035
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 1008
+        width: 196
+        height: 508
+      alignment: 9
+      pivot: {x: 0.5714285714285714, y: 0.49606299212598426}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fa7f932378376000000000000000000
+      internalID: 29053989771246326
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gift_Happy_back_036
+      rect:
+        serializedVersion: 2
+        x: 268
+        y: 484
+        width: 208
+        height: 508
+      alignment: 9
+      pivot: {x: 0.5, y: 0.49606299212598426}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2aa2bc99a87532ab0000000000000000
+      internalID: -5034083705672750430
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gift_Happy_back_001
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 1012
+        width: 196
+        height: 504
+      alignment: 9
+      pivot: {x: 0.42857142857142855, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a52b9c697ed79b530000000000000000
+      internalID: 3871263788322370138
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gift_Happy_back_009
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 1536
+        width: 196
+        height: 504
+      alignment: 9
+      pivot: {x: 0.42857142857142855, y: 0.49206349206349204}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8e155b5de69ee490000000000000000
+      internalID: -7715063165455360370
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gift_Happy_back_014
+      rect:
+        serializedVersion: 2
+        x: 492
+        y: 492
+        width: 196
+        height: 504
+      alignment: 9
+      pivot: {x: 0.42857142857142855, y: 0.49206349206349204}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8fff039db5c50c4f0000000000000000
+      internalID: -810546383371042824
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gift_Happy_back_021
+      rect:
+        serializedVersion: 2
+        x: 652
+        y: 1016
+        width: 196
+        height: 504
+      alignment: 9
+      pivot: {x: 0.42857142857142855, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3298ae67dee99b930000000000000000
+      internalID: 4159530473592883491
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gift_Happy_back_037
+      rect:
+        serializedVersion: 2
+        x: 740
+        y: 1536
+        width: 260
+        height: 504
+      alignment: 9
+      pivot: {x: 0.46153846153846156, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65422dd0fde3ba5c0000000000000000
+      internalID: -4203196699489721258
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gift_Happy_back_038
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 496
+        width: 216
+        height: 504
+      alignment: 9
+      pivot: {x: 0.3888888888888889, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5e29b7eafe534870000000000000000
+      internalID: 8665874539713474138
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gift_Happy_back_039
+      rect:
+        serializedVersion: 2
+        x: 864
+        y: 1016
+        width: 212
+        height: 504
+      alignment: 9
+      pivot: {x: 0.39622641509433965, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2871a12fb254c160000000000000000
+      internalID: 7044846697970759726
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gift_Happy_back_040
+      rect:
+        serializedVersion: 2
+        x: 1016
+        y: 1536
+        width: 196
+        height: 504
+      alignment: 9
+      pivot: {x: 0.42857142857142855, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c15ede6c70a898710000000000000000
+      internalID: 1696038500688586012
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gift_Happy_back_007
+      rect:
+        serializedVersion: 2
+        x: 936
+        y: 500
+        width: 196
+        height: 500
+      alignment: 9
+      pivot: {x: 0.4489795918367347, y: 0.496}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba11049cae5a60280000000000000000
+      internalID: -9077385571101306453
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gift_Happy_back_006
+      rect:
+        serializedVersion: 2
+        x: 1092
+        y: 1024
+        width: 192
+        height: 496
+      alignment: 9
+      pivot: {x: 0.4791666666666667, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6539c560ca42ac20000000000000000
+      internalID: 3216215274097816941
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gift_Happy_back_008
+      rect:
+        serializedVersion: 2
+        x: 1228
+        y: 1544
+        width: 192
+        height: 496
+      alignment: 9
+      pivot: {x: 0.4583333333333333, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a6751b8471f19100000000000000000
+      internalID: 113136948512913061
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gift_Happy_back_018
+      rect:
+        serializedVersion: 2
+        x: 1436
+        y: 1544
+        width: 192
+        height: 496
+      alignment: 9
+      pivot: {x: 0.4791666666666667, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 187d0367d8302e8f0000000000000000
+      internalID: -512843501458630783
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gift_Happy_back_026
+      rect:
+        serializedVersion: 2
+        x: 1644
+        y: 1544
+        width: 256
+        height: 496
+      alignment: 9
+      pivot: {x: 0.578125, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0581037576db613c0000000000000000
+      internalID: -4389112535283918768
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gift_Happy_back_028
+      rect:
+        serializedVersion: 2
+        x: 1300
+        y: 1032
+        width: 280
+        height: 496
+      alignment: 9
+      pivot: {x: 0.4, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 434f420fbd135eca0000000000000000
+      internalID: -5988325308822653900
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gift_Happy_back_002
+      rect:
+        serializedVersion: 2
+        x: 1596
+        y: 1040
+        width: 356
+        height: 488
+      alignment: 9
+      pivot: {x: 0.5056179775280899, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 016a8dc77f2b64880000000000000000
+      internalID: -8627011260160367088
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gift_Happy_back_003
+      rect:
+        serializedVersion: 2
+        x: 1596
+        y: 540
+        width: 256
+        height: 484
+      alignment: 9
+      pivot: {x: 0.53125, y: 0.47107438016528924}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 715ded8c768e1dff0000000000000000
+      internalID: -12973791456078569
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gift_Happy_back_010
+      rect:
+        serializedVersion: 2
+        x: 1148
+        y: 44
+        width: 232
+        height: 480
+      alignment: 9
+      pivot: {x: 0.5172413793103449, y: 0.5166666666666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1f7dfe018a163e80000000000000000
+      internalID: -8199336929976811747
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gift_Happy_back_024
+      rect:
+        serializedVersion: 2
+        x: 1148
+        y: 544
+        width: 268
+        height: 464
+      alignment: 9
+      pivot: {x: 0.5223880597014925, y: 0.5431034482758621}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8483823e2b75d75d0000000000000000
+      internalID: -3063195745715210168
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gift_Happy_back_034
+      rect:
+        serializedVersion: 2
+        x: 492
+        y: 12
+        width: 268
+        height: 464
+      alignment: 9
+      pivot: {x: 0.5223880597014925, y: 0.5431034482758621}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ece3226a519ff120000000000000000
+      internalID: 2449836539692444899
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gift_Happy_back_004
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 8
+        width: 268
+        height: 460
+      alignment: 9
+      pivot: {x: 0.5074626865671642, y: 0.5391304347826087}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ff9c315a7cf81a90000000000000000
+      internalID: -7342841590148456460
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gift_Happy_back_023
+      rect:
+        serializedVersion: 2
+        x: 776
+        y: 28
+        width: 284
+        height: 452
+      alignment: 9
+      pivot: {x: 0.5070422535211268, y: 0.5486725663716814}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6649362f4c619c8f0000000000000000
+      internalID: -519859246848568218
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gift_Happy_back_005
+      rect:
+        serializedVersion: 2
+        x: 1396
+        y: 84
+        width: 240
+        height: 440
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5636363636363636}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 198353952d167d3a0000000000000000
+      internalID: -6640731569466820463
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gift_Happy_front_002
+      rect:
+        serializedVersion: 2
+        x: 1652
+        y: 232
+        width: 240
+        height: 292
+      alignment: 9
+      pivot: {x: 0.5, y: 0.8493150684931506}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbf9877dc2150b600000000000000000
+      internalID: 481974413164060605
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gift_Happy_front_001
+      rect:
+        serializedVersion: 2
+        x: 1916
+        y: 1944
+        width: 104
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5769230769230769, y: 0.041666666666666664}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed142f76f65d65b40000000000000000
+      internalID: 5428761075303727582
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      Gift_Happy_back_000: 892280021140914688
+      Gift_Happy_back_022: -3326059704908364937
+      Gift_Happy_back_025: 4314762454690118970
+      Gift_Happy_back_027: 8727201771511588384
+      Gift_Happy_back_035: 29053989771246326
+      Gift_Happy_back_036: -5034083705672750430
+      Gift_Happy_back_001: 3871263788322370138
+      Gift_Happy_back_009: -7715063165455360370
+      Gift_Happy_back_014: -810546383371042824
+      Gift_Happy_back_021: 4159530473592883491
+      Gift_Happy_back_037: -4203196699489721258
+      Gift_Happy_back_038: 8665874539713474138
+      Gift_Happy_back_039: 7044846697970759726
+      Gift_Happy_back_040: 1696038500688586012
+      Gift_Happy_back_007: -9077385571101306453
+      Gift_Happy_back_006: 3216215274097816941
+      Gift_Happy_back_008: 113136948512913061
+      Gift_Happy_back_018: -512843501458630783
+      Gift_Happy_back_026: -4389112535283918768
+      Gift_Happy_back_028: -5988325308822653900
+      Gift_Happy_back_002: -8627011260160367088
+      Gift_Happy_back_003: -12973791456078569
+      Gift_Happy_back_010: -8199336929976811747
+      Gift_Happy_back_024: -3063195745715210168
+      Gift_Happy_back_034: 2449836539692444899
+      Gift_Happy_back_004: -7342841590148456460
+      Gift_Happy_back_023: -519859246848568218
+      Gift_Happy_back_005: -6640731569466820463
+      Gift_Happy_front_002: 481974413164060605
+      Gift_Happy_front_001: 5428761075303727582
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

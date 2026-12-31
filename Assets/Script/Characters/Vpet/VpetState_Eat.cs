@@ -1,5 +1,4 @@
 using System;
-using System.Collections;
 using TMPro;
 using UnityEngine;
 
@@ -9,24 +8,22 @@ using UnityEngine;
 /// </summary>
 public sealed class VpetState_Eat : VpetStateBase
 {
-    /// <summary>负责运行进食协程的 Unity 宿主。</summary>
-    private readonly MonoBehaviour coroutineRunner;
-
-    /// <summary>负责播放进食表现的主体动画器。</summary>
+    /// <summary>主体、食物与手部共用同一条进食动画。</summary>
     private readonly Animator animator;
-
-    /// <summary>负责播放手部进食表现的动画器。</summary>
-    private readonly Animator handAnimator;
-
-    /// <summary>负责播放被食用物品表现的动画器。</summary>
-    private readonly Animator eatenItemAnimator;
+    /// <summary>当前一餐，退出状态后立即清空，防止跨状态结算。</summary>
+    private ItemData meal;
+    /// <summary>区分尚未消费的触发器与已经播完的进食动作。</summary>
+    private bool playing;
+    /// <summary>首口咬下时只播放一次进食音效。</summary>
+    private bool bitten;
+    /// <summary>主体动画器中的进食状态。</summary>
+    private static readonly int EatState = Animator.StringToHash("eat");
 
     /// <summary>用于显示当前食物图标的渲染器。</summary>
     private readonly SpriteRenderer eatenItemSprite;
 
     /// <summary>负责生命恢复与受伤处理的生命系统。</summary>
     private readonly VpetHealthSystem health;
-
 
     /// <summary>负责限时增益倍率的效果对象。</summary>
     private readonly VpetEffect effect;
@@ -67,7 +64,6 @@ public sealed class VpetState_Eat : VpetStateBase
     /// <summary>攻击增益粒子预制体。</summary>
     private readonly GameObject attackUpParticle;
 
-
     /// <summary>一拳粒子预制体。</summary>
     private readonly GameObject onePunchEffect;
 
@@ -90,10 +86,7 @@ public sealed class VpetState_Eat : VpetStateBase
     /// <summary>
     /// 创建进食状态处理器并注入食物效果所需依赖。
     /// </summary>
-    /// <param name="coroutineRunner">用于运行进食协程的 Unity 宿主。</param>
     /// <param name="animator">桌宠主体动画器。</param>
-    /// <param name="handAnimator">桌宠手部动画器。</param>
-    /// <param name="eatenItemAnimator">被食用物品动画器。</param>
     /// <param name="eatenItemSprite">被食用物品图标渲染器。</param>
     /// <param name="health">桌宠生命系统。</param>
     /// <param name="effect">桌宠效果对象。</param>
@@ -112,10 +105,7 @@ public sealed class VpetState_Eat : VpetStateBase
     /// <param name="onePunchEffect">一拳粒子预制体。</param>
     /// <param name="bombPrefab">瞬间爆炸使用的炸弹预制体。</param>
     public VpetState_Eat(
-        MonoBehaviour coroutineRunner,
         Animator animator,
-        Animator handAnimator,
-        Animator eatenItemAnimator,
         SpriteRenderer eatenItemSprite,
         VpetHealthSystem health,
         VpetEffect effect,
@@ -134,10 +124,7 @@ public sealed class VpetState_Eat : VpetStateBase
         GameObject onePunchEffect,
         GameObject bombPrefab) : base(VpetState.Eat)
     {
-        this.coroutineRunner = coroutineRunner;
         this.animator = animator;
-        this.handAnimator = handAnimator;
-        this.eatenItemAnimator = eatenItemAnimator;
         this.eatenItemSprite = eatenItemSprite;
         this.health = health;
         this.effect = effect;
@@ -158,7 +145,7 @@ public sealed class VpetState_Eat : VpetStateBase
     }
 
     /// <summary>
-    /// 在桌宠存活且允许进食时播放进食表现，并启动食物效果协程。
+    /// 在桌宠存活且允许进食时，将道具图标交给进食动作。
     /// </summary>
     /// <param name="item">待食用的物品数据；为空时不启动流程。</param>
     public void TryEat(ItemData item)
@@ -168,19 +155,46 @@ public sealed class VpetState_Eat : VpetStateBase
 
         stopFallingIfNeeded();
         setAllowEat(false);
+        meal = item;
         eatenItemSprite.sprite = item.icon;
         requestState(VpetState.Eat);
         animator.SetTrigger("Eat");
-        handAnimator.SetTrigger("Eat");
-        eatenItemAnimator.SetTrigger("Eat");
-        AudioManager.Instance.PlaySound("pickItem");
-        coroutineRunner.StartCoroutine(StartFoodJudge(item));
+        if (AudioManager.Instance) AudioManager.Instance.PlaySound("pickItem");
     }
 
-    /// <summary>进食状态不额外执行普通帧行为，具体流程由食物协程驱动。</summary>
+    /// <summary>按实际动画进度播放咬合音效，动作结束才结算，暂停时不推进。</summary>
     /// <param name="deltaTime">当前帧经过的时间，单位为秒。</param>
     public override void OnUpdate(float deltaTime)
     {
+        if (!meal || !animator) return;
+        AnimatorStateInfo state = animator.GetCurrentAnimatorStateInfo(0);
+        if (state.shortNameHash == EatState)
+        {
+            playing = true;
+            // 第一次抬手咬下在第 10 个采样间隔，前一张握持姿势停留了三拍。
+            if (!bitten && state.normalizedTime * state.length >= 1.25f)
+            {
+                bitten = true;
+                if (AudioManager.Instance) AudioManager.Instance.PlaySound("eating");
+            }
+        }
+        else if (playing)
+        {
+            ItemData item = meal;
+            meal = null;
+            FinishMeal(item);
+        }
+    }
+
+    /// <summary>死亡或胜利打断动作时取消未结算的食物，避免后续状态残留图标。</summary>
+    public override void OnExit()
+    {
+        if (animator) animator.ResetTrigger("Eat");
+        if (eatenItemSprite) eatenItemSprite.sprite = null;
+        // 正常结算已经取走 meal。只有提前中断时才在这里归还进食权限。
+        if (meal && health && !health.isVpetDead) setAllowEat(true);
+        meal = null;
+        playing = bitten = false;
     }
 
     /// <summary>进食状态不额外执行物理帧行为。</summary>
@@ -192,24 +206,17 @@ public sealed class VpetState_Eat : VpetStateBase
 
     #region 食物效果与辅助流程
 
-    /// <summary>
-    /// 等待进食动画阶段结束，再按配置分派恢复、睡眠、增益或随机事件。
-    /// </summary>
-    /// <param name="item">由进食入口传入的非空物品数据。</param>
-    /// <returns>包含进食等待阶段的协程迭代器。</returns>
-    private IEnumerator StartFoodJudge(ItemData item)
+    /// <summary>在完整吃完后按配置分派恢复、睡眠、增益或随机事件。</summary>
+    /// <param name="item">已吃完的道具。</param>
+    private void FinishMeal(ItemData item)
     {
-        yield return new WaitForSeconds(0.8f);
-        AudioManager.Instance.PlaySound("eating");
-        yield return new WaitForSeconds(1.6f);
-
         var entry = FoodEffectConfig.Draw(item.foodEffects);
         if (entry != null && !health.isVpetDead)
         {
             if (entry.action == FoodAction.Sleep)
             {
                 beginSleep();
-                yield break;
+                return;
             }
             ApplyFood(entry);
         }

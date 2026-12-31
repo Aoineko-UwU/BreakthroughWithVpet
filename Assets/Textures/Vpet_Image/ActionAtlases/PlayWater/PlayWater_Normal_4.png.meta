@@ -1,0 +1,593 @@
+fileFormatVersion: 2
+guid: da1e02ff63caad811fa9e9beb609be75
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 1
+    enableMipMap: 1
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 2
+    aniso: 1
+    mipBias: -0.55
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 51.2
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: iPhone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: PlayWater_Normal_B_000
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 1684
+        width: 448
+        height: 356
+      alignment: 9
+      pivot: {x: 0.45535714285714285, y: 0.6404494382022472}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3be38fb481c55f60000000000000000
+      internalID: 8022531087123344187
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayWater_Normal_B_2_000
+      rect:
+        serializedVersion: 2
+        x: 472
+        y: 1684
+        width: 448
+        height: 356
+      alignment: 9
+      pivot: {x: 0.45535714285714285, y: 0.6404494382022472}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c21955e8a7eb9b2f0000000000000000
+      internalID: -956524012256259796
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayWater_Normal_B_3_000
+      rect:
+        serializedVersion: 2
+        x: 936
+        y: 1684
+        width: 448
+        height: 356
+      alignment: 9
+      pivot: {x: 0.45535714285714285, y: 0.6404494382022472}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77098f3df9d1ebc90000000000000000
+      internalID: -7152246585924480905
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayWater_Normal_B_4_000
+      rect:
+        serializedVersion: 2
+        x: 1400
+        y: 1684
+        width: 448
+        height: 356
+      alignment: 9
+      pivot: {x: 0.45535714285714285, y: 0.6404494382022472}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f379f59ca73849510000000000000000
+      internalID: 1555012334737397567
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayWater_Normal_B_015
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 1308
+        width: 416
+        height: 360
+      alignment: 9
+      pivot: {x: 0.5480769230769231, y: 0.6333333333333333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a25bcb7af44edaff0000000000000000
+      internalID: -23111392299272918
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayWater_Normal_B_2_015
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 932
+        width: 416
+        height: 360
+      alignment: 9
+      pivot: {x: 0.5480769230769231, y: 0.6333333333333333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9e4464aaaf79f2b0000000000000000
+      internalID: -5550264694878220641
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayWater_Normal_B_3_015
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 556
+        width: 416
+        height: 360
+      alignment: 9
+      pivot: {x: 0.5480769230769231, y: 0.6333333333333333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ac81bf3e0e645170000000000000000
+      internalID: 8166273031806749865
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayWater_Normal_B_4_015
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 180
+        width: 416
+        height: 360
+      alignment: 9
+      pivot: {x: 0.5480769230769231, y: 0.6333333333333333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a491d5a35ef461be0000000000000000
+      internalID: -1506929179363567286
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayWater_Normal_A_006
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 1328
+        width: 400
+        height: 340
+      alignment: 9
+      pivot: {x: 0.53, y: 0.6705882352941176}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: abf44ccc43fc52d60000000000000000
+      internalID: 7864920149953105850
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayWater_Normal_B_2_002
+      rect:
+        serializedVersion: 2
+        x: 856
+        y: 1280
+        width: 396
+        height: 388
+      alignment: 9
+      pivot: {x: 0.5151515151515151, y: 0.5876288659793815}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7723d22c7b34d5a0000000000000000
+      internalID: -6497502958042536070
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayWater_Normal_B_2_014
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 948
+        width: 396
+        height: 364
+      alignment: 9
+      pivot: {x: 0.5252525252525253, y: 0.6263736263736264}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6ca345a1bc90ec80000000000000000
+      internalID: -8295458226820633492
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayWater_Normal_B_3_002
+      rect:
+        serializedVersion: 2
+        x: 1268
+        y: 1280
+        width: 396
+        height: 388
+      alignment: 9
+      pivot: {x: 0.5151515151515151, y: 0.5876288659793815}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6d99ee5c392e0070000000000000000
+      internalID: 8074436521189023084
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayWater_Normal_B_3_014
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 568
+        width: 396
+        height: 364
+      alignment: 9
+      pivot: {x: 0.5252525252525253, y: 0.6263736263736264}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 378f7da20b3f54450000000000000000
+      internalID: 6072527610537572467
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayWater_Normal_B_4_002
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 164
+        width: 396
+        height: 388
+      alignment: 9
+      pivot: {x: 0.5151515151515151, y: 0.5876288659793815}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b950fa42fe1b8fd70000000000000000
+      internalID: 9077200689635984795
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayWater_Normal_B_4_014
+      rect:
+        serializedVersion: 2
+        x: 852
+        y: 900
+        width: 396
+        height: 364
+      alignment: 9
+      pivot: {x: 0.5252525252525253, y: 0.6263736263736264}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 969d152b2a3e26490000000000000000
+      internalID: -7754385320462657175
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayWater_Normal_A_013
+      rect:
+        serializedVersion: 2
+        x: 1264
+        y: 892
+        width: 392
+        height: 372
+      alignment: 9
+      pivot: {x: 0.5204081632653061, y: 0.6236559139784946}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3046e91a5166dbbb0000000000000000
+      internalID: -4918662974926855165
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayWater_Normal_A_014
+      rect:
+        serializedVersion: 2
+        x: 852
+        y: 512
+        width: 392
+        height: 372
+      alignment: 9
+      pivot: {x: 0.5204081632653061, y: 0.6129032258064516}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37ce32a4457a584c0000000000000000
+      internalID: -4285835489910199181
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayWater_Normal_B_012
+      rect:
+        serializedVersion: 2
+        x: 852
+        y: 112
+        width: 392
+        height: 384
+      alignment: 9
+      pivot: {x: 0.5204081632653061, y: 0.59375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50da2b0a74ee2aa80000000000000000
+      internalID: -8456935158842217211
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayWater_Normal_B_013
+      rect:
+        serializedVersion: 2
+        x: 1260
+        y: 496
+        width: 392
+        height: 380
+      alignment: 9
+      pivot: {x: 0.5204081632653061, y: 0.6}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6433ddda064b34de0000000000000000
+      internalID: -1350037135954201786
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayWater_Normal_B_2_012
+      rect:
+        serializedVersion: 2
+        x: 1260
+        y: 96
+        width: 392
+        height: 384
+      alignment: 9
+      pivot: {x: 0.5204081632653061, y: 0.59375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56152d450ba260480000000000000000
+      internalID: -8933405874017119899
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      PlayWater_Normal_B_000: 8022531087123344187
+      PlayWater_Normal_B_2_000: -956524012256259796
+      PlayWater_Normal_B_3_000: -7152246585924480905
+      PlayWater_Normal_B_4_000: 1555012334737397567
+      PlayWater_Normal_B_015: -23111392299272918
+      PlayWater_Normal_B_2_015: -5550264694878220641
+      PlayWater_Normal_B_3_015: 8166273031806749865
+      PlayWater_Normal_B_4_015: -1506929179363567286
+      PlayWater_Normal_A_006: 7864920149953105850
+      PlayWater_Normal_B_2_002: -6497502958042536070
+      PlayWater_Normal_B_2_014: -8295458226820633492
+      PlayWater_Normal_B_3_002: 8074436521189023084
+      PlayWater_Normal_B_3_014: 6072527610537572467
+      PlayWater_Normal_B_4_002: 9077200689635984795
+      PlayWater_Normal_B_4_014: -7754385320462657175
+      PlayWater_Normal_A_013: -4918662974926855165
+      PlayWater_Normal_A_014: -4285835489910199181
+      PlayWater_Normal_B_012: -8456935158842217211
+      PlayWater_Normal_B_013: -1350037135954201786
+      PlayWater_Normal_B_2_012: -8933405874017119899
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

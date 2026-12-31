@@ -10,10 +10,6 @@ public class VpetAction : MonoBehaviour
 
     [Tooltip("桌宠主体动画器，驱动行走、攀爬、进食和结算动画。")]
     [SerializeField] private Animator _animatorVpet;
-    [Tooltip("桌宠手部动画器，与主体同步播放进食动画。")]
-    [SerializeField] private Animator _animatorVpetHand;
-    [Tooltip("被食用物品的动画器，播放进食过程中的物品动画。")]
-    [SerializeField] private Animator _animatorEatenItem;
 
     [Tooltip("炸弹预制体")]
     [SerializeField] private GameObject bombPrefab;
@@ -93,10 +89,7 @@ public class VpetAction : MonoBehaviour
             nextState => stateMachine.SetState(nextState),
             allow => isAllowEat = allow);
         eatState = new VpetState_Eat(
-            this,
             _animatorVpet,
-            _animatorVpetHand,
-            _animatorEatenItem,
             eatenItemSprite,
             health,
             effect,
@@ -255,27 +248,23 @@ public class VpetAction : MonoBehaviour
     {
         environmentSensor.RefreshGround(transform.position, allGroundLayer);
 
-        // 从行走切到坠落
-        if (stateMachine.CurrentState == VpetState.Walking || stateMachine.CurrentState == VpetState.Idle)
+        // 进食、攀爬或结算接管动作时，丢弃上一个状态尚未到期的离地计时。
+        if (environmentSensor.IsGrounded ||
+            (stateMachine.CurrentState != VpetState.Walking && stateMachine.CurrentState != VpetState.Idle))
         {
-            //启用掉落状态监测
-            if (!isAllowFallCheckTimer && !environmentSensor.IsGrounded)
-            {
-                fallConfirmTimer = fallConfirmInterval; //赋予时间
-                isAllowFallCheckTimer = true;           //开始进行监测
-            }
+            isAllowFallCheckTimer = false;
+            return;
         }
-        //若启用了掉落状态监测计时器&&计时完成
-        if (isAllowFallCheckTimer && fallConfirmTimer <= 0)
+
+        if (!isAllowFallCheckTimer)
         {
-            //计时结束时若还处在空中
-            if (!environmentSensor.IsGrounded)
-            {
-                stateMachine.SetState(VpetState.Fall);      //确认转换为飘飞状态
-                isAllowFallCheckTimer = false;      //停止计时器使用
-            }
-            else
-                isAllowFallCheckTimer = false;      //停止计时器使用
+            fallConfirmTimer = fallConfirmInterval;
+            isAllowFallCheckTimer = true;
+        }
+        else if (fallConfirmTimer <= 0)
+        {
+            isAllowFallCheckTimer = false;
+            stateMachine.SetState(VpetState.Fall);
         }
     }
 

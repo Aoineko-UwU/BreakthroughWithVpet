@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 6422875004648391109}
   - component: {fileID: 5201363707086200824}
   - component: {fileID: 1011914106528312}
+  - component: {fileID: 3449120037781935441}
   m_Layer: 5
   m_Name: Text
   m_TagString: Untagged
@@ -60,13 +61,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 0
+  m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u300a\u865a\u62df\u684c\u5ba0\u6a21\u62df\u5668\u300b\u4e8c\u5468\u5e74\u540c\u4eba\u6e38\u620f\n\n\u89d2\u8272\u7f8e\u672f\u4e0e\u52a8\u753b\u6765\u81ea\u865a\u62df\u4e3b\u64ad\u6a21\u62df\u5668\u5236\u4f5c\u7ec4\n\u97f3\u9891\u8d44\u6e90\u7531\u300a\u865a\u62df\u684c\u5ba0\u6a21\u62df\u5668\u300b\u5b98\u65b9\u63d0\u4f9b\n\n\u89d2\u8272\u4e0e\u8bbe\u5b9a\u5f52\u539f\u6743\u5229\u4eba\u6240\u6709\n\u4ec5\u4f9b\u4ea4\u6d41\uff0c\u7981\u6b62\u5546\u7528\n\nB \u7ad9  @\u8475\u732b\u732bneko\n2838116695@qq.com"
+  m_text: "\u300a\u865a\u62df\u684c\u5ba0\u6a21\u62df\u5668\u300b\u4e8c\u5468\u5e74\u540c\u4eba\u6e38\u620f\n\n\u89d2\u8272\u7f8e\u672f\u4e0e\u52a8\u753b\u6765\u81ea\u865a\u62df\u4e3b\u64ad\u6a21\u62df\u5668\u5236\u4f5c\u7ec4\n\u97f3\u9891\u8d44\u6e90\u7531\u300a\u865a\u62df\u684c\u5ba0\u6a21\u62df\u5668\u300b\u5b98\u65b9\u63d0\u4f9b\n<link=\"vpet\"><color=#FFD69D>https://github.com/LorisYounger/VPet</color></link>\n\n\u89d2\u8272\u4e0e\u8bbe\u5b9a\u5f52\u539f\u6743\u5229\u4eba\u6240\u6709\n\u4ec5\u4f9b\u4ea4\u6d41\uff0c\u7981\u6b62\u5546\u7528\n\nB \u7ad9  @\u8475\u732b\u732bneko\n2838116695@qq.com"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 7168a092ddada584d894b9cfa3339da6, type: 2}
   m_sharedMaterial: {fileID: 1972303339661732124, guid: 7168a092ddada584d894b9cfa3339da6, type: 2}
@@ -1097,3 +1098,15 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &3449120037781935441
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 565087806396882630}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c073d2039a3a470cbf59a39c5344d530, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:

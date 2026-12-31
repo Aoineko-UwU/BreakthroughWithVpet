@@ -1,0 +1,725 @@
+fileFormatVersion: 2
+guid: 8084b16e13b4e4cc3fc012fe341f8817
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 1
+    enableMipMap: 1
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 2
+    aniso: 1
+    mipBias: -0.55
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 51.2
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: iPhone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: PlayWater_Happy_C_008
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 1536
+        width: 256
+        height: 504
+      alignment: 9
+      pivot: {x: 0.5, y: 0.49206349206349204}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: deb621763c7c71e90000000000000000
+      internalID: -7054950649190781971
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayWater_Happy_C_002
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 1024
+        width: 388
+        height: 496
+      alignment: 9
+      pivot: {x: 0.5360824742268041, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4230a4f039036efa0000000000000000
+      internalID: -5771872464253877468
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayWater_Happy_C_009
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 1544
+        width: 216
+        height: 496
+      alignment: 9
+      pivot: {x: 0.48148148148148145, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e652949e8eb4e9710000000000000000
+      internalID: 1701881172911007086
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayWater_Happy_C_007
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 540
+        width: 352
+        height: 468
+      alignment: 9
+      pivot: {x: 0.625, y: 0.5299145299145299}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0c800f506bca29d0000000000000000
+      internalID: -2798200603686171635
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayWater_Happy_B_3_003
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 212
+        width: 392
+        height: 312
+      alignment: 9
+      pivot: {x: 0.5204081632653061, y: 0.7435897435897436}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03fe867cc03577c50000000000000000
+      internalID: 6662885488068194096
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayWater_Happy_B_3_004
+      rect:
+        serializedVersion: 2
+        x: 376
+        y: 696
+        width: 392
+        height: 312
+      alignment: 9
+      pivot: {x: 0.5204081632653061, y: 0.7435897435897436}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d5ea2a4cdb0f5930000000000000000
+      internalID: 4134036023714440658
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayWater_Happy_B_4_003
+      rect:
+        serializedVersion: 2
+        x: 412
+        y: 1216
+        width: 392
+        height: 312
+      alignment: 9
+      pivot: {x: 0.5204081632653061, y: 0.7435897435897436}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2764f0b4581eddf30000000000000000
+      internalID: 4602082356848707186
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayWater_Happy_B_4_004
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1728
+        width: 392
+        height: 312
+      alignment: 9
+      pivot: {x: 0.5204081632653061, y: 0.7435897435897436}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6c31bef2ac9730c0000000000000000
+      internalID: -4596032670836638609
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayWater_Happy_B_4_007
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 368
+        width: 392
+        height: 312
+      alignment: 9
+      pivot: {x: 0.5204081632653061, y: 0.7564102564102564}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 532d09fadb6501f90000000000000000
+      internalID: -6984987649357327819
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayWater_Happy_B_4_011
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 40
+        width: 392
+        height: 312
+      alignment: 9
+      pivot: {x: 0.5204081632653061, y: 0.7435897435897436}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12f30d04a22133630000000000000000
+      internalID: 3905485274545667873
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayWater_Happy_B_4_015
+      rect:
+        serializedVersion: 2
+        x: 784
+        y: 888
+        width: 392
+        height: 312
+      alignment: 9
+      pivot: {x: 0.5204081632653061, y: 0.7307692307692307}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3027fbd1b67f0b500000000000000000
+      internalID: 410099605523362307
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayWater_Happy_B_3_000
+      rect:
+        serializedVersion: 2
+        x: 820
+        y: 1404
+        width: 392
+        height: 308
+      alignment: 9
+      pivot: {x: 0.5204081632653061, y: 0.7402597402597403}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b261d8ae4ad1ff20000000000000000
+      internalID: 3454782420544479924
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayWater_Happy_B_3_001
+      rect:
+        serializedVersion: 2
+        x: 920
+        y: 1732
+        width: 392
+        height: 308
+      alignment: 9
+      pivot: {x: 0.5204081632653061, y: 0.7402597402597403}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1eae9852968212a90000000000000000
+      internalID: -7340541485570725151
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayWater_Happy_B_3_002
+      rect:
+        serializedVersion: 2
+        x: 1328
+        y: 1732
+        width: 392
+        height: 308
+      alignment: 9
+      pivot: {x: 0.5204081632653061, y: 0.7402597402597403}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3bf0425cddf8f4520000000000000000
+      internalID: 2688525685221494707
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayWater_Happy_B_3_005
+      rect:
+        serializedVersion: 2
+        x: 1228
+        y: 1408
+        width: 392
+        height: 308
+      alignment: 9
+      pivot: {x: 0.5204081632653061, y: 0.7532467532467533}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5eb8a69178ec26c20000000000000000
+      internalID: 3198345765028793317
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayWater_Happy_B_4_000
+      rect:
+        serializedVersion: 2
+        x: 1636
+        y: 1408
+        width: 392
+        height: 308
+      alignment: 9
+      pivot: {x: 0.5204081632653061, y: 0.7402597402597403}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96369a196157ce740000000000000000
+      internalID: 5182646010990125929
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayWater_Happy_B_4_001
+      rect:
+        serializedVersion: 2
+        x: 1228
+        y: 1084
+        width: 392
+        height: 308
+      alignment: 9
+      pivot: {x: 0.5204081632653061, y: 0.7402597402597403}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67095be2f103d5420000000000000000
+      internalID: 2620303468685267062
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayWater_Happy_B_4_002
+      rect:
+        serializedVersion: 2
+        x: 1636
+        y: 1084
+        width: 392
+        height: 308
+      alignment: 9
+      pivot: {x: 0.5204081632653061, y: 0.7402597402597403}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92d90531cf0d84a90000000000000000
+      internalID: -7329378612471096023
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayWater_Happy_B_4_005
+      rect:
+        serializedVersion: 2
+        x: 1192
+        y: 760
+        width: 392
+        height: 308
+      alignment: 9
+      pivot: {x: 0.5204081632653061, y: 0.7532467532467533}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 788a508a66afc6730000000000000000
+      internalID: 3993842288383338631
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayWater_Happy_B_4_006
+      rect:
+        serializedVersion: 2
+        x: 1600
+        y: 760
+        width: 392
+        height: 308
+      alignment: 9
+      pivot: {x: 0.5204081632653061, y: 0.7532467532467533}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ff9f1527048a1b80000000000000000
+      internalID: -8423274986820624393
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayWater_Happy_B_4_008
+      rect:
+        serializedVersion: 2
+        x: 824
+        y: 436
+        width: 392
+        height: 308
+      alignment: 9
+      pivot: {x: 0.5204081632653061, y: 0.7532467532467533}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d45183dbafb70d330000000000000000
+      internalID: 3733620407936750925
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayWater_Happy_B_4_009
+      rect:
+        serializedVersion: 2
+        x: 824
+        y: 112
+        width: 392
+        height: 308
+      alignment: 9
+      pivot: {x: 0.5204081632653061, y: 0.7532467532467533}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ecc260a7d1ba30e40000000000000000
+      internalID: 5621524902978137294
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayWater_Happy_B_4_010
+      rect:
+        serializedVersion: 2
+        x: 1232
+        y: 436
+        width: 392
+        height: 308
+      alignment: 9
+      pivot: {x: 0.5204081632653061, y: 0.7532467532467533}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07299ba38fc05df20000000000000000
+      internalID: 3446675350098645616
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayWater_Happy_B_4_012
+      rect:
+        serializedVersion: 2
+        x: 1640
+        y: 436
+        width: 392
+        height: 308
+      alignment: 9
+      pivot: {x: 0.5204081632653061, y: 0.7402597402597403}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd77e886263c24560000000000000000
+      internalID: 7296609173722003419
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayWater_Happy_B_4_013
+      rect:
+        serializedVersion: 2
+        x: 1232
+        y: 112
+        width: 392
+        height: 308
+      alignment: 9
+      pivot: {x: 0.5204081632653061, y: 0.7402597402597403}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5bf6ddb75bb2fd80000000000000000
+      internalID: -8218300384476202148
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayWater_Happy_B_4_014
+      rect:
+        serializedVersion: 2
+        x: 1640
+        y: 112
+        width: 392
+        height: 308
+      alignment: 9
+      pivot: {x: 0.5204081632653061, y: 0.7402597402597403}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40a8a4cfd852fc7c0000000000000000
+      internalID: -4048976248229426684
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      PlayWater_Happy_C_008: -7054950649190781971
+      PlayWater_Happy_C_002: -5771872464253877468
+      PlayWater_Happy_C_009: 1701881172911007086
+      PlayWater_Happy_C_007: -2798200603686171635
+      PlayWater_Happy_B_3_003: 6662885488068194096
+      PlayWater_Happy_B_3_004: 4134036023714440658
+      PlayWater_Happy_B_4_003: 4602082356848707186
+      PlayWater_Happy_B_4_004: -4596032670836638609
+      PlayWater_Happy_B_4_007: -6984987649357327819
+      PlayWater_Happy_B_4_011: 3905485274545667873
+      PlayWater_Happy_B_4_015: 410099605523362307
+      PlayWater_Happy_B_3_000: 3454782420544479924
+      PlayWater_Happy_B_3_001: -7340541485570725151
+      PlayWater_Happy_B_3_002: 2688525685221494707
+      PlayWater_Happy_B_3_005: 3198345765028793317
+      PlayWater_Happy_B_4_000: 5182646010990125929
+      PlayWater_Happy_B_4_001: 2620303468685267062
+      PlayWater_Happy_B_4_002: -7329378612471096023
+      PlayWater_Happy_B_4_005: 3993842288383338631
+      PlayWater_Happy_B_4_006: -8423274986820624393
+      PlayWater_Happy_B_4_008: 3733620407936750925
+      PlayWater_Happy_B_4_009: 5621524902978137294
+      PlayWater_Happy_B_4_010: 3446675350098645616
+      PlayWater_Happy_B_4_012: 7296609173722003419
+      PlayWater_Happy_B_4_013: -8218300384476202148
+      PlayWater_Happy_B_4_014: -4048976248229426684
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

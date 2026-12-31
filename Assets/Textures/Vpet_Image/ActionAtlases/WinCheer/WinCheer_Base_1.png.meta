@@ -1,0 +1,637 @@
+fileFormatVersion: 2
+guid: 368346d7bc50cbc87b12a14fbdcc17fd
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 1
+    enableMipMap: 1
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 2
+    aniso: 1
+    mipBias: -0.55
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 51.2
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: iPhone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: WinCheer_Base_tb1_001
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 1560
+        width: 340
+        height: 480
+      alignment: 9
+      pivot: {x: 0.4823529411764706, y: 0.5083333333333333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 890c464b0ef56feb0000000000000000
+      internalID: -4686452943528607592
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WinCheer_Base_tb1_002
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 1072
+        width: 284
+        height: 472
+      alignment: 9
+      pivot: {x: 0.49295774647887325, y: 0.5169491525423728}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2817dfd3961adde0000000000000000
+      internalID: -1307707917426288597
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WinCheer_Base_tb1_003
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 572
+        width: 264
+        height: 484
+      alignment: 9
+      pivot: {x: 0.7272727272727273, y: 0.5041322314049587}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5359f74faae057b0000000000000000
+      internalID: -5237428328084188322
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WinCheer_Base_tb1_3_001
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 80
+        width: 264
+        height: 476
+      alignment: 9
+      pivot: {x: 0.5151515151515151, y: 0.5126050420168067}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d58119b350c3e8cb0000000000000000
+      internalID: -4859880954714318755
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WinCheer_Base_tb1_3_002
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 568
+        width: 236
+        height: 488
+      alignment: 9
+      pivot: {x: 0.4576271186440678, y: 0.5081967213114754}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 570f94b5437be7700000000000000000
+      internalID: 540070440828792949
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WinCheer_Base_tb1_2_000
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 60
+        width: 224
+        height: 492
+      alignment: 9
+      pivot: {x: 0.42857142857142855, y: 0.5040650406504065}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef05095477fc005c0000000000000000
+      internalID: -4251169937062604546
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WinCheer_Base_tb1_3_000
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 60
+        width: 224
+        height: 492
+      alignment: 9
+      pivot: {x: 0.42857142857142855, y: 0.5040650406504065}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b316833155ddbd080000000000000000
+      internalID: -9161485659490721477
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WinCheer_Base_tb1_006
+      rect:
+        serializedVersion: 2
+        x: 364
+        y: 1548
+        width: 224
+        height: 492
+      alignment: 9
+      pivot: {x: 0.42857142857142855, y: 0.5040650406504065}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 425efc019e5310490000000000000000
+      internalID: -7781879405993794268
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WinCheer_Base_tb1_014
+      rect:
+        serializedVersion: 2
+        x: 540
+        y: 1040
+        width: 224
+        height: 492
+      alignment: 9
+      pivot: {x: 0.42857142857142855, y: 0.5040650406504065}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9d7a4daa604bd7b0000000000000000
+      internalID: -5198490517951054437
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WinCheer_Base_tb1_2_008
+      rect:
+        serializedVersion: 2
+        x: 604
+        y: 1548
+        width: 220
+        height: 492
+      alignment: 9
+      pivot: {x: 0.4909090909090909, y: 0.5040650406504065}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0951e13374839dff0000000000000000
+      internalID: -10915645640272496
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WinCheer_Base_tb1_2_001
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 528
+        width: 212
+        height: 496
+      alignment: 9
+      pivot: {x: 0.49056603773584906, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65343dc8da3b9e190000000000000000
+      internalID: -7932611710663048362
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WinCheer_Base_tb1_007
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 16
+        width: 212
+        height: 496
+      alignment: 9
+      pivot: {x: 0.49056603773584906, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d80fba600e9291e0000000000000000
+      internalID: -2192516343947917104
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WinCheer_Base_tb1_005
+      rect:
+        serializedVersion: 2
+        x: 780
+        y: 1048
+        width: 216
+        height: 484
+      alignment: 9
+      pivot: {x: 0.5, y: 0.512396694214876}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f27b4e5af6486710000000000000000
+      internalID: 1686676101588022008
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WinCheer_Base_tb1_2_002
+      rect:
+        serializedVersion: 2
+        x: 996
+        y: 536
+        width: 200
+        height: 496
+      alignment: 9
+      pivot: {x: 0.46, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f55c30c0ae7ecfd20000000000000000
+      internalID: 3313778418247779679
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WinCheer_Base_tb1_2_003
+      rect:
+        serializedVersion: 2
+        x: 996
+        y: 24
+        width: 200
+        height: 496
+      alignment: 9
+      pivot: {x: 0.48, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15a5479f820e4dcb0000000000000000
+      internalID: -4839997232927974831
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WinCheer_Base_tb1_2_005
+      rect:
+        serializedVersion: 2
+        x: 1012
+        y: 1544
+        width: 200
+        height: 496
+      alignment: 9
+      pivot: {x: 0.48, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c85ef9327f2f4d810000000000000000
+      internalID: 1789322095241454988
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WinCheer_Base_tb1_2_013
+      rect:
+        serializedVersion: 2
+        x: 1228
+        y: 1544
+        width: 200
+        height: 496
+      alignment: 9
+      pivot: {x: 0.48, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 471cd8ee9337b0bf0000000000000000
+      internalID: -357065052793224844
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WinCheer_Base_tb1_008
+      rect:
+        serializedVersion: 2
+        x: 1444
+        y: 1544
+        width: 200
+        height: 496
+      alignment: 9
+      pivot: {x: 0.48, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 902b4990f3f5d3230000000000000000
+      internalID: 3620154399824065033
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WinCheer_Base_tb1_009
+      rect:
+        serializedVersion: 2
+        x: 1660
+        y: 1544
+        width: 200
+        height: 496
+      alignment: 9
+      pivot: {x: 0.48, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7248d651424703b40000000000000000
+      internalID: 5417958050053850151
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WinCheer_Base_tb1_011
+      rect:
+        serializedVersion: 2
+        x: 1212
+        y: 1032
+        width: 200
+        height: 496
+      alignment: 9
+      pivot: {x: 0.48, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb98c9a61988f7ca0000000000000000
+      internalID: -6016940419003414084
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WinCheer_Base_tb1_012
+      rect:
+        serializedVersion: 2
+        x: 1428
+        y: 1032
+        width: 200
+        height: 496
+      alignment: 9
+      pivot: {x: 0.48, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bead83189b87fe30000000000000000
+      internalID: 4537248634878406320
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WinCheer_Base_tb1_2_004
+      rect:
+        serializedVersion: 2
+        x: 1644
+        y: 1036
+        width: 196
+        height: 492
+      alignment: 9
+      pivot: {x: 0.5102040816326531, y: 0.5040650406504065}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6aa5a90abe327f70000000000000000
+      internalID: 9183471558908553837
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      WinCheer_Base_tb1_001: -4686452943528607592
+      WinCheer_Base_tb1_002: -1307707917426288597
+      WinCheer_Base_tb1_003: -5237428328084188322
+      WinCheer_Base_tb1_3_001: -4859880954714318755
+      WinCheer_Base_tb1_3_002: 540070440828792949
+      WinCheer_Base_tb1_2_000: -4251169937062604546
+      WinCheer_Base_tb1_3_000: -9161485659490721477
+      WinCheer_Base_tb1_006: -7781879405993794268
+      WinCheer_Base_tb1_014: -5198490517951054437
+      WinCheer_Base_tb1_2_008: -10915645640272496
+      WinCheer_Base_tb1_2_001: -7932611710663048362
+      WinCheer_Base_tb1_007: -2192516343947917104
+      WinCheer_Base_tb1_005: 1686676101588022008
+      WinCheer_Base_tb1_2_002: 3313778418247779679
+      WinCheer_Base_tb1_2_003: -4839997232927974831
+      WinCheer_Base_tb1_2_005: 1789322095241454988
+      WinCheer_Base_tb1_2_013: -357065052793224844
+      WinCheer_Base_tb1_008: 3620154399824065033
+      WinCheer_Base_tb1_009: 5417958050053850151
+      WinCheer_Base_tb1_011: -6016940419003414084
+      WinCheer_Base_tb1_012: 4537248634878406320
+      WinCheer_Base_tb1_2_004: 9183471558908553837
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

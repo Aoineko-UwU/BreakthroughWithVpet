@@ -1,0 +1,637 @@
+fileFormatVersion: 2
+guid: e7826f67ea328756acaee767cd1901d6
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 1
+    enableMipMap: 1
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 2
+    aniso: 1
+    mipBias: -0.55
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 51.2
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: iPhone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Gift_Ill_back_014
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 1668
+        width: 508
+        height: 372
+      alignment: 9
+      pivot: {x: 0.5039370078740157, y: 0.6881720430107527}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4b5a07efe50c7df0000000000000000
+      internalID: -181263357070124214
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gift_Ill_back_011
+      rect:
+        serializedVersion: 2
+        x: 532
+        y: 1696
+        width: 480
+        height: 344
+      alignment: 9
+      pivot: {x: 0.475, y: 0.6627906976744186}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f59da5fda0cb99c30000000000000000
+      internalID: 4366728068595374431
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gift_Ill_back_012
+      rect:
+        serializedVersion: 2
+        x: 1028
+        y: 1696
+        width: 480
+        height: 344
+      alignment: 9
+      pivot: {x: 0.475, y: 0.6627906976744186}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b6b37045ccf138d0000000000000000
+      internalID: -2868233563538213196
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gift_Ill_back_013
+      rect:
+        serializedVersion: 2
+        x: 1524
+        y: 1696
+        width: 480
+        height: 344
+      alignment: 9
+      pivot: {x: 0.475, y: 0.6627906976744186}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f566281efce0a3210000000000000000
+      internalID: 1313378527336359519
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gift_Ill_back_015
+      rect:
+        serializedVersion: 2
+        x: 532
+        y: 1336
+        width: 480
+        height: 344
+      alignment: 9
+      pivot: {x: 0.475, y: 0.6627906976744186}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2aa614cf6d1c9d540000000000000000
+      internalID: 5033267187662547618
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gift_Ill_back_016
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 1308
+        width: 480
+        height: 344
+      alignment: 9
+      pivot: {x: 0.475, y: 0.6627906976744186}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ec2dd7e6979504e0000000000000000
+      internalID: -2016038583787508508
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gift_Ill_back_002
+      rect:
+        serializedVersion: 2
+        x: 1028
+        y: 1340
+        width: 476
+        height: 340
+      alignment: 9
+      pivot: {x: 0.47058823529411764, y: 0.6705882352941176}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40e0166c82dc7c830000000000000000
+      internalID: 4091464361500020228
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gift_Ill_back_003
+      rect:
+        serializedVersion: 2
+        x: 1520
+        y: 1340
+        width: 476
+        height: 340
+      alignment: 9
+      pivot: {x: 0.47058823529411764, y: 0.6705882352941176}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4bf452ddfa686940000000000000000
+      internalID: 5289595400734702413
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gift_Ill_back_004
+      rect:
+        serializedVersion: 2
+        x: 1028
+        y: 984
+        width: 476
+        height: 340
+      alignment: 9
+      pivot: {x: 0.47058823529411764, y: 0.6705882352941176}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a08f2d6c7ab4f4b0000000000000000
+      internalID: -5407492208994582360
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gift_Ill_back_005
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 980
+        width: 476
+        height: 340
+      alignment: 9
+      pivot: {x: 0.47058823529411764, y: 0.6705882352941176}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3aecd171d47907e00000000000000000
+      internalID: 1040497871278689955
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gift_Ill_back_006
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 952
+        width: 476
+        height: 340
+      alignment: 9
+      pivot: {x: 0.47058823529411764, y: 0.6705882352941176}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92f4bf98d1769ce20000000000000000
+      internalID: 3371339172630187817
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gift_Ill_back_007
+      rect:
+        serializedVersion: 2
+        x: 1520
+        y: 984
+        width: 476
+        height: 340
+      alignment: 9
+      pivot: {x: 0.47058823529411764, y: 0.6705882352941176}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e163ba6b3de911c0000000000000000
+      internalID: -4532330710522699289
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gift_Ill_back_008
+      rect:
+        serializedVersion: 2
+        x: 996
+        y: 628
+        width: 476
+        height: 340
+      alignment: 9
+      pivot: {x: 0.47058823529411764, y: 0.6705882352941176}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13c35d83e833c9450000000000000000
+      internalID: 6096804681484680241
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gift_Ill_back_009
+      rect:
+        serializedVersion: 2
+        x: 500
+        y: 624
+        width: 476
+        height: 340
+      alignment: 9
+      pivot: {x: 0.47058823529411764, y: 0.6705882352941176}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ecbe73bc427a83c0000000000000000
+      internalID: -4356544015773025050
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gift_Ill_back_010
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 600
+        width: 476
+        height: 336
+      alignment: 9
+      pivot: {x: 0.47058823529411764, y: 0.6785714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9637c482668597a20000000000000000
+      internalID: 3060574617560970089
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gift_Ill_back_001
+      rect:
+        serializedVersion: 2
+        x: 1488
+        y: 660
+        width: 484
+        height: 308
+      alignment: 9
+      pivot: {x: 0.4793388429752066, y: 0.7662337662337663}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1cccba3a0e91c0390000000000000000
+      internalID: -7850871597804303167
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gift_Ill_back_000
+      rect:
+        serializedVersion: 2
+        x: 1488
+        y: 408
+        width: 492
+        height: 236
+      alignment: 9
+      pivot: {x: 0.4878048780487805, y: 0.9830508474576272}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 985eebe461e3566f0000000000000000
+      internalID: -692078702200167031
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gift_Ill_back_021
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 156
+        width: 492
+        height: 236
+      alignment: 9
+      pivot: {x: 0.4878048780487805, y: 0.9830508474576272}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85ab8860dd6df6ff0000000000000000
+      internalID: -40577626837304744
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gift_Ill_front_004
+      rect:
+        serializedVersion: 2
+        x: 516
+        y: 132
+        width: 292
+        height: 260
+      alignment: 9
+      pivot: {x: 0.8767123287671232, y: 0.9846153846153847}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3bb2d03c81ae44140000000000000000
+      internalID: 4703141302954175411
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gift_Ill_front_001
+      rect:
+        serializedVersion: 2
+        x: 824
+        y: 136
+        width: 252
+        height: 256
+      alignment: 9
+      pivot: {x: 0.9047619047619048, y: 0.890625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf7fba27061964c90000000000000000
+      internalID: -7185896311996286981
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gift_Ill_front_002
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 444
+        width: 128
+        height: 140
+      alignment: 9
+      pivot: {x: 0.625, y: 0.9714285714285714}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d454169242852a2f0000000000000000
+      internalID: -963110457967557299
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Gift_Ill_front_003
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 432
+        width: 116
+        height: 152
+      alignment: 9
+      pivot: {x: 0.6896551724137931, y: 0.9736842105263158}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5399113c7633a7760000000000000000
+      internalID: 7456328653812635957
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      Gift_Ill_back_014: -181263357070124214
+      Gift_Ill_back_011: 4366728068595374431
+      Gift_Ill_back_012: -2868233563538213196
+      Gift_Ill_back_013: 1313378527336359519
+      Gift_Ill_back_015: 5033267187662547618
+      Gift_Ill_back_016: -2016038583787508508
+      Gift_Ill_back_002: 4091464361500020228
+      Gift_Ill_back_003: 5289595400734702413
+      Gift_Ill_back_004: -5407492208994582360
+      Gift_Ill_back_005: 1040497871278689955
+      Gift_Ill_back_006: 3371339172630187817
+      Gift_Ill_back_007: -4532330710522699289
+      Gift_Ill_back_008: 6096804681484680241
+      Gift_Ill_back_009: -4356544015773025050
+      Gift_Ill_back_010: 3060574617560970089
+      Gift_Ill_back_001: -7850871597804303167
+      Gift_Ill_back_000: -692078702200167031
+      Gift_Ill_back_021: -40577626837304744
+      Gift_Ill_front_004: 4703141302954175411
+      Gift_Ill_front_001: -7185896311996286981
+      Gift_Ill_front_002: -963110457967557299
+      Gift_Ill_front_003: 7456328653812635957
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

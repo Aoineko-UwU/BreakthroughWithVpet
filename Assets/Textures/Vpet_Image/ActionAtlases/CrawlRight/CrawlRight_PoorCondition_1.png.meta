@@ -1,0 +1,439 @@
+fileFormatVersion: 2
+guid: af4b0ca109fdce8f15550919af4e3a1b
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 1
+    enableMipMap: 1
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 2
+    aniso: 1
+    mipBias: -0.55
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 51.2
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: iPhone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: CrawlRight_PoorCondition_C_004
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 1568
+        width: 280
+        height: 472
+      alignment: 9
+      pivot: {x: 0.5714285714285714, y: 0.5254237288135594}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26c0cb296c5a0f2d0000000000000000
+      internalID: -3246913059050222494
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrawlRight_PoorCondition_B_000
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 1772
+        width: 464
+        height: 268
+      alignment: 9
+      pivot: {x: 0.49137931034482757, y: 0.9402985074626866}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d3d9964abe4d8010000000000000000
+      internalID: 1192696038278419410
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrawlRight_PoorCondition_A_001
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 1440
+        width: 388
+        height: 316
+      alignment: 9
+      pivot: {x: 0.36082474226804123, y: 0.7848101265822784}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 251770546d5fbfe10000000000000000
+      internalID: 2232648340922134866
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrawlRight_PoorCondition_C_002
+      rect:
+        serializedVersion: 2
+        x: 708
+        y: 1336
+        width: 288
+        height: 420
+      alignment: 9
+      pivot: {x: 0.5416666666666666, y: 0.5904761904761905}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1fa2218403757a4c0000000000000000
+      internalID: -4276353456285799695
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrawlRight_PoorCondition_A_000
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 1012
+        width: 284
+        height: 412
+      alignment: 9
+      pivot: {x: 0.38028169014084506, y: 0.6019417475728155}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d4d6a43280c81300000000000000000
+      internalID: 223139847016469712
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrawlRight_PoorCondition_B_003
+      rect:
+        serializedVersion: 2
+        x: 308
+        y: 1064
+        width: 440
+        height: 256
+      alignment: 9
+      pivot: {x: 0.4727272727272727, y: 0.96875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f6ea9889d8d64770000000000000000
+      internalID: 8594795367694526200
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrawlRight_PoorCondition_C_005
+      rect:
+        serializedVersion: 2
+        x: 764
+        y: 836
+        width: 232
+        height: 484
+      alignment: 9
+      pivot: {x: 0.5344827586206896, y: 0.5041322314049587}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34ee6644bbaf53c20000000000000000
+      internalID: 3185727993647918659
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrawlRight_PoorCondition_B_004
+      rect:
+        serializedVersion: 2
+        x: 308
+        y: 796
+        width: 428
+        height: 252
+      alignment: 9
+      pivot: {x: 0.5046728971962616, y: 0.9841269841269841}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b96fae3f8e7e2f0d0000000000000000
+      internalID: -3390392581745871205
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrawlRight_PoorCondition_B_001
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 516
+        width: 396
+        height: 264
+      alignment: 9
+      pivot: {x: 0.48484848484848486, y: 0.9393939393939394}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06b6e226af344ecb0000000000000000
+      internalID: -4835665357220975776
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrawlRight_PoorCondition_B_002
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 516
+        width: 396
+        height: 264
+      alignment: 9
+      pivot: {x: 0.47474747474747475, y: 0.9393939393939394}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2257cc2cd70af58f0000000000000000
+      internalID: -549544167516375774
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrawlRight_PoorCondition_C_003
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 136
+        width: 280
+        height: 364
+      alignment: 9
+      pivot: {x: 0.42857142857142855, y: 0.6703296703296703}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d1d0d0978ac4db80000000000000000
+      internalID: -8370843123775909415
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrawlRight_PoorCondition_A_002
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 188
+        width: 324
+        height: 312
+      alignment: 9
+      pivot: {x: 0.41975308641975306, y: 0.7948717948717948}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df7365bd9b2a92f20000000000000000
+      internalID: 3398426312960260093
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrawlRight_PoorCondition_C_001
+      rect:
+        serializedVersion: 2
+        x: 644
+        y: 232
+        width: 316
+        height: 268
+      alignment: 9
+      pivot: {x: 0.4177215189873418, y: 0.9253731343283582}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b66b02126172fcb30000000000000000
+      internalID: 4309706344415409771
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      CrawlRight_PoorCondition_C_004: -3246913059050222494
+      CrawlRight_PoorCondition_B_000: 1192696038278419410
+      CrawlRight_PoorCondition_A_001: 2232648340922134866
+      CrawlRight_PoorCondition_C_002: -4276353456285799695
+      CrawlRight_PoorCondition_A_000: 223139847016469712
+      CrawlRight_PoorCondition_B_003: 8594795367694526200
+      CrawlRight_PoorCondition_C_005: 3185727993647918659
+      CrawlRight_PoorCondition_B_004: -3390392581745871205
+      CrawlRight_PoorCondition_B_001: -4835665357220975776
+      CrawlRight_PoorCondition_B_002: -549544167516375774
+      CrawlRight_PoorCondition_C_003: -8370843123775909415
+      CrawlRight_PoorCondition_A_002: 3398426312960260093
+      CrawlRight_PoorCondition_C_001: 4309706344415409771
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

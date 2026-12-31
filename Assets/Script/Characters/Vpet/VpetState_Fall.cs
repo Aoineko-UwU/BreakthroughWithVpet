@@ -131,7 +131,10 @@ public sealed class VpetState_Fall : VpetStateBase
     {
         IsFalling = false;
         if (animator != null)
+        {
+            animator.ResetTrigger("FallStart");
             animator.SetBool("isFalling", false);
+        }
         rigMotion?.StopFloating();
         AudioManager.Instance.StopSound("fall");
     }

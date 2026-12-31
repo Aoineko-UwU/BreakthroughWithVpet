@@ -15,17 +15,20 @@ MonoBehaviour:
   frames:
   - {fileID: 631871576985418383, guid: aaa2a3312f8f3db40b5f7b806c402ed7, type: 3}
   - {fileID: -1000610044812080444, guid: aaa2a3312f8f3db40b5f7b806c402ed7, type: 3}
+  - {fileID: 631871576985418383, guid: aaa2a3312f8f3db40b5f7b806c402ed7, type: 3}
   - {fileID: -3309613009950666887, guid: aaa2a3312f8f3db40b5f7b806c402ed7, type: 3}
-  - {fileID: -1568626166571195494, guid: aaa2a3312f8f3db40b5f7b806c402ed7, type: 3}
-  - {fileID: -3829362083885233624, guid: aaa2a3312f8f3db40b5f7b806c402ed7, type: 3}
-  - {fileID: -6057356710812471999, guid: aaa2a3312f8f3db40b5f7b806c402ed7, type: 3}
-  - {fileID: -5475169562885421509, guid: aaa2a3312f8f3db40b5f7b806c402ed7, type: 3}
+  - {fileID: 631871576985418383, guid: aaa2a3312f8f3db40b5f7b806c402ed7, type: 3}
+  - {fileID: -1000610044812080444, guid: aaa2a3312f8f3db40b5f7b806c402ed7, type: 3}
+  - {fileID: 631871576985418383, guid: aaa2a3312f8f3db40b5f7b806c402ed7, type: 3}
+  - {fileID: 631871576985418383, guid: aaa2a3312f8f3db40b5f7b806c402ed7, type: 3}
   times:
   - 0
-  - 0.16666667
-  - 0.33333334
-  - 0.48333332
-  - 0.6666667
-  - 0.8333333
-  - 1
+  - 0.11296296
+  - 0.22592592
+  - 0.33888888
+  - 0.45185184
+  - 0.5648148
+  - 0.67777777
+  - 0.9037037
   duration: 1.0166667
+  meal: []

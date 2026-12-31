@@ -1,0 +1,681 @@
+fileFormatVersion: 2
+guid: 5adcac860bc4b3e79f897139e64dcdb7
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 1
+    enableMipMap: 1
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 2
+    aniso: 1
+    mipBias: -0.55
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 51.2
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: iPhone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Sleep_Base_A_003
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 1788
+        width: 496
+        height: 252
+      alignment: 9
+      pivot: {x: 0.4838709677419355, y: 0.9841269841269841}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8777a4a59ec314970000000000000000
+      internalID: 8737331725015349112
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sleep_Base_B_000
+      rect:
+        serializedVersion: 2
+        x: 520
+        y: 1788
+        width: 488
+        height: 252
+      alignment: 9
+      pivot: {x: 0.48360655737704916, y: 0.9682539682539683}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00353da6c07487ac0000000000000000
+      internalID: -3857254962185415936
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sleep_Base_B_001
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1788
+        width: 488
+        height: 252
+      alignment: 9
+      pivot: {x: 0.48360655737704916, y: 0.9682539682539683}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4f2e46dff1457030000000000000000
+      internalID: 3491769653163601742
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sleep_Base_B_004
+      rect:
+        serializedVersion: 2
+        x: 1528
+        y: 1788
+        width: 488
+        height: 252
+      alignment: 9
+      pivot: {x: 0.48360655737704916, y: 0.9682539682539683}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 974da11dfd324b170000000000000000
+      internalID: 8193213066286650489
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sleep_Base_B_005
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 1520
+        width: 488
+        height: 252
+      alignment: 9
+      pivot: {x: 0.48360655737704916, y: 0.9682539682539683}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24ba258e98b0622f0000000000000000
+      internalID: -998097580479829182
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sleep_Base_B_002
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1516
+        width: 484
+        height: 256
+      alignment: 9
+      pivot: {x: 0.4793388429752066, y: 0.953125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e04941e38a98593c0000000000000000
+      internalID: -4353422109094669298
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sleep_Base_B_003
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 1252
+        width: 484
+        height: 252
+      alignment: 9
+      pivot: {x: 0.4793388429752066, y: 0.9682539682539683}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42db66aa5c5c2cac0000000000000000
+      internalID: -3836286479808152284
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sleep_Base_A_002
+      rect:
+        serializedVersion: 2
+        x: 1012
+        y: 1408
+        width: 448
+        height: 364
+      alignment: 9
+      pivot: {x: 0.5, y: 0.7032967032967034}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f17284b4c07660150000000000000000
+      internalID: 5838467269432715039
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sleep_Base_C_001
+      rect:
+        serializedVersion: 2
+        x: 508
+        y: 1144
+        width: 448
+        height: 356
+      alignment: 9
+      pivot: {x: 0.5267857142857143, y: 0.6966292134831461}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cced146a69b89a10000000000000000
+      internalID: 1916485508043500741
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sleep_Base_C_000
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 840
+        width: 388
+        height: 396
+      alignment: 9
+      pivot: {x: 0.4948453608247423, y: 0.6262626262626263}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f94018e2a50c209d0000000000000000
+      internalID: -2809471723965971297
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sleep_Base_C_003
+      rect:
+        serializedVersion: 2
+        x: 1476
+        y: 1420
+        width: 344
+        height: 352
+      alignment: 9
+      pivot: {x: 0.5116279069767442, y: 0.7045454545454546}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98e756a8e4613af70000000000000000
+      internalID: 9197219390605852297
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sleep_Base_C_002
+      rect:
+        serializedVersion: 2
+        x: 1476
+        y: 1060
+        width: 336
+        height: 344
+      alignment: 9
+      pivot: {x: 0.34523809523809523, y: 0.7209302325581395}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 391c3656160c91520000000000000000
+      internalID: 2673379378366497171
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sleep_Base_A_000
+      rect:
+        serializedVersion: 2
+        x: 972
+        y: 988
+        width: 332
+        height: 404
+      alignment: 9
+      pivot: {x: 0.5542168674698795, y: 0.6138613861386139}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efc8275362f541770000000000000000
+      internalID: 8580587807757733118
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sleep_Base_yawning_006
+      rect:
+        serializedVersion: 2
+        x: 412
+        y: 648
+        width: 304
+        height: 480
+      alignment: 9
+      pivot: {x: 0.4342105263157895, y: 0.5166666666666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c9911ceca71e7f80000000000000000
+      internalID: -8107016247757923900
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sleep_Base_C_004
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 376
+        width: 292
+        height: 448
+      alignment: 9
+      pivot: {x: 0.5753424657534246, y: 0.5535714285714286}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b548cac311d2a030000000000000000
+      internalID: 3504593342984373687
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sleep_Base_yawning_005
+      rect:
+        serializedVersion: 2
+        x: 316
+        y: 156
+        width: 292
+        height: 476
+      alignment: 9
+      pivot: {x: 0.410958904109589, y: 0.5210084033613446}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fddcbc35f32743790000000000000000
+      internalID: -7551285058879107617
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sleep_Base_C_005
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 216
+        width: 280
+        height: 416
+      alignment: 9
+      pivot: {x: 0.5428571428571428, y: 0.5961538461538461}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe6270c75b6dfdfd0000000000000000
+      internalID: -2314895608486877457
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sleep_Base_yawning_007
+      rect:
+        serializedVersion: 2
+        x: 1320
+        y: 560
+        width: 280
+        height: 484
+      alignment: 9
+      pivot: {x: 0.45714285714285713, y: 0.512396694214876}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 077e367a90db11a20000000000000000
+      internalID: 3031411873357752176
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sleep_Base_A_001
+      rect:
+        serializedVersion: 2
+        x: 732
+        y: 676
+        width: 252
+        height: 296
+      alignment: 9
+      pivot: {x: 0.5873015873015873, y: 0.8378378378378378}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2d5665e31f5cfc40000000000000000
+      internalID: 5547413380071316781
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sleep_Base_yawning_014
+      rect:
+        serializedVersion: 2
+        x: 920
+        y: 64
+        width: 236
+        height: 480
+      alignment: 9
+      pivot: {x: 0.5084745762711864, y: 0.5166666666666667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22572fef4a22fb7a0000000000000000
+      internalID: -6359326056776567518
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sleep_Base_yawning_015
+      rect:
+        serializedVersion: 2
+        x: 1172
+        y: 56
+        width: 232
+        height: 488
+      alignment: 9
+      pivot: {x: 0.46551724137931033, y: 0.5081967213114754}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5764c4b39f12f6710000000000000000
+      internalID: 1688605739612653173
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sleep_Base_C_006
+      rect:
+        serializedVersion: 2
+        x: 1420
+        y: 52
+        width: 224
+        height: 492
+      alignment: 9
+      pivot: {x: 0.5178571428571429, y: 0.5040650406504065}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe17cf77779d62e90000000000000000
+      internalID: -7050709059464564241
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sleep_Base_yawning_001
+      rect:
+        serializedVersion: 2
+        x: 1660
+        y: 552
+        width: 224
+        height: 492
+      alignment: 9
+      pivot: {x: 0.5178571428571429, y: 0.5040650406504065}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 642222271ca06a7f0000000000000000
+      internalID: -601781674247577018
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sleep_Base_yawning_004
+      rect:
+        serializedVersion: 2
+        x: 1660
+        y: 52
+        width: 220
+        height: 484
+      alignment: 9
+      pivot: {x: 0.5272727272727272, y: 0.512396694214876}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a5396ace2c616bf0000000000000000
+      internalID: -332865949228517975
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      Sleep_Base_A_003: 8737331725015349112
+      Sleep_Base_B_000: -3857254962185415936
+      Sleep_Base_B_001: 3491769653163601742
+      Sleep_Base_B_004: 8193213066286650489
+      Sleep_Base_B_005: -998097580479829182
+      Sleep_Base_B_002: -4353422109094669298
+      Sleep_Base_B_003: -3836286479808152284
+      Sleep_Base_A_002: 5838467269432715039
+      Sleep_Base_C_001: 1916485508043500741
+      Sleep_Base_C_000: -2809471723965971297
+      Sleep_Base_C_003: 9197219390605852297
+      Sleep_Base_C_002: 2673379378366497171
+      Sleep_Base_A_000: 8580587807757733118
+      Sleep_Base_yawning_006: -8107016247757923900
+      Sleep_Base_C_004: 3504593342984373687
+      Sleep_Base_yawning_005: -7551285058879107617
+      Sleep_Base_C_005: -2314895608486877457
+      Sleep_Base_yawning_007: 3031411873357752176
+      Sleep_Base_A_001: 5547413380071316781
+      Sleep_Base_yawning_014: -6359326056776567518
+      Sleep_Base_yawning_015: 1688605739612653173
+      Sleep_Base_C_006: -7050709059464564241
+      Sleep_Base_yawning_001: -601781674247577018
+      Sleep_Base_yawning_004: -332865949228517975
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

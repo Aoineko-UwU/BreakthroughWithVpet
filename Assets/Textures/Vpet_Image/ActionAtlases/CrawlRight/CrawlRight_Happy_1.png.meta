@@ -1,0 +1,505 @@
+fileFormatVersion: 2
+guid: ade056103d06e728b978577e8ce4def2
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 1
+    enableMipMap: 1
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 2
+    aniso: 1
+    mipBias: -0.55
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 51.2
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: iPhone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: CrawlRight_Happy_C_008
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 1568
+        width: 280
+        height: 472
+      alignment: 9
+      pivot: {x: 0.5714285714285714, y: 0.5254237288135594}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8da555b910d53e490000000000000000
+      internalID: -7718223074900485416
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrawlRight_Happy_B_000
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 1772
+        width: 464
+        height: 268
+      alignment: 9
+      pivot: {x: 0.5086206896551724, y: 0.9402985074626866}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efa29031f3b4c2430000000000000000
+      internalID: 3759462523221912318
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrawlRight_Happy_A_001
+      rect:
+        serializedVersion: 2
+        x: 784
+        y: 1724
+        width: 388
+        height: 316
+      alignment: 9
+      pivot: {x: 0.36082474226804123, y: 0.7848101265822784}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b85a44adf5a62290000000000000000
+      internalID: -7915456786255423305
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrawlRight_Happy_C_006
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 1336
+        width: 288
+        height: 420
+      alignment: 9
+      pivot: {x: 0.5416666666666666, y: 0.5904761904761905}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c579d3d43b18e1e10000000000000000
+      internalID: 2170314677534168924
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrawlRight_Happy_A_000
+      rect:
+        serializedVersion: 2
+        x: 1188
+        y: 1628
+        width: 284
+        height: 412
+      alignment: 9
+      pivot: {x: 0.38028169014084506, y: 0.6019417475728155}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5dbfa7503e72e6050000000000000000
+      internalID: 5795613626475412437
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrawlRight_Happy_C_009
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 1068
+        width: 232
+        height: 484
+      alignment: 9
+      pivot: {x: 0.5344827586206896, y: 0.5041322314049587}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d1aa0a569a9c1a20000000000000000
+      internalID: 3034470219487289812
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrawlRight_Happy_B_003
+      rect:
+        serializedVersion: 2
+        x: 1488
+        y: 1784
+        width: 436
+        height: 256
+      alignment: 9
+      pivot: {x: 0.4954128440366973, y: 0.96875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f2fcb82ce7b4b1f0000000000000000
+      internalID: -1029996189837364487
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrawlRight_Happy_B_005
+      rect:
+        serializedVersion: 2
+        x: 1488
+        y: 1512
+        width: 436
+        height: 256
+      alignment: 9
+      pivot: {x: 0.4954128440366973, y: 0.96875}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9c1fa520abd08830000000000000000
+      internalID: 4071495544016411807
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrawlRight_Happy_B_004
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 1456
+        width: 428
+        height: 252
+      alignment: 9
+      pivot: {x: 0.5327102803738317, y: 0.9841269841269841}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48296bb82cdbad540000000000000000
+      internalID: 5033544176805253764
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrawlRight_Happy_B_001
+      rect:
+        serializedVersion: 2
+        x: 1052
+        y: 1348
+        width: 396
+        height: 264
+      alignment: 9
+      pivot: {x: 0.5050505050505051, y: 0.9393939393939394}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59e2d2b5641db9f30000000000000000
+      internalID: 4583487145887215253
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrawlRight_Happy_B_002
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 1176
+        width: 396
+        height: 264
+      alignment: 9
+      pivot: {x: 0.5050505050505051, y: 0.9393939393939394}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c13243edec5bdc300000000000000000
+      internalID: 274075052435317532
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrawlRight_Happy_B_006
+      rect:
+        serializedVersion: 2
+        x: 1464
+        y: 1232
+        width: 396
+        height: 264
+      alignment: 9
+      pivot: {x: 0.5050505050505051, y: 0.9393939393939394}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1988837540089590000000000000000
+      internalID: -7667378067307198179
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrawlRight_Happy_B_007
+      rect:
+        serializedVersion: 2
+        x: 1020
+        y: 1068
+        width: 396
+        height: 264
+      alignment: 9
+      pivot: {x: 0.5050505050505051, y: 0.9393939393939394}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b7e7ee2bc335a0d0000000000000000
+      internalID: -3412264194904954959
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrawlRight_Happy_C_007
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 956
+        width: 280
+        height: 364
+      alignment: 9
+      pivot: {x: 0.42857142857142855, y: 0.6703296703296703}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ae5cc70395cb00d0000000000000000
+      internalID: -3455451053795025239
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrawlRight_Happy_A_002
+      rect:
+        serializedVersion: 2
+        x: 552
+        y: 848
+        width: 324
+        height: 312
+      alignment: 9
+      pivot: {x: 0.41975308641975306, y: 0.7948717948717948}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f28c9d70d47f6b480000000000000000
+      internalID: -8883641304725469137
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CrawlRight_Happy_C_005
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 672
+        width: 316
+        height: 268
+      alignment: 9
+      pivot: {x: 0.4177215189873418, y: 0.9253731343283582}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92558ca43999a01f0000000000000000
+      internalID: -1077880302907927255
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      CrawlRight_Happy_C_008: -7718223074900485416
+      CrawlRight_Happy_B_000: 3759462523221912318
+      CrawlRight_Happy_A_001: -7915456786255423305
+      CrawlRight_Happy_C_006: 2170314677534168924
+      CrawlRight_Happy_A_000: 5795613626475412437
+      CrawlRight_Happy_C_009: 3034470219487289812
+      CrawlRight_Happy_B_003: -1029996189837364487
+      CrawlRight_Happy_B_005: 4071495544016411807
+      CrawlRight_Happy_B_004: 5033544176805253764
+      CrawlRight_Happy_B_001: 4583487145887215253
+      CrawlRight_Happy_B_002: 274075052435317532
+      CrawlRight_Happy_B_006: -7667378067307198179
+      CrawlRight_Happy_B_007: -3412264194904954959
+      CrawlRight_Happy_C_007: -3455451053795025239
+      CrawlRight_Happy_A_002: -8883641304725469137
+      CrawlRight_Happy_C_005: -1077880302907927255
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

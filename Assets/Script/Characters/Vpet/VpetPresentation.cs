@@ -26,6 +26,8 @@ public sealed class VpetPresentation : MonoBehaviour
     [SerializeField] private Sprite _bad;
     [Tooltip("受击变色的桌宠渲染器")]
     [SerializeField] private SpriteRenderer vpetSpriteRenderer;
+    [Tooltip("进食前景手部，受击时跟随身体变色")]
+    [SerializeField] private SpriteRenderer handRenderer;
     [Tooltip("伤害和治疗数字预制体")]
     [SerializeField] private GameObject figureTextPrefab;
     [Tooltip("强化普通攻击生效时的一拳图标")]
@@ -42,6 +44,14 @@ public sealed class VpetPresentation : MonoBehaviour
     #endregion
 
     #region 事件订阅与表现
+
+    /// <summary>身体和前景手部共用受击色，物品保留原色。</summary>
+    /// <param name="color">角色叠加色。</param>
+    private void SetTint(Color color)
+    {
+        if (vpetSpriteRenderer) vpetSpriteRenderer.color = color;
+        if (handRenderer) handRenderer.color = color;
+    }
 
     /// <summary>重新启用时按当前数值重建界面，首次初始化由生命系统通知</summary>
     private void OnEnable()
@@ -64,7 +74,7 @@ public sealed class VpetPresentation : MonoBehaviour
         health.Effects.OnStatChanged -= ShowStatus;
         if (flash != null) StopCoroutine(flash);
         flash = null;
-        if (vpetSpriteRenderer) vpetSpriteRenderer.color = rest;
+        SetTint(rest);
     }
 
     /// <summary>仅在一拳增益发生变化时更新其图标</summary>
@@ -110,9 +120,9 @@ public sealed class VpetPresentation : MonoBehaviour
     /// <returns>控制受击闪烁时长的迭代器</returns>
     private IEnumerator Flash()
     {
-        vpetSpriteRenderer.color = new Color(1, .5f, .5f);
+        SetTint(new Color(1, .5f, .5f));
         yield return new WaitForSeconds(.3f);
-        vpetSpriteRenderer.color = rest;
+        SetTint(rest);
         flash = null;
     }
 

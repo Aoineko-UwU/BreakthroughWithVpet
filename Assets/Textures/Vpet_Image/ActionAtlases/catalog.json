@@ -1,0 +1,1532 @@
+{
+  "version": 1,
+  "canvas": 512,
+  "pixelsPerUnit": 51.2,
+  "variants": [
+    {
+      "action": "CrawlRight",
+      "mood": "Happy",
+      "source": "MOVE/crawl.right",
+      "pages": [
+        {
+          "file": "CrawlRight/CrawlRight_Happy_1.png",
+          "width": 2048,
+          "height": 2048,
+          "count": 16
+        }
+      ],
+      "tracks": [
+        {
+          "part": "A",
+          "folder": "A_Happy",
+          "durationMs": 375,
+          "frames": [
+            {"file":"哈皮爬起向右_000_125.png","index":0,"ms":125,"facing":"right","page":0,"sprite":"CrawlRight_Happy_A_000"},
+            {"file":"哈皮爬起向右_001_125.png","index":1,"ms":125,"facing":"right","page":0,"sprite":"CrawlRight_Happy_A_001"},
+            {"file":"哈皮爬起向右_002_125.png","index":2,"ms":125,"facing":"right","page":0,"sprite":"CrawlRight_Happy_A_002"}
+          ]
+        },
+        {
+          "part": "B",
+          "folder": "B_Happy",
+          "durationMs": 1750,
+          "frames": [
+            {"file":"哈皮向右爬行_000_250.png","index":0,"ms":250,"facing":"right","page":0,"sprite":"CrawlRight_Happy_B_000"},
+            {"file":"哈皮向右爬行_001_125.png","index":1,"ms":125,"facing":"right","page":0,"sprite":"CrawlRight_Happy_B_001"},
+            {"file":"哈皮向右爬行_002_125.png","index":2,"ms":125,"facing":"right","page":0,"sprite":"CrawlRight_Happy_B_002"},
+            {"file":"哈皮向右爬行_003_250.png","index":3,"ms":250,"facing":"right","page":0,"sprite":"CrawlRight_Happy_B_003"},
+            {"file":"哈皮向右爬行_004_250.png","index":4,"ms":250,"facing":"right","page":0,"sprite":"CrawlRight_Happy_B_004"},
+            {"file":"哈皮向右爬行_005_250.png","index":5,"ms":250,"facing":"right","page":0,"sprite":"CrawlRight_Happy_B_005"},
+            {"file":"哈皮向右爬行_006_125.png","index":6,"ms":125,"facing":"right","page":0,"sprite":"CrawlRight_Happy_B_006"},
+            {"file":"哈皮向右爬行_007_125.png","index":7,"ms":125,"facing":"right","page":0,"sprite":"CrawlRight_Happy_B_007"},
+            {"file":"哈皮向右爬行_008_250.png","index":8,"ms":250,"facing":"right","page":0,"sprite":"CrawlRight_Happy_B_000"}
+          ]
+        },
+        {
+          "part": "C",
+          "folder": "C_Happy",
+          "durationMs": 750,
+          "frames": [
+            {"file":"哈皮爬起向右_004_125.png","index":4,"ms":125,"facing":"right","page":0,"sprite":"CrawlRight_Happy_A_002"},
+            {"file":"哈皮爬起向右_005_125.png","index":5,"ms":125,"facing":"right","page":0,"sprite":"CrawlRight_Happy_C_005"},
+            {"file":"哈皮爬起向右_006_125.png","index":6,"ms":125,"facing":"right","page":0,"sprite":"CrawlRight_Happy_C_006"},
+            {"file":"哈皮爬起向右_007_125.png","index":7,"ms":125,"facing":"right","page":0,"sprite":"CrawlRight_Happy_C_007"},
+            {"file":"哈皮爬起向右_008_125.png","index":8,"ms":125,"facing":"right","page":0,"sprite":"CrawlRight_Happy_C_008"},
+            {"file":"哈皮爬起向右_009_125.png","index":9,"ms":125,"facing":"right","page":0,"sprite":"CrawlRight_Happy_C_009"}
+          ]
+        }
+      ]
+    },
+    {
+      "action": "CrawlRight",
+      "mood": "Normal",
+      "source": "MOVE/crawl.right",
+      "pages": [
+        {
+          "file": "CrawlRight/CrawlRight_Normal_1.png",
+          "width": 1024,
+          "height": 2048,
+          "count": 13
+        }
+      ],
+      "tracks": [
+        {
+          "part": "A",
+          "folder": "A_Nomal",
+          "durationMs": 375,
+          "frames": [
+            {"file":"爬行趴地向右_000_125.png","index":0,"ms":125,"facing":"right","page":0,"sprite":"CrawlRight_Normal_A_000"},
+            {"file":"爬行趴地向右_001_125.png","index":1,"ms":125,"facing":"right","page":0,"sprite":"CrawlRight_Normal_A_001"},
+            {"file":"爬行趴地向右_002_125.png","index":2,"ms":125,"facing":"right","page":0,"sprite":"CrawlRight_Normal_A_002"}
+          ]
+        },
+        {
+          "part": "B",
+          "folder": "B_Nomal",
+          "durationMs": 1750,
+          "frames": [
+            {"file":"向右爬行_000_250.png","index":0,"ms":250,"facing":"right","page":0,"sprite":"CrawlRight_Normal_B_000"},
+            {"file":"向右爬行_001_125.png","index":1,"ms":125,"facing":"right","page":0,"sprite":"CrawlRight_Normal_B_001"},
+            {"file":"向右爬行_002_125.png","index":2,"ms":125,"facing":"right","page":0,"sprite":"CrawlRight_Normal_B_002"},
+            {"file":"向右爬行_003_250.png","index":3,"ms":250,"facing":"right","page":0,"sprite":"CrawlRight_Normal_B_003"},
+            {"file":"向右爬行_004_250.png","index":4,"ms":250,"facing":"right","page":0,"sprite":"CrawlRight_Normal_B_004"},
+            {"file":"向右爬行_005_250.png","index":5,"ms":250,"facing":"right","page":0,"sprite":"CrawlRight_Normal_B_003"},
+            {"file":"向右爬行_006_125.png","index":6,"ms":125,"facing":"right","page":0,"sprite":"CrawlRight_Normal_B_002"},
+            {"file":"向右爬行_007_125.png","index":7,"ms":125,"facing":"right","page":0,"sprite":"CrawlRight_Normal_B_001"},
+            {"file":"向右爬行_008_250.png","index":8,"ms":250,"facing":"right","page":0,"sprite":"CrawlRight_Normal_B_000"}
+          ]
+        },
+        {
+          "part": "C",
+          "folder": "C_Nomal",
+          "durationMs": 750,
+          "frames": [
+            {"file":"爬行爬起向右_000_125.png","index":0,"ms":125,"facing":"right","page":0,"sprite":"CrawlRight_Normal_A_002"},
+            {"file":"爬行爬起向右_001_125.png","index":1,"ms":125,"facing":"right","page":0,"sprite":"CrawlRight_Normal_C_001"},
+            {"file":"爬行爬起向右_002_125.png","index":2,"ms":125,"facing":"right","page":0,"sprite":"CrawlRight_Normal_C_002"},
+            {"file":"爬行爬起向右_003_125.png","index":3,"ms":125,"facing":"right","page":0,"sprite":"CrawlRight_Normal_C_003"},
+            {"file":"爬行爬起向右_004_125.png","index":4,"ms":125,"facing":"right","page":0,"sprite":"CrawlRight_Normal_C_004"},
+            {"file":"爬行爬起向右_005_125.png","index":5,"ms":125,"facing":"right","page":0,"sprite":"CrawlRight_Normal_C_005"}
+          ]
+        }
+      ]
+    },
+    {
+      "action": "CrawlRight",
+      "mood": "PoorCondition",
+      "source": "MOVE/crawl.right",
+      "pages": [
+        {
+          "file": "CrawlRight/CrawlRight_PoorCondition_1.png",
+          "width": 1024,
+          "height": 2048,
+          "count": 13
+        }
+      ],
+      "tracks": [
+        {
+          "part": "A",
+          "folder": "A_PoorCondition",
+          "durationMs": 500,
+          "frames": [
+            {"file":"_000_125.png","index":0,"ms":125,"page":0,"sprite":"CrawlRight_PoorCondition_A_000"},
+            {"file":"_001_125.png","index":1,"ms":125,"page":0,"sprite":"CrawlRight_PoorCondition_A_001"},
+            {"file":"_002_250.png","index":2,"ms":250,"page":0,"sprite":"CrawlRight_PoorCondition_A_002"}
+          ]
+        },
+        {
+          "part": "B",
+          "folder": "B_PoorCondition",
+          "durationMs": 1750,
+          "frames": [
+            {"file":"_000_250.png","index":0,"ms":250,"page":0,"sprite":"CrawlRight_PoorCondition_B_000"},
+            {"file":"_001_125.png","index":1,"ms":125,"page":0,"sprite":"CrawlRight_PoorCondition_B_001"},
+            {"file":"_002_125.png","index":2,"ms":125,"page":0,"sprite":"CrawlRight_PoorCondition_B_002"},
+            {"file":"_003_250.png","index":3,"ms":250,"page":0,"sprite":"CrawlRight_PoorCondition_B_003"},
+            {"file":"_004_250.png","index":4,"ms":250,"page":0,"sprite":"CrawlRight_PoorCondition_B_004"},
+            {"file":"_005_250.png","index":5,"ms":250,"page":0,"sprite":"CrawlRight_PoorCondition_B_003"},
+            {"file":"_006_125.png","index":6,"ms":125,"page":0,"sprite":"CrawlRight_PoorCondition_B_002"},
+            {"file":"_007_125.png","index":7,"ms":125,"page":0,"sprite":"CrawlRight_PoorCondition_B_001"},
+            {"file":"_008_250.png","index":8,"ms":250,"page":0,"sprite":"CrawlRight_PoorCondition_B_000"}
+          ]
+        },
+        {
+          "part": "C",
+          "folder": "C_PoorCondition",
+          "durationMs": 750,
+          "frames": [
+            {"file":"_000_125.png","index":0,"ms":125,"page":0,"sprite":"CrawlRight_PoorCondition_A_002"},
+            {"file":"_001_125.png","index":1,"ms":125,"page":0,"sprite":"CrawlRight_PoorCondition_C_001"},
+            {"file":"_002_125.png","index":2,"ms":125,"page":0,"sprite":"CrawlRight_PoorCondition_C_002"},
+            {"file":"_003_125.png","index":3,"ms":125,"page":0,"sprite":"CrawlRight_PoorCondition_C_003"},
+            {"file":"_004_125.png","index":4,"ms":125,"page":0,"sprite":"CrawlRight_PoorCondition_C_004"},
+            {"file":"_005_125.png","index":5,"ms":125,"page":0,"sprite":"CrawlRight_PoorCondition_C_005"}
+          ]
+        }
+      ]
+    },
+    {
+      "action": "PlayWater",
+      "mood": "Happy",
+      "source": "WORK/PlayWater",
+      "pages": [
+        {
+          "file": "PlayWater/PlayWater_Happy_1.png",
+          "width": 2048,
+          "height": 2048,
+          "count": 24
+        },
+        {
+          "file": "PlayWater/PlayWater_Happy_2.png",
+          "width": 2048,
+          "height": 2048,
+          "count": 30
+        },
+        {
+          "file": "PlayWater/PlayWater_Happy_3.png",
+          "width": 2048,
+          "height": 2048,
+          "count": 26
+        }
+      ],
+      "tracks": [
+        {
+          "part": "A",
+          "folder": "Happy/A",
+          "durationMs": 2250,
+          "frames": [
+            {"file":"SHUIA_000_125.png","index":0,"ms":125,"page":0,"sprite":"PlayWater_Happy_A_000"},
+            {"file":"SHUIA_001_125.png","index":1,"ms":125,"page":0,"sprite":"PlayWater_Happy_A_001"},
+            {"file":"SHUIA_002_125.png","index":2,"ms":125,"page":0,"sprite":"PlayWater_Happy_A_002"},
+            {"file":"SHUIA_003_125.png","index":3,"ms":125,"page":0,"sprite":"PlayWater_Happy_A_003"},
+            {"file":"SHUIA_004_125.png","index":4,"ms":125,"page":0,"sprite":"PlayWater_Happy_A_004"},
+            {"file":"SHUIA_005_125.png","index":5,"ms":125,"page":0,"sprite":"PlayWater_Happy_A_005"},
+            {"file":"SHUIA_006_125.png","index":6,"ms":125,"page":0,"sprite":"PlayWater_Happy_A_006"},
+            {"file":"SHUIA_007_125.png","index":7,"ms":125,"page":0,"sprite":"PlayWater_Happy_A_007"},
+            {"file":"SHUIA_008_125.png","index":8,"ms":125,"page":0,"sprite":"PlayWater_Happy_A_008"},
+            {"file":"SHUIA_009_125.png","index":9,"ms":125,"page":0,"sprite":"PlayWater_Happy_A_009"},
+            {"file":"SHUIA_010_125.png","index":10,"ms":125,"page":0,"sprite":"PlayWater_Happy_A_010"},
+            {"file":"SHUIA_011_125.png","index":11,"ms":125,"page":0,"sprite":"PlayWater_Happy_A_011"},
+            {"file":"SHUIA_012_125.png","index":12,"ms":125,"page":0,"sprite":"PlayWater_Happy_A_012"},
+            {"file":"SHUIA_013_125.png","index":13,"ms":125,"page":0,"sprite":"PlayWater_Happy_A_013"},
+            {"file":"SHUIA_014_125.png","index":14,"ms":125,"page":0,"sprite":"PlayWater_Happy_A_014"},
+            {"file":"SHUIA_015_125.png","index":15,"ms":125,"page":0,"sprite":"PlayWater_Happy_A_015"},
+            {"file":"SHUIA_016_125.png","index":16,"ms":125,"page":0,"sprite":"PlayWater_Happy_A_016"},
+            {"file":"SHUIA_017_125.png","index":17,"ms":125,"page":0,"sprite":"PlayWater_Happy_A_017"}
+          ]
+        },
+        {
+          "part": "B",
+          "folder": "Happy/B",
+          "durationMs": 2000,
+          "frames": [
+            {"file":"SHUIB_000_125.png","index":0,"ms":125,"page":1,"sprite":"PlayWater_Happy_B_000"},
+            {"file":"SHUIB_001_125.png","index":1,"ms":125,"page":1,"sprite":"PlayWater_Happy_B_001"},
+            {"file":"SHUIB_002_125.png","index":2,"ms":125,"page":1,"sprite":"PlayWater_Happy_B_002"},
+            {"file":"SHUIB_003_125.png","index":3,"ms":125,"page":1,"sprite":"PlayWater_Happy_B_003"},
+            {"file":"SHUIB_004_125.png","index":4,"ms":125,"page":1,"sprite":"PlayWater_Happy_B_004"},
+            {"file":"SHUIB_005_125.png","index":5,"ms":125,"page":1,"sprite":"PlayWater_Happy_B_005"},
+            {"file":"SHUIB_006_125.png","index":6,"ms":125,"page":1,"sprite":"PlayWater_Happy_B_006"},
+            {"file":"SHUIB_007_125.png","index":7,"ms":125,"page":1,"sprite":"PlayWater_Happy_B_007"},
+            {"file":"SHUIB_008_125.png","index":8,"ms":125,"page":1,"sprite":"PlayWater_Happy_B_008"},
+            {"file":"SHUIB_009_125.png","index":9,"ms":125,"page":1,"sprite":"PlayWater_Happy_B_009"},
+            {"file":"SHUIB_010_125.png","index":10,"ms":125,"page":1,"sprite":"PlayWater_Happy_B_010"},
+            {"file":"SHUIB_011_125.png","index":11,"ms":125,"page":1,"sprite":"PlayWater_Happy_B_011"},
+            {"file":"SHUIB_012_125.png","index":12,"ms":125,"page":1,"sprite":"PlayWater_Happy_B_012"},
+            {"file":"SHUIB_013_125.png","index":13,"ms":125,"page":1,"sprite":"PlayWater_Happy_B_013"},
+            {"file":"SHUIB_014_125.png","index":14,"ms":125,"page":1,"sprite":"PlayWater_Happy_B_014"},
+            {"file":"SHUIB_015_125.png","index":15,"ms":125,"page":1,"sprite":"PlayWater_Happy_B_000"}
+          ]
+        },
+        {
+          "part": "B_2",
+          "folder": "Happy/B_2",
+          "durationMs": 2000,
+          "frames": [
+            {"file":"SHUIB_000_125.png","index":0,"ms":125,"page":1,"sprite":"PlayWater_Happy_B_2_000"},
+            {"file":"SHUIB_001_125.png","index":1,"ms":125,"page":1,"sprite":"PlayWater_Happy_B_2_001"},
+            {"file":"SHUIB_002_125.png","index":2,"ms":125,"page":1,"sprite":"PlayWater_Happy_B_2_002"},
+            {"file":"SHUIB_003_125.png","index":3,"ms":125,"page":1,"sprite":"PlayWater_Happy_B_2_003"},
+            {"file":"SHUIB_004_125.png","index":4,"ms":125,"page":1,"sprite":"PlayWater_Happy_B_2_004"},
+            {"file":"SHUIB_005_125.png","index":5,"ms":125,"page":1,"sprite":"PlayWater_Happy_B_2_005"},
+            {"file":"SHUIB_006_125.png","index":6,"ms":125,"page":1,"sprite":"PlayWater_Happy_B_2_006"},
+            {"file":"SHUIB_007_125.png","index":7,"ms":125,"page":1,"sprite":"PlayWater_Happy_B_2_007"},
+            {"file":"SHUIB_008_125.png","index":8,"ms":125,"page":1,"sprite":"PlayWater_Happy_B_2_008"},
+            {"file":"SHUIB_009_125.png","index":9,"ms":125,"page":1,"sprite":"PlayWater_Happy_B_2_009"},
+            {"file":"SHUIB_010_125.png","index":10,"ms":125,"page":1,"sprite":"PlayWater_Happy_B_2_010"},
+            {"file":"SHUIB_011_125.png","index":11,"ms":125,"page":1,"sprite":"PlayWater_Happy_B_2_011"},
+            {"file":"SHUIB_012_125.png","index":12,"ms":125,"page":1,"sprite":"PlayWater_Happy_B_2_012"},
+            {"file":"SHUIB_013_125.png","index":13,"ms":125,"page":1,"sprite":"PlayWater_Happy_B_2_013"},
+            {"file":"SHUIB_014_125.png","index":14,"ms":125,"page":1,"sprite":"PlayWater_Happy_B_2_014"},
+            {"file":"SHUIB_015_125.png","index":15,"ms":125,"page":1,"sprite":"PlayWater_Happy_B_2_000"}
+          ]
+        },
+        {
+          "part": "B_3",
+          "folder": "Happy/B_3",
+          "durationMs": 2000,
+          "frames": [
+            {"file":"SHUIB_000_125.png","index":0,"ms":125,"page":2,"sprite":"PlayWater_Happy_B_3_000"},
+            {"file":"SHUIB_001_125.png","index":1,"ms":125,"page":2,"sprite":"PlayWater_Happy_B_3_001"},
+            {"file":"SHUIB_002_125.png","index":2,"ms":125,"page":2,"sprite":"PlayWater_Happy_B_3_002"},
+            {"file":"SHUIB_003_125.png","index":3,"ms":125,"page":2,"sprite":"PlayWater_Happy_B_3_003"},
+            {"file":"SHUIB_004_125.png","index":4,"ms":125,"page":2,"sprite":"PlayWater_Happy_B_3_004"},
+            {"file":"SHUIB_005_125.png","index":5,"ms":125,"page":2,"sprite":"PlayWater_Happy_B_3_005"},
+            {"file":"SHUIB_006_125.png","index":6,"ms":125,"page":1,"sprite":"PlayWater_Happy_B_2_006"},
+            {"file":"SHUIB_007_125.png","index":7,"ms":125,"page":1,"sprite":"PlayWater_Happy_B_2_007"},
+            {"file":"SHUIB_008_125.png","index":8,"ms":125,"page":1,"sprite":"PlayWater_Happy_B_2_008"},
+            {"file":"SHUIB_009_125.png","index":9,"ms":125,"page":1,"sprite":"PlayWater_Happy_B_2_009"},
+            {"file":"SHUIB_010_125.png","index":10,"ms":125,"page":1,"sprite":"PlayWater_Happy_B_2_010"},
+            {"file":"SHUIB_011_125.png","index":11,"ms":125,"page":1,"sprite":"PlayWater_Happy_B_2_011"},
+            {"file":"SHUIB_012_125.png","index":12,"ms":125,"page":1,"sprite":"PlayWater_Happy_B_2_012"},
+            {"file":"SHUIB_013_125.png","index":13,"ms":125,"page":1,"sprite":"PlayWater_Happy_B_2_013"},
+            {"file":"SHUIB_014_125.png","index":14,"ms":125,"page":1,"sprite":"PlayWater_Happy_B_2_014"},
+            {"file":"SHUIB_015_125.png","index":15,"ms":125,"page":1,"sprite":"PlayWater_Happy_B_2_000"}
+          ]
+        },
+        {
+          "part": "B_4",
+          "folder": "Happy/B4",
+          "durationMs": 2000,
+          "frames": [
+            {"file":"shuib_000_125.png","index":0,"ms":125,"page":2,"sprite":"PlayWater_Happy_B_4_000"},
+            {"file":"shuib_001_125.png","index":1,"ms":125,"page":2,"sprite":"PlayWater_Happy_B_4_001"},
+            {"file":"shuib_002_125.png","index":2,"ms":125,"page":2,"sprite":"PlayWater_Happy_B_4_002"},
+            {"file":"shuib_003_125.png","index":3,"ms":125,"page":2,"sprite":"PlayWater_Happy_B_4_003"},
+            {"file":"shuib_004_125.png","index":4,"ms":125,"page":2,"sprite":"PlayWater_Happy_B_4_004"},
+            {"file":"shuib_005_125.png","index":5,"ms":125,"page":2,"sprite":"PlayWater_Happy_B_4_005"},
+            {"file":"shuib_006_125.png","index":6,"ms":125,"page":2,"sprite":"PlayWater_Happy_B_4_006"},
+            {"file":"shuib_007_125.png","index":7,"ms":125,"page":2,"sprite":"PlayWater_Happy_B_4_007"},
+            {"file":"shuib_008_125.png","index":8,"ms":125,"page":2,"sprite":"PlayWater_Happy_B_4_008"},
+            {"file":"shuib_009_125.png","index":9,"ms":125,"page":2,"sprite":"PlayWater_Happy_B_4_009"},
+            {"file":"shuib_010_125.png","index":10,"ms":125,"page":2,"sprite":"PlayWater_Happy_B_4_010"},
+            {"file":"shuib_011_125.png","index":11,"ms":125,"page":2,"sprite":"PlayWater_Happy_B_4_011"},
+            {"file":"shuib_012_125.png","index":12,"ms":125,"page":2,"sprite":"PlayWater_Happy_B_4_012"},
+            {"file":"shuib_013_125.png","index":13,"ms":125,"page":2,"sprite":"PlayWater_Happy_B_4_013"},
+            {"file":"shuib_014_125.png","index":14,"ms":125,"page":2,"sprite":"PlayWater_Happy_B_4_014"},
+            {"file":"shuib_015_125.png","index":15,"ms":125,"page":2,"sprite":"PlayWater_Happy_B_4_015"}
+          ]
+        },
+        {
+          "part": "C",
+          "folder": "Happy/C",
+          "durationMs": 1250,
+          "frames": [
+            {"file":"SHUIC_000_125.png","index":0,"ms":125,"page":0,"sprite":"PlayWater_Happy_C_000"},
+            {"file":"SHUIC_001_125.png","index":1,"ms":125,"page":0,"sprite":"PlayWater_Happy_C_001"},
+            {"file":"SHUIC_002_125.png","index":2,"ms":125,"page":2,"sprite":"PlayWater_Happy_C_002"},
+            {"file":"SHUIC_003_125.png","index":3,"ms":125,"page":0,"sprite":"PlayWater_Happy_C_003"},
+            {"file":"SHUIC_004_125.png","index":4,"ms":125,"page":0,"sprite":"PlayWater_Happy_C_004"},
+            {"file":"SHUIC_005_125.png","index":5,"ms":125,"page":0,"sprite":"PlayWater_Happy_C_005"},
+            {"file":"SHUIC_006_125.png","index":6,"ms":125,"page":0,"sprite":"PlayWater_Happy_C_006"},
+            {"file":"SHUIC_007_125.png","index":7,"ms":125,"page":2,"sprite":"PlayWater_Happy_C_007"},
+            {"file":"SHUIC_008_125.png","index":8,"ms":125,"page":2,"sprite":"PlayWater_Happy_C_008"},
+            {"file":"SHUIC_009_125.png","index":9,"ms":125,"page":2,"sprite":"PlayWater_Happy_C_009"}
+          ]
+        }
+      ]
+    },
+    {
+      "action": "PlayWater",
+      "mood": "Normal",
+      "source": "WORK/PlayWater",
+      "pages": [
+        {
+          "file": "PlayWater/PlayWater_Normal_1.png",
+          "width": 2048,
+          "height": 2048,
+          "count": 21
+        },
+        {
+          "file": "PlayWater/PlayWater_Normal_2.png",
+          "width": 2048,
+          "height": 2048,
+          "count": 24
+        },
+        {
+          "file": "PlayWater/PlayWater_Normal_3.png",
+          "width": 2048,
+          "height": 2048,
+          "count": 22
+        },
+        {
+          "file": "PlayWater/PlayWater_Normal_4.png",
+          "width": 2048,
+          "height": 2048,
+          "count": 20
+        },
+        {
+          "file": "PlayWater/PlayWater_Normal_5.png",
+          "width": 512,
+          "height": 2048,
+          "count": 5
+        }
+      ],
+      "tracks": [
+        {
+          "part": "A",
+          "folder": "Nomal/A",
+          "durationMs": 2250,
+          "frames": [
+            {"file":"SHUIA_000_125.png","index":0,"ms":125,"page":0,"sprite":"PlayWater_Normal_A_000"},
+            {"file":"SHUIA_001_125.png","index":1,"ms":125,"page":1,"sprite":"PlayWater_Normal_A_001"},
+            {"file":"SHUIA_002_125.png","index":2,"ms":125,"page":0,"sprite":"PlayWater_Normal_A_002"},
+            {"file":"SHUIA_003_125.png","index":3,"ms":125,"page":0,"sprite":"PlayWater_Normal_A_003"},
+            {"file":"SHUIA_004_125.png","index":4,"ms":125,"page":1,"sprite":"PlayWater_Normal_A_004"},
+            {"file":"SHUIA_005_125.png","index":5,"ms":125,"page":1,"sprite":"PlayWater_Normal_A_005"},
+            {"file":"SHUIA_006_125.png","index":6,"ms":125,"page":3,"sprite":"PlayWater_Normal_A_006"},
+            {"file":"SHUIA_007_125.png","index":7,"ms":125,"page":0,"sprite":"PlayWater_Normal_A_007"},
+            {"file":"SHUIA_008_125.png","index":8,"ms":125,"page":0,"sprite":"PlayWater_Normal_A_008"},
+            {"file":"SHUIA_009_125.png","index":9,"ms":125,"page":0,"sprite":"PlayWater_Normal_A_009"},
+            {"file":"SHUIA_010_125.png","index":10,"ms":125,"page":1,"sprite":"PlayWater_Normal_A_010"},
+            {"file":"SHUIA_011_125.png","index":11,"ms":125,"page":0,"sprite":"PlayWater_Normal_A_011"},
+            {"file":"SHUIA_012_125.png","index":12,"ms":125,"page":2,"sprite":"PlayWater_Normal_A_012"},
+            {"file":"SHUIA_013_125.png","index":13,"ms":125,"page":3,"sprite":"PlayWater_Normal_A_013"},
+            {"file":"SHUIA_014_125.png","index":14,"ms":125,"page":3,"sprite":"PlayWater_Normal_A_014"},
+            {"file":"SHUIA_015_125.png","index":15,"ms":125,"page":2,"sprite":"PlayWater_Normal_A_015"},
+            {"file":"SHUIA_016_125.png","index":16,"ms":125,"page":2,"sprite":"PlayWater_Normal_A_016"},
+            {"file":"SHUIA_017_125.png","index":17,"ms":125,"page":1,"sprite":"PlayWater_Normal_A_017"}
+          ]
+        },
+        {
+          "part": "B",
+          "folder": "Nomal/B",
+          "durationMs": 2000,
+          "frames": [
+            {"file":"SHUIB_000_125.png","index":0,"ms":125,"page":3,"sprite":"PlayWater_Normal_B_000"},
+            {"file":"SHUIB_001_125.png","index":1,"ms":125,"page":0,"sprite":"PlayWater_Normal_B_001"},
+            {"file":"SHUIB_002_125.png","index":2,"ms":125,"page":2,"sprite":"PlayWater_Normal_B_002"},
+            {"file":"SHUIB_003_125.png","index":3,"ms":125,"page":1,"sprite":"PlayWater_Normal_B_003"},
+            {"file":"SHUIB_004_125.png","index":4,"ms":125,"page":1,"sprite":"PlayWater_Normal_B_004"},
+            {"file":"SHUIB_005_125.png","index":5,"ms":125,"page":1,"sprite":"PlayWater_Normal_B_005"},
+            {"file":"SHUIB_006_125.png","index":6,"ms":125,"page":1,"sprite":"PlayWater_Normal_B_006"},
+            {"file":"SHUIB_007_125.png","index":7,"ms":125,"page":0,"sprite":"PlayWater_Normal_B_007"},
+            {"file":"SHUIB_008_125.png","index":8,"ms":125,"page":1,"sprite":"PlayWater_Normal_B_008"},
+            {"file":"SHUIB_009_125.png","index":9,"ms":125,"page":1,"sprite":"PlayWater_Normal_B_009"},
+            {"file":"SHUIB_010_125.png","index":10,"ms":125,"page":1,"sprite":"PlayWater_Normal_B_010"},
+            {"file":"SHUIB_011_125.png","index":11,"ms":125,"page":2,"sprite":"PlayWater_Normal_B_011"},
+            {"file":"SHUIB_012_125.png","index":12,"ms":125,"page":3,"sprite":"PlayWater_Normal_B_012"},
+            {"file":"SHUIB_013_125.png","index":13,"ms":125,"page":3,"sprite":"PlayWater_Normal_B_013"},
+            {"file":"SHUIB_014_125.png","index":14,"ms":125,"page":2,"sprite":"PlayWater_Normal_B_014"},
+            {"file":"SHUIB_015_125.png","index":15,"ms":125,"page":3,"sprite":"PlayWater_Normal_B_015"}
+          ]
+        },
+        {
+          "part": "B_2",
+          "folder": "Nomal/B_2",
+          "durationMs": 2000,
+          "frames": [
+            {"file":"SHUI2_000_125.png","index":0,"ms":125,"page":3,"sprite":"PlayWater_Normal_B_2_000"},
+            {"file":"SHUI2_001_125.png","index":1,"ms":125,"page":0,"sprite":"PlayWater_Normal_B_2_001"},
+            {"file":"SHUI2_002_125.png","index":2,"ms":125,"page":3,"sprite":"PlayWater_Normal_B_2_002"},
+            {"file":"SHUI2_003_125.png","index":3,"ms":125,"page":1,"sprite":"PlayWater_Normal_B_2_003"},
+            {"file":"SHUI2_004_125.png","index":4,"ms":125,"page":1,"sprite":"PlayWater_Normal_B_2_004"},
+            {"file":"SHUI2_005_125.png","index":5,"ms":125,"page":1,"sprite":"PlayWater_Normal_B_2_005"},
+            {"file":"SHUI2_006_125.png","index":6,"ms":125,"page":1,"sprite":"PlayWater_Normal_B_2_006"},
+            {"file":"SHUI2_007_125.png","index":7,"ms":125,"page":0,"sprite":"PlayWater_Normal_B_2_007"},
+            {"file":"SHUI2_008_125.png","index":8,"ms":125,"page":1,"sprite":"PlayWater_Normal_B_2_008"},
+            {"file":"SHUI2_009_125.png","index":9,"ms":125,"page":1,"sprite":"PlayWater_Normal_B_2_009"},
+            {"file":"SHUI2_010_125.png","index":10,"ms":125,"page":1,"sprite":"PlayWater_Normal_B_2_010"},
+            {"file":"SHUI2_011_125.png","index":11,"ms":125,"page":2,"sprite":"PlayWater_Normal_B_2_011"},
+            {"file":"SHUI2_012_125.png","index":12,"ms":125,"page":3,"sprite":"PlayWater_Normal_B_2_012"},
+            {"file":"SHUI2_013_125.png","index":13,"ms":125,"page":4,"sprite":"PlayWater_Normal_B_2_013"},
+            {"file":"SHUI2_014_125.png","index":14,"ms":125,"page":3,"sprite":"PlayWater_Normal_B_2_014"},
+            {"file":"SHUI2_015_125.png","index":15,"ms":125,"page":3,"sprite":"PlayWater_Normal_B_2_015"}
+          ]
+        },
+        {
+          "part": "B_3",
+          "folder": "Nomal/B_3",
+          "durationMs": 2000,
+          "frames": [
+            {"file":"SHUIB_000_125.png","index":0,"ms":125,"page":3,"sprite":"PlayWater_Normal_B_3_000"},
+            {"file":"SHUIB_001_125.png","index":1,"ms":125,"page":0,"sprite":"PlayWater_Normal_B_3_001"},
+            {"file":"SHUIB_002_125.png","index":2,"ms":125,"page":3,"sprite":"PlayWater_Normal_B_3_002"},
+            {"file":"SHUIB_003_125.png","index":3,"ms":125,"page":1,"sprite":"PlayWater_Normal_B_3_003"},
+            {"file":"SHUIB_004_125.png","index":4,"ms":125,"page":1,"sprite":"PlayWater_Normal_B_3_004"},
+            {"file":"SHUIB_005_125.png","index":5,"ms":125,"page":1,"sprite":"PlayWater_Normal_B_3_005"},
+            {"file":"SHUIB_006_125.png","index":6,"ms":125,"page":1,"sprite":"PlayWater_Normal_B_3_006"},
+            {"file":"SHUIB_007_125.png","index":7,"ms":125,"page":0,"sprite":"PlayWater_Normal_B_3_007"},
+            {"file":"SHUIB_008_125.png","index":8,"ms":125,"page":2,"sprite":"PlayWater_Normal_B_3_008"},
+            {"file":"SHUIB_009_125.png","index":9,"ms":125,"page":2,"sprite":"PlayWater_Normal_B_3_009"},
+            {"file":"SHUIB_010_125.png","index":10,"ms":125,"page":2,"sprite":"PlayWater_Normal_B_3_010"},
+            {"file":"SHUIB_011_125.png","index":11,"ms":125,"page":2,"sprite":"PlayWater_Normal_B_3_011"},
+            {"file":"SHUIB_012_125.png","index":12,"ms":125,"page":4,"sprite":"PlayWater_Normal_B_3_012"},
+            {"file":"SHUIB_013_125.png","index":13,"ms":125,"page":4,"sprite":"PlayWater_Normal_B_3_013"},
+            {"file":"SHUIB_014_125.png","index":14,"ms":125,"page":3,"sprite":"PlayWater_Normal_B_3_014"},
+            {"file":"SHUIB_015_125.png","index":15,"ms":125,"page":3,"sprite":"PlayWater_Normal_B_3_015"}
+          ]
+        },
+        {
+          "part": "B_4",
+          "folder": "Nomal/B4",
+          "durationMs": 2000,
+          "frames": [
+            {"file":"SHUIB_000_125.png","index":0,"ms":125,"page":3,"sprite":"PlayWater_Normal_B_4_000"},
+            {"file":"SHUIB_001_125.png","index":1,"ms":125,"page":0,"sprite":"PlayWater_Normal_B_4_001"},
+            {"file":"SHUIB_002_125.png","index":2,"ms":125,"page":3,"sprite":"PlayWater_Normal_B_4_002"},
+            {"file":"SHUIB_003_125.png","index":3,"ms":125,"page":2,"sprite":"PlayWater_Normal_B_4_003"},
+            {"file":"SHUIB_004_125.png","index":4,"ms":125,"page":2,"sprite":"PlayWater_Normal_B_4_004"},
+            {"file":"SHUIB_005_125.png","index":5,"ms":125,"page":2,"sprite":"PlayWater_Normal_B_4_005"},
+            {"file":"SHUIB_006_125.png","index":6,"ms":125,"page":2,"sprite":"PlayWater_Normal_B_4_006"},
+            {"file":"SHUIB_007_125.png","index":7,"ms":125,"page":1,"sprite":"PlayWater_Normal_B_4_007"},
+            {"file":"SHUIB_008_125.png","index":8,"ms":125,"page":2,"sprite":"PlayWater_Normal_B_4_008"},
+            {"file":"SHUIB_009_125.png","index":9,"ms":125,"page":2,"sprite":"PlayWater_Normal_B_4_009"},
+            {"file":"SHUIB_010_125.png","index":10,"ms":125,"page":2,"sprite":"PlayWater_Normal_B_4_010"},
+            {"file":"SHUIB_011_125.png","index":11,"ms":125,"page":2,"sprite":"PlayWater_Normal_B_4_011"},
+            {"file":"SHUIB_012_125.png","index":12,"ms":125,"page":4,"sprite":"PlayWater_Normal_B_4_012"},
+            {"file":"SHUIB_013_125.png","index":13,"ms":125,"page":4,"sprite":"PlayWater_Normal_B_4_013"},
+            {"file":"SHUIB_014_125.png","index":14,"ms":125,"page":3,"sprite":"PlayWater_Normal_B_4_014"},
+            {"file":"SHUIB_015_125.png","index":15,"ms":125,"page":3,"sprite":"PlayWater_Normal_B_4_015"}
+          ]
+        },
+        {
+          "part": "C",
+          "folder": "Nomal/C",
+          "durationMs": 1250,
+          "frames": [
+            {"file":"SHUIC_000_125.png","index":0,"ms":125,"page":2,"sprite":"PlayWater_Normal_C_000"},
+            {"file":"SHUIC_001_125.png","index":1,"ms":125,"page":0,"sprite":"PlayWater_Normal_C_001"},
+            {"file":"SHUIC_002_125.png","index":2,"ms":125,"page":0,"sprite":"PlayWater_Normal_C_002"},
+            {"file":"SHUIC_003_125.png","index":3,"ms":125,"page":0,"sprite":"PlayWater_Normal_C_003"},
+            {"file":"SHUIC_004_125.png","index":4,"ms":125,"page":0,"sprite":"PlayWater_Normal_C_004"},
+            {"file":"SHUIC_005_125.png","index":5,"ms":125,"page":2,"sprite":"PlayWater_Normal_C_005"},
+            {"file":"SHUIC_006_125.png","index":6,"ms":125,"page":0,"sprite":"PlayWater_Normal_C_006"},
+            {"file":"SHUIC_007_125.png","index":7,"ms":125,"page":0,"sprite":"PlayWater_Normal_C_007"},
+            {"file":"SHUIC_008_125.png","index":8,"ms":125,"page":0,"sprite":"PlayWater_Normal_C_008"},
+            {"file":"SHUIC_009_125.png","index":9,"ms":125,"page":2,"sprite":"PlayWater_Normal_C_009"}
+          ]
+        }
+      ]
+    },
+    {
+      "action": "PlayWater",
+      "mood": "PoorCondition",
+      "source": "WORK/PlayWater",
+      "pages": [
+        {
+          "file": "PlayWater/PlayWater_PoorCondition_1.png",
+          "width": 2048,
+          "height": 2048,
+          "count": 24
+        },
+        {
+          "file": "PlayWater/PlayWater_PoorCondition_2.png",
+          "width": 2048,
+          "height": 2048,
+          "count": 25
+        },
+        {
+          "file": "PlayWater/PlayWater_PoorCondition_3.png",
+          "width": 1024,
+          "height": 2048,
+          "count": 11
+        }
+      ],
+      "tracks": [
+        {
+          "part": "A",
+          "folder": "PoorCondition/A",
+          "durationMs": 2250,
+          "frames": [
+            {"file":"SHUIA_000_125.png","index":0,"ms":125,"page":0,"sprite":"PlayWater_PoorCondition_A_000"},
+            {"file":"SHUIA_001_125.png","index":1,"ms":125,"page":1,"sprite":"PlayWater_PoorCondition_A_001"},
+            {"file":"SHUIA_002_125.png","index":2,"ms":125,"page":1,"sprite":"PlayWater_PoorCondition_A_002"},
+            {"file":"SHUIA_003_125.png","index":3,"ms":125,"page":2,"sprite":"PlayWater_PoorCondition_A_003"},
+            {"file":"SHUIA_004_125.png","index":4,"ms":125,"page":0,"sprite":"PlayWater_PoorCondition_A_004"},
+            {"file":"SHUIA_005_125.png","index":5,"ms":125,"page":1,"sprite":"PlayWater_PoorCondition_A_005"},
+            {"file":"SHUIA_006_125.png","index":6,"ms":125,"page":0,"sprite":"PlayWater_PoorCondition_A_006"},
+            {"file":"SHUIA_007_125.png","index":7,"ms":125,"page":0,"sprite":"PlayWater_PoorCondition_A_007"},
+            {"file":"SHUIA_008_125.png","index":8,"ms":125,"page":1,"sprite":"PlayWater_PoorCondition_A_008"},
+            {"file":"SHUIA_009_125.png","index":9,"ms":125,"page":2,"sprite":"PlayWater_PoorCondition_A_009"},
+            {"file":"SHUIA_010_125.png","index":10,"ms":125,"page":2,"sprite":"PlayWater_PoorCondition_A_010"},
+            {"file":"SHUIA_011_125.png","index":11,"ms":125,"page":2,"sprite":"PlayWater_PoorCondition_A_011"},
+            {"file":"SHUIA_012_125.png","index":12,"ms":125,"page":2,"sprite":"PlayWater_PoorCondition_A_012"},
+            {"file":"SHUIA_013_125.png","index":13,"ms":125,"page":0,"sprite":"PlayWater_PoorCondition_A_013"},
+            {"file":"SHUIA_014_125.png","index":14,"ms":125,"page":1,"sprite":"PlayWater_PoorCondition_A_014"},
+            {"file":"SHUIA_015_125.png","index":15,"ms":125,"page":2,"sprite":"PlayWater_PoorCondition_A_015"},
+            {"file":"SHUIA_016_125.png","index":16,"ms":125,"page":1,"sprite":"PlayWater_PoorCondition_A_016"},
+            {"file":"SHUIA_017_125.png","index":17,"ms":125,"page":1,"sprite":"PlayWater_PoorCondition_A_017"}
+          ]
+        },
+        {
+          "part": "B",
+          "folder": "PoorCondition/B",
+          "durationMs": 2000,
+          "frames": [
+            {"file":"SHUIB_000_125.png","index":0,"ms":125,"page":0,"sprite":"PlayWater_PoorCondition_B_000"},
+            {"file":"SHUIB_001_125.png","index":1,"ms":125,"page":0,"sprite":"PlayWater_PoorCondition_B_001"},
+            {"file":"SHUIB_002_125.png","index":2,"ms":125,"page":0,"sprite":"PlayWater_PoorCondition_B_002"},
+            {"file":"SHUIB_003_125.png","index":3,"ms":125,"page":0,"sprite":"PlayWater_PoorCondition_B_003"},
+            {"file":"SHUIB_004_125.png","index":4,"ms":125,"page":1,"sprite":"PlayWater_PoorCondition_B_004"},
+            {"file":"SHUIB_005_125.png","index":5,"ms":125,"page":1,"sprite":"PlayWater_PoorCondition_B_005"},
+            {"file":"SHUIB_006_125.png","index":6,"ms":125,"page":0,"sprite":"PlayWater_PoorCondition_B_006"},
+            {"file":"SHUIB_007_125.png","index":7,"ms":125,"page":0,"sprite":"PlayWater_PoorCondition_B_007"},
+            {"file":"SHUIB_008_125.png","index":8,"ms":125,"page":0,"sprite":"PlayWater_PoorCondition_B_008"},
+            {"file":"SHUIB_009_125.png","index":9,"ms":125,"page":0,"sprite":"PlayWater_PoorCondition_B_009"},
+            {"file":"SHUIB_010_125.png","index":10,"ms":125,"page":1,"sprite":"PlayWater_PoorCondition_B_010"},
+            {"file":"SHUIB_011_125.png","index":11,"ms":125,"page":1,"sprite":"PlayWater_PoorCondition_B_011"},
+            {"file":"SHUIB_012_125.png","index":12,"ms":125,"page":0,"sprite":"PlayWater_PoorCondition_B_012"},
+            {"file":"SHUIB_013_125.png","index":13,"ms":125,"page":1,"sprite":"PlayWater_PoorCondition_B_013"},
+            {"file":"SHUIB_014_125.png","index":14,"ms":125,"page":1,"sprite":"PlayWater_PoorCondition_B_014"},
+            {"file":"SHUIB_015_125.png","index":15,"ms":125,"page":0,"sprite":"PlayWater_PoorCondition_B_015"}
+          ]
+        },
+        {
+          "part": "B_2",
+          "folder": "PoorCondition/B_2",
+          "durationMs": 2000,
+          "frames": [
+            {"file":"SHUIB_000_125.png","index":0,"ms":125,"page":1,"sprite":"PlayWater_PoorCondition_B_2_000"},
+            {"file":"SHUIB_001_125.png","index":1,"ms":125,"page":1,"sprite":"PlayWater_PoorCondition_B_2_001"},
+            {"file":"SHUIB_002_125.png","index":2,"ms":125,"page":1,"sprite":"PlayWater_PoorCondition_B_2_002"},
+            {"file":"SHUIB_003_125.png","index":3,"ms":125,"page":0,"sprite":"PlayWater_PoorCondition_B_2_003"},
+            {"file":"SHUIB_004_125.png","index":4,"ms":125,"page":1,"sprite":"PlayWater_PoorCondition_B_2_004"},
+            {"file":"SHUIB_005_125.png","index":5,"ms":125,"page":1,"sprite":"PlayWater_PoorCondition_B_2_005"},
+            {"file":"SHUIB_006_125.png","index":6,"ms":125,"page":1,"sprite":"PlayWater_PoorCondition_B_2_006"},
+            {"file":"SHUIB_007_125.png","index":7,"ms":125,"page":0,"sprite":"PlayWater_PoorCondition_B_2_007"},
+            {"file":"SHUIB_008_125.png","index":8,"ms":125,"page":1,"sprite":"PlayWater_PoorCondition_B_2_008"},
+            {"file":"SHUIB_009_125.png","index":9,"ms":125,"page":0,"sprite":"PlayWater_PoorCondition_B_2_009"},
+            {"file":"SHUIB_010_125.png","index":10,"ms":125,"page":1,"sprite":"PlayWater_PoorCondition_B_2_010"},
+            {"file":"SHUIB_011_125.png","index":11,"ms":125,"page":1,"sprite":"PlayWater_PoorCondition_B_2_011"},
+            {"file":"SHUIB_012_125.png","index":12,"ms":125,"page":1,"sprite":"PlayWater_PoorCondition_B_2_012"},
+            {"file":"SHUIB_013_125.png","index":13,"ms":125,"page":1,"sprite":"PlayWater_PoorCondition_B_2_013"},
+            {"file":"SHUIB_014_125.png","index":14,"ms":125,"page":1,"sprite":"PlayWater_PoorCondition_B_2_014"},
+            {"file":"SHUIB_015_125.png","index":15,"ms":125,"page":0,"sprite":"PlayWater_PoorCondition_B_2_015"}
+          ]
+        },
+        {
+          "part": "C",
+          "folder": "PoorCondition/C",
+          "durationMs": 1250,
+          "frames": [
+            {"file":"SHUIC_000_125.png","index":0,"ms":125,"page":0,"sprite":"PlayWater_PoorCondition_C_000"},
+            {"file":"SHUIC_001_125.png","index":1,"ms":125,"page":0,"sprite":"PlayWater_PoorCondition_C_001"},
+            {"file":"SHUIC_002_125.png","index":2,"ms":125,"page":0,"sprite":"PlayWater_PoorCondition_C_002"},
+            {"file":"SHUIC_003_125.png","index":3,"ms":125,"page":2,"sprite":"PlayWater_PoorCondition_C_003"},
+            {"file":"SHUIC_004_125.png","index":4,"ms":125,"page":0,"sprite":"PlayWater_PoorCondition_C_004"},
+            {"file":"SHUIC_005_125.png","index":5,"ms":125,"page":2,"sprite":"PlayWater_PoorCondition_C_005"},
+            {"file":"SHUIC_006_125.png","index":6,"ms":125,"page":0,"sprite":"PlayWater_PoorCondition_C_006"},
+            {"file":"SHUIC_007_125.png","index":7,"ms":125,"page":2,"sprite":"PlayWater_PoorCondition_C_007"},
+            {"file":"SHUIC_008_125.png","index":8,"ms":125,"page":2,"sprite":"PlayWater_PoorCondition_C_008"},
+            {"file":"SHUIC_009_125.png","index":9,"ms":125,"page":2,"sprite":"PlayWater_PoorCondition_C_009"}
+          ]
+        }
+      ]
+    },
+    {
+      "action": "Gift",
+      "mood": "Happy",
+      "source": "Gift",
+      "pages": [
+        {
+          "file": "Gift/Gift_Happy_1.png",
+          "width": 2048,
+          "height": 2048,
+          "count": 30
+        },
+        {
+          "file": "Gift/Gift_Happy_2.png",
+          "width": 256,
+          "height": 2048,
+          "count": 5
+        }
+      ],
+      "tracks": [
+        {
+          "part": "back",
+          "folder": "Happy/back",
+          "durationMs": 5625,
+          "frames": [
+            {"file":"_000_125.png","index":0,"ms":125,"page":0,"sprite":"Gift_Happy_back_000"},
+            {"file":"_001_125.png","index":1,"ms":125,"page":0,"sprite":"Gift_Happy_back_001"},
+            {"file":"_002_125.png","index":2,"ms":125,"page":0,"sprite":"Gift_Happy_back_002"},
+            {"file":"_003_125.png","index":3,"ms":125,"page":0,"sprite":"Gift_Happy_back_003"},
+            {"file":"_004_125.png","index":4,"ms":125,"page":0,"sprite":"Gift_Happy_back_004"},
+            {"file":"_005_125.png","index":5,"ms":125,"page":0,"sprite":"Gift_Happy_back_005"},
+            {"file":"_006_125.png","index":6,"ms":125,"page":0,"sprite":"Gift_Happy_back_006"},
+            {"file":"_007_125.png","index":7,"ms":125,"page":0,"sprite":"Gift_Happy_back_007"},
+            {"file":"_008_125.png","index":8,"ms":125,"page":0,"sprite":"Gift_Happy_back_008"},
+            {"file":"_009_125.png","index":9,"ms":125,"page":0,"sprite":"Gift_Happy_back_009"},
+            {"file":"_010_125.png","index":10,"ms":125,"page":0,"sprite":"Gift_Happy_back_010"},
+            {"file":"_011_125.png","index":11,"ms":125,"page":0,"sprite":"Gift_Happy_back_006"},
+            {"file":"_012_125.png","index":12,"ms":125,"page":0,"sprite":"Gift_Happy_back_007"},
+            {"file":"_013_125.png","index":13,"ms":125,"page":0,"sprite":"Gift_Happy_back_008"},
+            {"file":"_014_125.png","index":14,"ms":125,"page":0,"sprite":"Gift_Happy_back_014"},
+            {"file":"_015_125.png","index":15,"ms":125,"page":0,"sprite":"Gift_Happy_back_010"},
+            {"file":"_016_125.png","index":16,"ms":125,"page":0,"sprite":"Gift_Happy_back_007"},
+            {"file":"_017_125.png","index":17,"ms":125,"page":0,"sprite":"Gift_Happy_back_006"},
+            {"file":"_018_125.png","index":18,"ms":125,"page":0,"sprite":"Gift_Happy_back_018"},
+            {"file":"_019_125.png","index":19,"ms":125,"page":0,"sprite":"Gift_Happy_back_006"},
+            {"file":"_020_250.png","index":20,"ms":250,"page":0,"sprite":"Gift_Happy_back_018"},
+            {"file":"_021_125.png","index":21,"ms":125,"page":0,"sprite":"Gift_Happy_back_021"},
+            {"file":"_022_125.png","index":22,"ms":125,"page":0,"sprite":"Gift_Happy_back_022"},
+            {"file":"_023_125.png","index":23,"ms":125,"page":0,"sprite":"Gift_Happy_back_023"},
+            {"file":"_024_125.png","index":24,"ms":125,"page":0,"sprite":"Gift_Happy_back_024"},
+            {"file":"_025_125.png","index":25,"ms":125,"page":0,"sprite":"Gift_Happy_back_025"},
+            {"file":"_026_125.png","index":26,"ms":125,"page":0,"sprite":"Gift_Happy_back_026"},
+            {"file":"_027_125.png","index":27,"ms":125,"page":0,"sprite":"Gift_Happy_back_027"},
+            {"file":"_028_125.png","index":28,"ms":125,"page":0,"sprite":"Gift_Happy_back_028"},
+            {"file":"_029_125.png","index":29,"ms":125,"page":0,"sprite":"Gift_Happy_back_027"},
+            {"file":"_030_125.png","index":30,"ms":125,"page":0,"sprite":"Gift_Happy_back_026"},
+            {"file":"_031_125.png","index":31,"ms":125,"page":0,"sprite":"Gift_Happy_back_027"},
+            {"file":"_032_125.png","index":32,"ms":125,"page":0,"sprite":"Gift_Happy_back_028"},
+            {"file":"_033_125.png","index":33,"ms":125,"page":0,"sprite":"Gift_Happy_back_023"},
+            {"file":"_034_125.png","index":34,"ms":125,"page":0,"sprite":"Gift_Happy_back_034"},
+            {"file":"_035_125.png","index":35,"ms":125,"page":0,"sprite":"Gift_Happy_back_035"},
+            {"file":"_036_125.png","index":36,"ms":125,"page":0,"sprite":"Gift_Happy_back_036"},
+            {"file":"_037_125.png","index":37,"ms":125,"page":0,"sprite":"Gift_Happy_back_037"},
+            {"file":"_038_125.png","index":38,"ms":125,"page":0,"sprite":"Gift_Happy_back_038"},
+            {"file":"_039_125.png","index":39,"ms":125,"page":0,"sprite":"Gift_Happy_back_039"},
+            {"file":"_040_125.png","index":40,"ms":125,"page":0,"sprite":"Gift_Happy_back_040"},
+            {"file":"_041_125.png","index":41,"ms":125,"page":0,"sprite":"Gift_Happy_back_001"},
+            {"file":"_042_125.png","index":42,"ms":125,"page":0,"sprite":"Gift_Happy_back_000"},
+            {"file":"_043_125.png","index":43,"ms":125,"page":0,"sprite":"Gift_Happy_back_018"}
+          ]
+        },
+        {
+          "part": "front",
+          "folder": "Happy/front",
+          "durationMs": 5625,
+          "frames": [
+            {"file":"_000_500.png","index":0,"ms":500,"page":-1,"sprite":""},
+            {"file":"_001_125.png","index":1,"ms":125,"page":0,"sprite":"Gift_Happy_front_001"},
+            {"file":"_002_125.png","index":2,"ms":125,"page":0,"sprite":"Gift_Happy_front_002"},
+            {"file":"_003_125.png","index":3,"ms":125,"page":1,"sprite":"Gift_Happy_front_003"},
+            {"file":"_004_125.png","index":4,"ms":125,"page":1,"sprite":"Gift_Happy_front_004"},
+            {"file":"_005_125.png","index":5,"ms":125,"page":1,"sprite":"Gift_Happy_front_005"},
+            {"file":"_006_125.png","index":6,"ms":125,"page":1,"sprite":"Gift_Happy_front_006"},
+            {"file":"_007_125.png","index":7,"ms":125,"page":1,"sprite":"Gift_Happy_front_007"},
+            {"file":"_008_125.png","index":8,"ms":125,"page":1,"sprite":"Gift_Happy_front_003"},
+            {"file":"_009_125.png","index":9,"ms":125,"page":1,"sprite":"Gift_Happy_front_004"},
+            {"file":"_010_125.png","index":10,"ms":125,"page":1,"sprite":"Gift_Happy_front_005"},
+            {"file":"_011_125.png","index":11,"ms":125,"page":1,"sprite":"Gift_Happy_front_006"},
+            {"file":"_012_125.png","index":12,"ms":125,"page":1,"sprite":"Gift_Happy_front_007"},
+            {"file":"_013_125.png","index":13,"ms":125,"page":1,"sprite":"Gift_Happy_front_004"},
+            {"file":"_014_625.png","index":14,"ms":625,"page":1,"sprite":"Gift_Happy_front_003"},
+            {"file":"_015_2875.png","index":15,"ms":2875,"page":-1,"sprite":""}
+          ]
+        }
+      ]
+    },
+    {
+      "action": "Gift",
+      "mood": "Ill",
+      "source": "Gift",
+      "pages": [
+        {
+          "file": "Gift/Gift_Ill_1.png",
+          "width": 2048,
+          "height": 2048,
+          "count": 22
+        }
+      ],
+      "tracks": [
+        {
+          "part": "back",
+          "folder": "Ill/back_lay",
+          "durationMs": 2750,
+          "frames": [
+            {"file":"illback_000_125.png","index":0,"ms":125,"page":0,"sprite":"Gift_Ill_back_000"},
+            {"file":"illback_001_125.png","index":1,"ms":125,"page":0,"sprite":"Gift_Ill_back_001"},
+            {"file":"illback_002_125.png","index":2,"ms":125,"page":0,"sprite":"Gift_Ill_back_002"},
+            {"file":"illback_003_125.png","index":3,"ms":125,"page":0,"sprite":"Gift_Ill_back_003"},
+            {"file":"illback_004_125.png","index":4,"ms":125,"page":0,"sprite":"Gift_Ill_back_004"},
+            {"file":"illback_005_125.png","index":5,"ms":125,"page":0,"sprite":"Gift_Ill_back_005"},
+            {"file":"illback_006_125.png","index":6,"ms":125,"page":0,"sprite":"Gift_Ill_back_006"},
+            {"file":"illback_007_125.png","index":7,"ms":125,"page":0,"sprite":"Gift_Ill_back_007"},
+            {"file":"illback_008_125.png","index":8,"ms":125,"page":0,"sprite":"Gift_Ill_back_008"},
+            {"file":"illback_009_125.png","index":9,"ms":125,"page":0,"sprite":"Gift_Ill_back_009"},
+            {"file":"illback_010_125.png","index":10,"ms":125,"page":0,"sprite":"Gift_Ill_back_010"},
+            {"file":"illback_011_125.png","index":11,"ms":125,"page":0,"sprite":"Gift_Ill_back_011"},
+            {"file":"illback_012_125.png","index":12,"ms":125,"page":0,"sprite":"Gift_Ill_back_012"},
+            {"file":"illback_013_125.png","index":13,"ms":125,"page":0,"sprite":"Gift_Ill_back_013"},
+            {"file":"illback_014_125.png","index":14,"ms":125,"page":0,"sprite":"Gift_Ill_back_014"},
+            {"file":"illback_015_125.png","index":15,"ms":125,"page":0,"sprite":"Gift_Ill_back_015"},
+            {"file":"illback_016_125.png","index":16,"ms":125,"page":0,"sprite":"Gift_Ill_back_016"},
+            {"file":"illback_017_125.png","index":17,"ms":125,"page":0,"sprite":"Gift_Ill_back_009"},
+            {"file":"illback_018_125.png","index":18,"ms":125,"page":0,"sprite":"Gift_Ill_back_008"},
+            {"file":"illback_019_125.png","index":19,"ms":125,"page":0,"sprite":"Gift_Ill_back_002"},
+            {"file":"illback_020_125.png","index":20,"ms":125,"page":0,"sprite":"Gift_Ill_back_001"},
+            {"file":"illback_021_125.png","index":21,"ms":125,"page":0,"sprite":"Gift_Ill_back_021"}
+          ]
+        },
+        {
+          "part": "front",
+          "folder": "Ill/front_lay",
+          "durationMs": 2750,
+          "frames": [
+            {"file":"收礼物手_000_1375.png","index":0,"ms":1375,"page":-1,"sprite":""},
+            {"file":"收礼物手_001_125.png","index":1,"ms":125,"page":0,"sprite":"Gift_Ill_front_001"},
+            {"file":"收礼物手_002_125.png","index":2,"ms":125,"page":0,"sprite":"Gift_Ill_front_002"},
+            {"file":"收礼物手_003_125.png","index":3,"ms":125,"page":0,"sprite":"Gift_Ill_front_003"},
+            {"file":"收礼物手_004_125.png","index":4,"ms":125,"page":0,"sprite":"Gift_Ill_front_004"},
+            {"file":"收礼物手_005_875.png","index":5,"ms":875,"page":-1,"sprite":""}
+          ]
+        }
+      ]
+    },
+    {
+      "action": "Gift",
+      "mood": "Normal",
+      "source": "Gift",
+      "pages": [
+        {
+          "file": "Gift/Gift_Normal_1.png",
+          "width": 2048,
+          "height": 2048,
+          "count": 30
+        }
+      ],
+      "tracks": [
+        {
+          "part": "back",
+          "folder": "Nomal/back_lay",
+          "durationMs": 3875,
+          "frames": [
+            {"file":"_000_125.png","index":0,"ms":125,"page":0,"sprite":"Gift_Normal_back_000"},
+            {"file":"_001_125.png","index":1,"ms":125,"page":0,"sprite":"Gift_Normal_back_001"},
+            {"file":"_002_125.png","index":2,"ms":125,"page":0,"sprite":"Gift_Normal_back_002"},
+            {"file":"_003_125.png","index":3,"ms":125,"page":0,"sprite":"Gift_Normal_back_003"},
+            {"file":"_004_125.png","index":4,"ms":125,"page":0,"sprite":"Gift_Normal_back_004"},
+            {"file":"_005_125.png","index":5,"ms":125,"page":0,"sprite":"Gift_Normal_back_005"},
+            {"file":"_006_125.png","index":6,"ms":125,"page":0,"sprite":"Gift_Normal_back_006"},
+            {"file":"_007_125.png","index":7,"ms":125,"page":0,"sprite":"Gift_Normal_back_007"},
+            {"file":"_008_500.png","index":8,"ms":500,"page":0,"sprite":"Gift_Normal_back_006"},
+            {"file":"_009_125.png","index":9,"ms":125,"page":0,"sprite":"Gift_Normal_back_009"},
+            {"file":"_010_125.png","index":10,"ms":125,"page":0,"sprite":"Gift_Normal_back_010"},
+            {"file":"_011_125.png","index":11,"ms":125,"page":0,"sprite":"Gift_Normal_back_011"},
+            {"file":"_012_125.png","index":12,"ms":125,"page":0,"sprite":"Gift_Normal_back_012"},
+            {"file":"_013_125.png","index":13,"ms":125,"page":0,"sprite":"Gift_Normal_back_013"},
+            {"file":"_014_125.png","index":14,"ms":125,"page":0,"sprite":"Gift_Normal_back_014"},
+            {"file":"_015_125.png","index":15,"ms":125,"page":0,"sprite":"Gift_Normal_back_015"},
+            {"file":"_016_125.png","index":16,"ms":125,"page":0,"sprite":"Gift_Normal_back_014"},
+            {"file":"_017_250.png","index":17,"ms":250,"page":0,"sprite":"Gift_Normal_back_015"},
+            {"file":"2_018_125.png","index":18,"ms":125,"page":0,"sprite":"Gift_Normal_back_000"},
+            {"file":"2_019_125.png","index":19,"ms":125,"page":0,"sprite":"Gift_Normal_back_019"},
+            {"file":"2_020_125.png","index":20,"ms":125,"page":0,"sprite":"Gift_Normal_back_020"},
+            {"file":"2_021_125.png","index":21,"ms":125,"page":0,"sprite":"Gift_Normal_back_021"},
+            {"file":"2_022_125.png","index":22,"ms":125,"page":0,"sprite":"Gift_Normal_back_022"},
+            {"file":"2_023_125.png","index":23,"ms":125,"page":0,"sprite":"Gift_Normal_back_023"},
+            {"file":"2_024_125.png","index":24,"ms":125,"page":0,"sprite":"Gift_Normal_back_024"},
+            {"file":"2_025_125.png","index":25,"ms":125,"page":0,"sprite":"Gift_Normal_back_025"},
+            {"file":"2_026_125.png","index":26,"ms":125,"page":0,"sprite":"Gift_Normal_back_026"}
+          ]
+        },
+        {
+          "part": "front",
+          "folder": "Nomal/front_lay",
+          "durationMs": 3875,
+          "frames": [
+            {"file":"_000_500.png","index":0,"ms":500,"page":-1,"sprite":""},
+            {"file":"_001_125.png","index":1,"ms":125,"page":0,"sprite":"Gift_Normal_front_001"},
+            {"file":"_002_125.png","index":2,"ms":125,"page":0,"sprite":"Gift_Normal_front_002"},
+            {"file":"_003_125.png","index":3,"ms":125,"page":0,"sprite":"Gift_Normal_front_003"},
+            {"file":"_004_125.png","index":4,"ms":125,"page":0,"sprite":"Gift_Normal_front_004"},
+            {"file":"_005_750.png","index":5,"ms":750,"page":0,"sprite":"Gift_Normal_front_003"},
+            {"file":"_006_125.png","index":6,"ms":125,"page":0,"sprite":"Gift_Normal_front_004"},
+            {"file":"_007_125.png","index":7,"ms":125,"page":0,"sprite":"Gift_Normal_front_007"},
+            {"file":"_008_125.png","index":8,"ms":125,"page":0,"sprite":"Gift_Normal_front_008"},
+            {"file":"_009_625.png","index":9,"ms":625,"page":0,"sprite":"Gift_Normal_front_009"},
+            {"file":"2_010_1125.png","index":10,"ms":1125,"page":-1,"sprite":""}
+          ]
+        }
+      ]
+    },
+    {
+      "action": "Gift",
+      "mood": "PoorCondition",
+      "source": "Gift",
+      "pages": [
+        {
+          "file": "Gift/Gift_PoorCondition_1.png",
+          "width": 2048,
+          "height": 2048,
+          "count": 26
+        }
+      ],
+      "tracks": [
+        {
+          "part": "back",
+          "folder": "PoorCondition/back_lay",
+          "durationMs": 3250,
+          "frames": [
+            {"file":"1_000_125.png","index":0,"ms":125,"page":0,"sprite":"Gift_PoorCondition_back_000"},
+            {"file":"back_lay_001_125.png","index":1,"ms":125,"page":0,"sprite":"Gift_PoorCondition_back_001"},
+            {"file":"back_lay_002_125.png","index":2,"ms":125,"page":0,"sprite":"Gift_PoorCondition_back_002"},
+            {"file":"back_lay_003_125.png","index":3,"ms":125,"page":0,"sprite":"Gift_PoorCondition_back_003"},
+            {"file":"back_lay_004_125.png","index":4,"ms":125,"page":0,"sprite":"Gift_PoorCondition_back_004"},
+            {"file":"back_lay_005_125.png","index":5,"ms":125,"page":0,"sprite":"Gift_PoorCondition_back_005"},
+            {"file":"back_lay_006_125.png","index":6,"ms":125,"page":0,"sprite":"Gift_PoorCondition_back_006"},
+            {"file":"back_lay_007_125.png","index":7,"ms":125,"page":0,"sprite":"Gift_PoorCondition_back_007"},
+            {"file":"back_lay_008_125.png","index":8,"ms":125,"page":0,"sprite":"Gift_PoorCondition_back_008"},
+            {"file":"back_lay_009_500.png","index":9,"ms":500,"page":0,"sprite":"Gift_PoorCondition_back_009"},
+            {"file":"back_lay_010_125.png","index":10,"ms":125,"page":0,"sprite":"Gift_PoorCondition_back_010"},
+            {"file":"back_lay_011_125.png","index":11,"ms":125,"page":0,"sprite":"Gift_PoorCondition_back_011"},
+            {"file":"back_lay_012_125.png","index":12,"ms":125,"page":0,"sprite":"Gift_PoorCondition_back_012"},
+            {"file":"back_lay_013_125.png","index":13,"ms":125,"page":0,"sprite":"Gift_PoorCondition_back_013"},
+            {"file":"back_lay_014_125.png","index":14,"ms":125,"page":0,"sprite":"Gift_PoorCondition_back_014"},
+            {"file":"back_lay_015_125.png","index":15,"ms":125,"page":0,"sprite":"Gift_PoorCondition_back_015"},
+            {"file":"back_lay_016_125.png","index":16,"ms":125,"page":0,"sprite":"Gift_PoorCondition_back_016"},
+            {"file":"back_lay_017_125.png","index":17,"ms":125,"page":0,"sprite":"Gift_PoorCondition_back_017"},
+            {"file":"back_lay_018_125.png","index":18,"ms":125,"page":0,"sprite":"Gift_PoorCondition_back_018"},
+            {"file":"back_lay_019_125.png","index":19,"ms":125,"page":0,"sprite":"Gift_PoorCondition_back_019"},
+            {"file":"back_lay_020_125.png","index":20,"ms":125,"page":0,"sprite":"Gift_PoorCondition_back_001"},
+            {"file":"back_lay_021_125.png","index":21,"ms":125,"page":0,"sprite":"Gift_PoorCondition_back_000"},
+            {"file":"back_lay_022_125.png","index":22,"ms":125,"page":0,"sprite":"Gift_PoorCondition_back_009"}
+          ]
+        },
+        {
+          "part": "front",
+          "folder": "PoorCondition/front_lay",
+          "durationMs": 3250,
+          "frames": [
+            {"file":"_000_500.png","index":0,"ms":500,"page":-1,"sprite":""},
+            {"file":"_001_125.png","index":1,"ms":125,"page":0,"sprite":"Gift_PoorCondition_front_001"},
+            {"file":"_002_125.png","index":2,"ms":125,"page":0,"sprite":"Gift_PoorCondition_front_002"},
+            {"file":"_003_125.png","index":3,"ms":125,"page":0,"sprite":"Gift_PoorCondition_front_003"},
+            {"file":"_004_125.png","index":4,"ms":125,"page":0,"sprite":"Gift_PoorCondition_front_004"},
+            {"file":"_005_125.png","index":5,"ms":125,"page":0,"sprite":"Gift_PoorCondition_front_005"},
+            {"file":"_006_500.png","index":6,"ms":500,"page":0,"sprite":"Gift_PoorCondition_front_006"},
+            {"file":"_007_1625.png","index":7,"ms":1625,"page":-1,"sprite":""}
+          ]
+        }
+      ]
+    },
+    {
+      "action": "RaisedDynamic",
+      "mood": "Happy",
+      "source": "Raise/Raised_Dynamic",
+      "pages": [
+        {
+          "file": "RaisedDynamic/RaisedDynamic_Happy_1.png",
+          "width": 1024,
+          "height": 2048,
+          "count": 11
+        }
+      ],
+      "tracks": [
+        {
+          "part": "main",
+          "folder": "Happy",
+          "durationMs": 2750,
+          "frames": [
+            {"file":"H提起狗刨向右_000_125.png","index":0,"ms":125,"facing":"right","page":0,"sprite":"RaisedDynamic_Happy_main_000"},
+            {"file":"H提起狗刨向右_001_125.png","index":1,"ms":125,"facing":"right","page":0,"sprite":"RaisedDynamic_Happy_main_001"},
+            {"file":"H提起狗刨向右_002_125.png","index":2,"ms":125,"facing":"right","page":0,"sprite":"RaisedDynamic_Happy_main_002"},
+            {"file":"H提起狗刨向右_003_125.png","index":3,"ms":125,"facing":"right","page":0,"sprite":"RaisedDynamic_Happy_main_003"},
+            {"file":"H提起狗刨向右_004_125.png","index":4,"ms":125,"facing":"right","page":0,"sprite":"RaisedDynamic_Happy_main_004"},
+            {"file":"H提起狗刨向右_005_125.png","index":5,"ms":125,"facing":"right","page":0,"sprite":"RaisedDynamic_Happy_main_005"},
+            {"file":"H提起狗刨向右_006_125.png","index":6,"ms":125,"facing":"right","page":0,"sprite":"RaisedDynamic_Happy_main_006"},
+            {"file":"H提起狗刨向右_007_125.png","index":7,"ms":125,"facing":"right","page":0,"sprite":"RaisedDynamic_Happy_main_007"},
+            {"file":"H提起狗刨向右_008_125.png","index":8,"ms":125,"facing":"right","page":0,"sprite":"RaisedDynamic_Happy_main_008"},
+            {"file":"H提起狗刨向右_009_125.png","index":9,"ms":125,"facing":"right","page":0,"sprite":"RaisedDynamic_Happy_main_009"},
+            {"file":"H提起狗刨向右_010_125.png","index":10,"ms":125,"facing":"right","page":0,"sprite":"RaisedDynamic_Happy_main_010"},
+            {"file":"H提起狗刨向左_011_125.png","index":11,"ms":125,"facing":"left","page":0,"sprite":"RaisedDynamic_Happy_main_000"},
+            {"file":"H提起狗刨向左_012_125.png","index":12,"ms":125,"facing":"left","page":0,"sprite":"RaisedDynamic_Happy_main_001"},
+            {"file":"H提起狗刨向左_013_125.png","index":13,"ms":125,"facing":"left","page":0,"sprite":"RaisedDynamic_Happy_main_002"},
+            {"file":"H提起狗刨向左_014_125.png","index":14,"ms":125,"facing":"left","page":0,"sprite":"RaisedDynamic_Happy_main_003"},
+            {"file":"H提起狗刨向左_015_125.png","index":15,"ms":125,"facing":"left","page":0,"sprite":"RaisedDynamic_Happy_main_004"},
+            {"file":"H提起狗刨向左_016_125.png","index":16,"ms":125,"facing":"left","page":0,"sprite":"RaisedDynamic_Happy_main_005"},
+            {"file":"H提起狗刨向左_017_125.png","index":17,"ms":125,"facing":"left","page":0,"sprite":"RaisedDynamic_Happy_main_006"},
+            {"file":"H提起狗刨向左_018_125.png","index":18,"ms":125,"facing":"left","page":0,"sprite":"RaisedDynamic_Happy_main_007"},
+            {"file":"H提起狗刨向左_019_125.png","index":19,"ms":125,"facing":"left","page":0,"sprite":"RaisedDynamic_Happy_main_008"},
+            {"file":"H提起狗刨向左_020_125.png","index":20,"ms":125,"facing":"left","page":0,"sprite":"RaisedDynamic_Happy_main_009"},
+            {"file":"H提起狗刨向左_021_125.png","index":21,"ms":125,"facing":"left","page":0,"sprite":"RaisedDynamic_Happy_main_010"}
+          ]
+        }
+      ]
+    },
+    {
+      "action": "RaisedDynamic",
+      "mood": "Ill",
+      "source": "Raise/Raised_Dynamic",
+      "pages": [
+        {
+          "file": "RaisedDynamic/RaisedDynamic_Ill_1.png",
+          "width": 1024,
+          "height": 1024,
+          "count": 5
+        }
+      ],
+      "tracks": [
+        {
+          "part": "main",
+          "folder": "ill",
+          "durationMs": 1250,
+          "frames": [
+            {"file":"生病被提起来_000_125.png","index":0,"ms":125,"page":0,"sprite":"RaisedDynamic_Ill_main_000"},
+            {"file":"生病被提起来_001_125.png","index":1,"ms":125,"page":0,"sprite":"RaisedDynamic_Ill_main_001"},
+            {"file":"生病被提起来_002_125.png","index":2,"ms":125,"page":0,"sprite":"RaisedDynamic_Ill_main_002"},
+            {"file":"生病被提起来_003_125.png","index":3,"ms":125,"page":0,"sprite":"RaisedDynamic_Ill_main_003"},
+            {"file":"生病被提起来_004_125.png","index":4,"ms":125,"page":0,"sprite":"RaisedDynamic_Ill_main_004"},
+            {"file":"生病被提起来_005_625.png","index":5,"ms":625,"page":0,"sprite":"RaisedDynamic_Ill_main_003"}
+          ]
+        }
+      ]
+    },
+    {
+      "action": "RaisedDynamic",
+      "mood": "Normal",
+      "source": "Raise/Raised_Dynamic",
+      "pages": [
+        {
+          "file": "RaisedDynamic/RaisedDynamic_Normal_1.png",
+          "width": 2048,
+          "height": 1024,
+          "count": 14
+        }
+      ],
+      "tracks": [
+        {
+          "part": "1",
+          "folder": "Nomal/1",
+          "durationMs": 1625,
+          "frames": [
+            {"file":"摇晃_000_500.png","index":0,"ms":500,"page":0,"sprite":"RaisedDynamic_Normal_1_000"},
+            {"file":"摇晃_001_125.png","index":1,"ms":125,"page":0,"sprite":"RaisedDynamic_Normal_1_001"},
+            {"file":"摇晃_002_125.png","index":2,"ms":125,"page":0,"sprite":"RaisedDynamic_Normal_1_002"},
+            {"file":"摇晃_003_125.png","index":3,"ms":125,"page":0,"sprite":"RaisedDynamic_Normal_1_003"},
+            {"file":"摇晃_004_125.png","index":4,"ms":125,"page":0,"sprite":"RaisedDynamic_Normal_1_004"},
+            {"file":"摇晃_005_125.png","index":5,"ms":125,"page":0,"sprite":"RaisedDynamic_Normal_1_005"},
+            {"file":"摇晃_006_125.png","index":6,"ms":125,"page":0,"sprite":"RaisedDynamic_Normal_1_006"},
+            {"file":"摇晃_007_375.png","index":7,"ms":375,"page":0,"sprite":"RaisedDynamic_Normal_1_000"}
+          ]
+        },
+        {
+          "part": "2",
+          "folder": "Nomal/2",
+          "durationMs": 1375,
+          "frames": [
+            {"file":"狗刨_000_125.png","index":0,"ms":125,"page":0,"sprite":"RaisedDynamic_Normal_2_000"},
+            {"file":"狗刨_001_125.png","index":1,"ms":125,"page":0,"sprite":"RaisedDynamic_Normal_2_001"},
+            {"file":"狗刨_002_125.png","index":2,"ms":125,"page":0,"sprite":"RaisedDynamic_Normal_2_002"},
+            {"file":"狗刨_003_125.png","index":3,"ms":125,"page":0,"sprite":"RaisedDynamic_Normal_2_003"},
+            {"file":"狗刨_004_125.png","index":4,"ms":125,"page":0,"sprite":"RaisedDynamic_Normal_2_004"},
+            {"file":"狗刨_005_125.png","index":5,"ms":125,"page":0,"sprite":"RaisedDynamic_Normal_2_005"},
+            {"file":"狗刨_006_125.png","index":6,"ms":125,"page":0,"sprite":"RaisedDynamic_Normal_2_006"},
+            {"file":"狗刨_007_125.png","index":7,"ms":125,"page":0,"sprite":"RaisedDynamic_Normal_2_004"},
+            {"file":"狗刨_008_125.png","index":8,"ms":125,"page":0,"sprite":"RaisedDynamic_Normal_2_003"},
+            {"file":"狗刨_009_125.png","index":9,"ms":125,"page":0,"sprite":"RaisedDynamic_Normal_2_006"},
+            {"file":"狗刨_010_125.png","index":10,"ms":125,"page":0,"sprite":"RaisedDynamic_Normal_2_001"}
+          ]
+        }
+      ]
+    },
+    {
+      "action": "RaisedDynamic",
+      "mood": "PoorCondition",
+      "source": "Raise/Raised_Dynamic",
+      "pages": [
+        {
+          "file": "RaisedDynamic/RaisedDynamic_PoorCondition_1.png",
+          "width": 1024,
+          "height": 2048,
+          "count": 11
+        }
+      ],
+      "tracks": [
+        {
+          "part": "main",
+          "folder": "PoorCondition",
+          "durationMs": 1375,
+          "frames": [
+            {"file":"_000_125.png","index":0,"ms":125,"page":0,"sprite":"RaisedDynamic_PoorCondition_main_000"},
+            {"file":"_001_125.png","index":1,"ms":125,"page":0,"sprite":"RaisedDynamic_PoorCondition_main_001"},
+            {"file":"_002_125.png","index":2,"ms":125,"page":0,"sprite":"RaisedDynamic_PoorCondition_main_002"},
+            {"file":"_003_125.png","index":3,"ms":125,"page":0,"sprite":"RaisedDynamic_PoorCondition_main_003"},
+            {"file":"_004_125.png","index":4,"ms":125,"page":0,"sprite":"RaisedDynamic_PoorCondition_main_004"},
+            {"file":"_005_125.png","index":5,"ms":125,"page":0,"sprite":"RaisedDynamic_PoorCondition_main_005"},
+            {"file":"_006_125.png","index":6,"ms":125,"page":0,"sprite":"RaisedDynamic_PoorCondition_main_006"},
+            {"file":"_007_125.png","index":7,"ms":125,"page":0,"sprite":"RaisedDynamic_PoorCondition_main_007"},
+            {"file":"_008_125.png","index":8,"ms":125,"page":0,"sprite":"RaisedDynamic_PoorCondition_main_008"},
+            {"file":"_009_125.png","index":9,"ms":125,"page":0,"sprite":"RaisedDynamic_PoorCondition_main_009"},
+            {"file":"_010_125.png","index":10,"ms":125,"page":0,"sprite":"RaisedDynamic_PoorCondition_main_010"}
+          ]
+        }
+      ]
+    }
+  ],
+  "base": [
+    {
+      "action": "Climb",
+      "mood": "Base",
+      "source": "climb",
+      "pages": [
+        {
+          "file": "Climb/Climb_Base_1.png",
+          "width": 1024,
+          "height": 2048,
+          "count": 9
+        }
+      ],
+      "tracks": [
+        {
+          "folder": "A_Happy",
+          "part": "A",
+          "frames": [
+            {"file":"从右边爬上000_125.png","index":0,"page":0,"sprite":"Climb_Base_A_000"},
+            {"file":"从右边爬上001_125.png","index":1,"page":0,"sprite":"Climb_Base_A_001"},
+            {"file":"从右边爬上002_125.png","index":2,"page":0,"sprite":"Climb_Base_A_002"}
+          ]
+        },
+        {
+          "folder": "B_Happy",
+          "part": "B",
+          "frames": [
+            {"file":"从右边爬上0002.png_000_250.png","index":0,"page":0,"sprite":"Climb_Base_B_000"},
+            {"file":"从右边爬上0004.png_001_250.png","index":1,"page":0,"sprite":"Climb_Base_B_001"},
+            {"file":"从右边爬上0006.png_002_250.png","index":2,"page":0,"sprite":"Climb_Base_B_002"},
+            {"file":"从右边爬上0008.png_003_250.png","index":3,"page":0,"sprite":"Climb_Base_B_001"}
+          ]
+        },
+        {
+          "folder": "C_Happy",
+          "part": "C",
+          "frames": [
+            {"file":"_000_125.png","index":0,"page":0,"sprite":"Climb_Base_C_000"},
+            {"file":"_001_125.png","index":1,"page":0,"sprite":"Climb_Base_C_001"},
+            {"file":"_002_125.png","index":2,"page":0,"sprite":"Climb_Base_C_002"}
+          ]
+        }
+      ]
+    },
+    {
+      "action": "Dance",
+      "mood": "Base",
+      "source": "dance",
+      "pages": [
+        {
+          "file": "Dance/Dance_Base_1.png",
+          "width": 2048,
+          "height": 2048,
+          "count": 21
+        }
+      ],
+      "tracks": [
+        {
+          "folder": "Happy_1",
+          "part": "Happy_1",
+          "frames": [
+            {"file":"_000_125.png","index":0,"page":0,"sprite":"Dance_Base_Happy_1_000"},
+            {"file":"_001_125.png","index":1,"page":0,"sprite":"Dance_Base_Happy_1_001"},
+            {"file":"_002_125.png","index":2,"page":0,"sprite":"Dance_Base_Happy_1_002"},
+            {"file":"_003_125.png","index":3,"page":0,"sprite":"Dance_Base_Happy_1_003"},
+            {"file":"_004_125.png","index":4,"page":0,"sprite":"Dance_Base_Happy_1_002"},
+            {"file":"_005_125.png","index":5,"page":0,"sprite":"Dance_Base_Happy_1_001"},
+            {"file":"_006_125.png","index":6,"page":0,"sprite":"Dance_Base_Happy_1_002"},
+            {"file":"_007_125.png","index":7,"page":0,"sprite":"Dance_Base_Happy_1_007"},
+            {"file":"_008_125.png","index":8,"page":0,"sprite":"Dance_Base_Happy_1_002"},
+            {"file":"_009_125.png","index":9,"page":0,"sprite":"Dance_Base_Happy_1_001"},
+            {"file":"_010_125.png","index":10,"page":0,"sprite":"Dance_Base_Happy_1_000"},
+            {"file":"_011_125.png","index":11,"page":0,"sprite":"Dance_Base_Happy_1_011"},
+            {"file":"_012_125.png","index":12,"page":0,"sprite":"Dance_Base_Happy_1_012"},
+            {"file":"_013_125.png","index":13,"page":0,"sprite":"Dance_Base_Happy_1_013"},
+            {"file":"_014_125.png","index":14,"page":0,"sprite":"Dance_Base_Happy_1_014"},
+            {"file":"_015_125.png","index":15,"page":0,"sprite":"Dance_Base_Happy_1_013"},
+            {"file":"_016_125.png","index":16,"page":0,"sprite":"Dance_Base_Happy_1_012"},
+            {"file":"_017_125.png","index":17,"page":0,"sprite":"Dance_Base_Happy_1_013"},
+            {"file":"_018_125.png","index":18,"page":0,"sprite":"Dance_Base_Happy_1_018"},
+            {"file":"_019_125.png","index":19,"page":0,"sprite":"Dance_Base_Happy_1_013"},
+            {"file":"_020_125.png","index":20,"page":0,"sprite":"Dance_Base_Happy_1_012"},
+            {"file":"_021_125.png","index":21,"page":0,"sprite":"Dance_Base_Happy_1_011"}
+          ]
+        },
+        {
+          "folder": "Happy_2",
+          "part": "Happy_2",
+          "frames": [
+            {"file":"_000_125.png","index":0,"page":0,"sprite":"Dance_Base_Happy_2_000"},
+            {"file":"_001_125.png","index":1,"page":0,"sprite":"Dance_Base_Happy_2_001"},
+            {"file":"_002_125.png","index":2,"page":0,"sprite":"Dance_Base_Happy_2_002"},
+            {"file":"_003_125.png","index":3,"page":0,"sprite":"Dance_Base_Happy_2_003"},
+            {"file":"_004_125.png","index":4,"page":0,"sprite":"Dance_Base_Happy_2_004"},
+            {"file":"_005_125.png","index":5,"page":0,"sprite":"Dance_Base_Happy_2_001"},
+            {"file":"_006_125.png","index":6,"page":0,"sprite":"Dance_Base_Happy_2_002"},
+            {"file":"_007_125.png","index":7,"page":0,"sprite":"Dance_Base_Happy_2_003"},
+            {"file":"_008_125.png","index":8,"page":0,"sprite":"Dance_Base_Happy_2_000"},
+            {"file":"_009_125.png","index":9,"page":0,"sprite":"Dance_Base_Happy_2_009"},
+            {"file":"_010_125.png","index":10,"page":0,"sprite":"Dance_Base_Happy_2_010"},
+            {"file":"_011_125.png","index":11,"page":0,"sprite":"Dance_Base_Happy_2_011"},
+            {"file":"_012_125.png","index":12,"page":0,"sprite":"Dance_Base_Happy_2_012"},
+            {"file":"_013_125.png","index":13,"page":0,"sprite":"Dance_Base_Happy_2_009"},
+            {"file":"_014_125.png","index":14,"page":0,"sprite":"Dance_Base_Happy_2_014"},
+            {"file":"_015_125.png","index":15,"page":0,"sprite":"Dance_Base_Happy_2_015"}
+          ]
+        }
+      ]
+    },
+    {
+      "action": "Die",
+      "mood": "Base",
+      "source": "die",
+      "pages": [
+        {
+          "file": "Die/Die_Base_1.png",
+          "width": 512,
+          "height": 2048,
+          "count": 6
+        }
+      ],
+      "tracks": [
+        {
+          "folder": ".",
+          "part": "main",
+          "frames": [
+            {"file":"1.png","index":0,"page":0,"sprite":"Die_Base_main_000"},
+            {"file":"2.png","index":1,"page":0,"sprite":"Die_Base_main_001"},
+            {"file":"3.png","index":2,"page":0,"sprite":"Die_Base_main_002"},
+            {"file":"4.png","index":3,"page":0,"sprite":"Die_Base_main_003"},
+            {"file":"5.png","index":4,"page":0,"sprite":"Die_Base_main_004"},
+            {"file":"6.png","index":5,"page":0,"sprite":"Die_Base_main_005"}
+          ]
+        }
+      ]
+    },
+    {
+      "action": "Eat",
+      "mood": "Base",
+      "source": "eat",
+      "pages": [
+        {
+          "file": "Eat/Eat_Base_1.png",
+          "width": 1024,
+          "height": 2048,
+          "count": 17
+        }
+      ],
+      "tracks": [
+        {
+          "folder": "back_lay",
+          "part": "back",
+          "frames": [
+            {"file":"_000_125.png","index":0,"page":0,"sprite":"Eat_Base_back_000"},
+            {"file":"_001_125.png","index":1,"page":0,"sprite":"Eat_Base_back_001"},
+            {"file":"_002_125.png","index":2,"page":0,"sprite":"Eat_Base_back_002"},
+            {"file":"_003_125.png","index":3,"page":0,"sprite":"Eat_Base_back_003"},
+            {"file":"_004_125.png","index":4,"page":0,"sprite":"Eat_Base_back_004"},
+            {"file":"_005_125.png","index":5,"page":0,"sprite":"Eat_Base_back_005"},
+            {"file":"_006_125.png","index":6,"page":0,"sprite":"Eat_Base_back_006"},
+            {"file":"_007_375.png","index":7,"page":0,"sprite":"Eat_Base_back_007"},
+            {"file":"_008_125.png","index":8,"page":0,"sprite":"Eat_Base_back_008"},
+            {"file":"_009_125.png","index":9,"page":0,"sprite":"Eat_Base_back_009"},
+            {"file":"_010_125.png","index":10,"page":0,"sprite":"Eat_Base_back_010"},
+            {"file":"_011_125.png","index":11,"page":0,"sprite":"Eat_Base_back_011"},
+            {"file":"_012_125.png","index":12,"page":0,"sprite":"Eat_Base_back_008"},
+            {"file":"_013_125.png","index":13,"page":0,"sprite":"Eat_Base_back_009"},
+            {"file":"_014_125.png","index":14,"page":0,"sprite":"Eat_Base_back_010"},
+            {"file":"_015_125.png","index":15,"page":0,"sprite":"Eat_Base_back_011"},
+            {"file":"_016_125.png","index":16,"page":0,"sprite":"Eat_Base_back_002"},
+            {"file":"_017_125.png","index":17,"page":0,"sprite":"Eat_Base_back_001"},
+            {"file":"_018_125.png","index":18,"page":0,"sprite":"Eat_Base_back_018"}
+          ]
+        },
+        {
+          "folder": "front_lay",
+          "part": "front",
+          "frames": [
+            {"file":"_000_500.png","index":0,"page":-1,"sprite":""},
+            {"file":"_001_125.png","index":1,"page":0,"sprite":"Eat_Base_front_001"},
+            {"file":"_002_625.png","index":2,"page":0,"sprite":"Eat_Base_front_002"},
+            {"file":"_003_125.png","index":3,"page":0,"sprite":"Eat_Base_front_003"},
+            {"file":"_004_375.png","index":4,"page":0,"sprite":"Eat_Base_front_004"},
+            {"file":"_005_125.png","index":5,"page":0,"sprite":"Eat_Base_front_003"},
+            {"file":"_006_375.png","index":6,"page":0,"sprite":"Eat_Base_front_004"},
+            {"file":"_007_375.png","index":7,"page":-1,"sprite":""}
+          ]
+        }
+      ]
+    },
+    {
+      "action": "Fall",
+      "mood": "Base",
+      "source": "fall",
+      "pages": [
+        {
+          "file": "Fall/Fall_Base_1.png",
+          "width": 2048,
+          "height": 2048,
+          "count": 24
+        }
+      ],
+      "tracks": [
+        {
+          "folder": "A_Happy",
+          "part": "A",
+          "frames": [
+            {"file":"哈皮下落向右_000_125.png","index":0,"page":0,"sprite":"Fall_Base_A_000"},
+            {"file":"哈皮下落向右_001_125.png","index":1,"page":0,"sprite":"Fall_Base_A_001"},
+            {"file":"哈皮下落向右_002_125.png","index":2,"page":0,"sprite":"Fall_Base_A_002"},
+            {"file":"哈皮下落向右_003_125.png","index":3,"page":0,"sprite":"Fall_Base_A_003"}
+          ]
+        },
+        {
+          "folder": "B_Happy",
+          "part": "B",
+          "frames": [
+            {"file":"哈皮下落向右_004_125.png","index":0,"page":0,"sprite":"Fall_Base_A_002"},
+            {"file":"哈皮下落向右_005_125.png","index":1,"page":0,"sprite":"Fall_Base_A_001"},
+            {"file":"哈皮下落向右_006_125.png","index":2,"page":0,"sprite":"Fall_Base_A_002"},
+            {"file":"哈皮下落向右_007_125.png","index":3,"page":0,"sprite":"Fall_Base_A_003"},
+            {"file":"哈皮下落向右_008_125.png","index":4,"page":0,"sprite":"Fall_Base_A_002"},
+            {"file":"哈皮下落向右_009_125.png","index":5,"page":0,"sprite":"Fall_Base_A_001"},
+            {"file":"哈皮下落向右_010_375.png","index":6,"page":0,"sprite":"Fall_Base_A_002"}
+          ]
+        },
+        {
+          "folder": "C_Happy",
+          "part": "C",
+          "frames": [
+            {"file":"FLA_000_125.png","index":0,"page":0,"sprite":"Fall_Base_C_000"},
+            {"file":"FLA_001_125.png","index":1,"page":0,"sprite":"Fall_Base_C_001"},
+            {"file":"FLA_013_125.png","index":2,"page":0,"sprite":"Fall_Base_C_002"},
+            {"file":"FLA_014_125.png","index":3,"page":0,"sprite":"Fall_Base_C_003"},
+            {"file":"FLA_015_125.png","index":4,"page":0,"sprite":"Fall_Base_C_004"},
+            {"file":"FLA_016_125.png","index":5,"page":0,"sprite":"Fall_Base_C_005"},
+            {"file":"FLA_017_375.png","index":6,"page":0,"sprite":"Fall_Base_C_004"},
+            {"file":"FLB_000_125.png","index":7,"page":0,"sprite":"Fall_Base_C_007"},
+            {"file":"FLB_001_125.png","index":8,"page":0,"sprite":"Fall_Base_C_008"},
+            {"file":"FLB_002_125.png","index":9,"page":0,"sprite":"Fall_Base_C_009"},
+            {"file":"FLB_003_125.png","index":10,"page":0,"sprite":"Fall_Base_C_010"},
+            {"file":"FLB_004_125.png","index":11,"page":0,"sprite":"Fall_Base_C_011"},
+            {"file":"FLB_005_125.png","index":12,"page":0,"sprite":"Fall_Base_C_012"},
+            {"file":"FLB_006_125.png","index":13,"page":0,"sprite":"Fall_Base_C_013"},
+            {"file":"FLB_007_125.png","index":14,"page":0,"sprite":"Fall_Base_C_014"},
+            {"file":"FLB_008_125.png","index":15,"page":0,"sprite":"Fall_Base_C_015"},
+            {"file":"FLB_009_125.png","index":16,"page":0,"sprite":"Fall_Base_C_016"},
+            {"file":"FLB_010_125.png","index":17,"page":0,"sprite":"Fall_Base_C_017"},
+            {"file":"FLB_011_125.png","index":18,"page":0,"sprite":"Fall_Base_C_018"},
+            {"file":"FLB_012_125.png","index":19,"page":0,"sprite":"Fall_Base_C_019"},
+            {"file":"FLB_013_125.png","index":20,"page":0,"sprite":"Fall_Base_C_020"}
+          ]
+        }
+      ]
+    },
+    {
+      "action": "Idle",
+      "mood": "Base",
+      "source": "Idle",
+      "pages": [
+        {
+          "file": "Idle/Idle_Base_1.png",
+          "width": 1024,
+          "height": 2048,
+          "count": 9
+        }
+      ],
+      "tracks": [
+        {
+          "folder": ".",
+          "part": "main",
+          "frames": [
+            {"file":"循环A_000_125.png","index":0,"page":0,"sprite":"Idle_Base_main_000"},
+            {"file":"循环A_001_125.png","index":1,"page":0,"sprite":"Idle_Base_main_001"},
+            {"file":"循环A_002_125.png","index":2,"page":0,"sprite":"Idle_Base_main_002"},
+            {"file":"循环A_003_125.png","index":3,"page":0,"sprite":"Idle_Base_main_003"},
+            {"file":"循环A_004_125.png","index":4,"page":0,"sprite":"Idle_Base_main_001"},
+            {"file":"循环A_005_250.png","index":5,"page":0,"sprite":"Idle_Base_main_000"},
+            {"file":"循环A_006_125.png","index":6,"page":0,"sprite":"Idle_Base_main_006"},
+            {"file":"循环A_007_125.png","index":7,"page":0,"sprite":"Idle_Base_main_007"},
+            {"file":"循环A_008_125.png","index":8,"page":0,"sprite":"Idle_Base_main_008"},
+            {"file":"循环A_009_125.png","index":9,"page":0,"sprite":"Idle_Base_main_009"},
+            {"file":"循环A_010_125.png","index":10,"page":0,"sprite":"Idle_Base_main_010"},
+            {"file":"循环A_011_125.png","index":11,"page":0,"sprite":"Idle_Base_main_006"},
+            {"file":"循环A_012_250.png","index":12,"page":0,"sprite":"Idle_Base_main_000"}
+          ]
+        }
+      ]
+    },
+    {
+      "action": "Sleep",
+      "mood": "Base",
+      "source": "sleep",
+      "pages": [
+        {
+          "file": "Sleep/Sleep_Base_1.png",
+          "width": 2048,
+          "height": 2048,
+          "count": 24
+        },
+        {
+          "file": "Sleep/Sleep_Base_2.png",
+          "width": 256,
+          "height": 2048,
+          "count": 3
+        }
+      ],
+      "tracks": [
+        {
+          "folder": "A_Happy",
+          "part": "A",
+          "frames": [
+            {"file":"happysleep_001_125.png","index":0,"page":0,"sprite":"Sleep_Base_A_000"},
+            {"file":"happysleep_002_125.png","index":1,"page":0,"sprite":"Sleep_Base_A_001"},
+            {"file":"happysleep_003_125.png","index":2,"page":0,"sprite":"Sleep_Base_A_002"},
+            {"file":"happysleep_004_125.png","index":3,"page":0,"sprite":"Sleep_Base_A_003"}
+          ]
+        },
+        {
+          "folder": "B_Happy",
+          "part": "B",
+          "frames": [
+            {"file":"happysleep_000_125.png","index":0,"page":0,"sprite":"Sleep_Base_B_000"},
+            {"file":"happysleep_001_125.png","index":1,"page":0,"sprite":"Sleep_Base_B_001"},
+            {"file":"happysleep_002_125.png","index":2,"page":0,"sprite":"Sleep_Base_B_002"},
+            {"file":"happysleep_003_125.png","index":3,"page":0,"sprite":"Sleep_Base_B_003"},
+            {"file":"happysleep_004_125.png","index":4,"page":0,"sprite":"Sleep_Base_B_004"},
+            {"file":"happysleep_005_125.png","index":5,"page":0,"sprite":"Sleep_Base_B_005"}
+          ]
+        },
+        {
+          "folder": "C_Happy",
+          "part": "C",
+          "frames": [
+            {"file":"happysleep_000_125.png","index":0,"page":0,"sprite":"Sleep_Base_C_000"},
+            {"file":"happysleep_001_125.png","index":1,"page":0,"sprite":"Sleep_Base_C_001"},
+            {"file":"happysleep_002_125.png","index":2,"page":0,"sprite":"Sleep_Base_C_002"},
+            {"file":"happysleep_003_125.png","index":3,"page":0,"sprite":"Sleep_Base_C_003"},
+            {"file":"happysleep_004_125.png","index":4,"page":0,"sprite":"Sleep_Base_C_004"},
+            {"file":"happysleep_005_125.png","index":5,"page":0,"sprite":"Sleep_Base_C_005"},
+            {"file":"happysleep_006_125.png","index":6,"page":0,"sprite":"Sleep_Base_C_006"}
+          ]
+        },
+        {
+          "folder": "yawning",
+          "part": "yawning",
+          "frames": [
+            {"file":"开心哈欠_000_125.png","index":0,"page":1,"sprite":"Sleep_Base_yawning_000"},
+            {"file":"开心哈欠_001_125.png","index":1,"page":0,"sprite":"Sleep_Base_yawning_001"},
+            {"file":"开心哈欠_002_125.png","index":2,"page":1,"sprite":"Sleep_Base_yawning_002"},
+            {"file":"开心哈欠_003_125.png","index":3,"page":1,"sprite":"Sleep_Base_yawning_003"},
+            {"file":"开心哈欠_004_125.png","index":4,"page":0,"sprite":"Sleep_Base_yawning_004"},
+            {"file":"开心哈欠_005_125.png","index":5,"page":0,"sprite":"Sleep_Base_yawning_005"},
+            {"file":"开心哈欠_006_125.png","index":6,"page":0,"sprite":"Sleep_Base_yawning_006"},
+            {"file":"开心哈欠_007_125.png","index":7,"page":0,"sprite":"Sleep_Base_yawning_007"},
+            {"file":"开心哈欠_008_125.png","index":8,"page":0,"sprite":"Sleep_Base_yawning_005"},
+            {"file":"开心哈欠_009_125.png","index":9,"page":0,"sprite":"Sleep_Base_yawning_006"},
+            {"file":"开心哈欠_010_125.png","index":10,"page":0,"sprite":"Sleep_Base_yawning_007"},
+            {"file":"开心哈欠_011_125.png","index":11,"page":0,"sprite":"Sleep_Base_yawning_005"},
+            {"file":"开心哈欠_012_125.png","index":12,"page":0,"sprite":"Sleep_Base_yawning_006"},
+            {"file":"开心哈欠_013_125.png","index":13,"page":0,"sprite":"Sleep_Base_yawning_007"},
+            {"file":"开心哈欠_014_125.png","index":14,"page":0,"sprite":"Sleep_Base_yawning_014"},
+            {"file":"开心哈欠_015_125.png","index":15,"page":0,"sprite":"Sleep_Base_yawning_015"},
+            {"file":"开心哈欠_016_125.png","index":16,"page":0,"sprite":"Sleep_Base_yawning_001"},
+            {"file":"开心哈欠_017_125.png","index":17,"page":1,"sprite":"Sleep_Base_yawning_000"}
+          ]
+        }
+      ]
+    },
+    {
+      "action": "Walk",
+      "mood": "Base",
+      "source": "walk",
+      "pages": [
+        {
+          "file": "Walk/Walk_Base_1.png",
+          "width": 1024,
+          "height": 2048,
+          "count": 11
+        }
+      ],
+      "tracks": [
+        {
+          "folder": "A_Happy",
+          "part": "A",
+          "frames": [
+            {"file":"走路路向右.png_000_125.png","index":0,"page":0,"sprite":"Walk_Base_A_000"},
+            {"file":"走路路向右2.png_001_250.png","index":1,"page":0,"sprite":"Walk_Base_A_001"}
+          ]
+        },
+        {
+          "folder": "B_Happy",
+          "part": "B",
+          "frames": [
+            {"file":"_000_125.png","index":0,"page":0,"sprite":"Walk_Base_B_000"},
+            {"file":"_001_125.png","index":1,"page":0,"sprite":"Walk_Base_B_001"},
+            {"file":"_002_125.png","index":2,"page":0,"sprite":"Walk_Base_B_002"},
+            {"file":"_003_125.png","index":3,"page":0,"sprite":"Walk_Base_B_003"},
+            {"file":"_004_125.png","index":4,"page":0,"sprite":"Walk_Base_B_002"},
+            {"file":"_005_125.png","index":5,"page":0,"sprite":"Walk_Base_B_000"},
+            {"file":"_006_125.png","index":6,"page":0,"sprite":"Walk_Base_B_006"},
+            {"file":"_007_125.png","index":7,"page":0,"sprite":"Walk_Base_B_007"},
+            {"file":"_008_125.png","index":8,"page":0,"sprite":"Walk_Base_B_008"},
+            {"file":"_009_125.png","index":9,"page":0,"sprite":"Walk_Base_B_009"}
+          ]
+        },
+        {
+          "folder": "C_Happy",
+          "part": "C",
+          "frames": [
+            {"file":"哈皮走路向左_000_125.png","index":0,"page":0,"sprite":"Walk_Base_C_000"},
+            {"file":"哈皮走路向左_001_125.png","index":1,"page":0,"sprite":"Walk_Base_A_001"}
+          ]
+        }
+      ]
+    },
+    {
+      "action": "WinCheer",
+      "mood": "Base",
+      "source": "winCheer",
+      "pages": [
+        {
+          "file": "WinCheer/WinCheer_Base_1.png",
+          "width": 2048,
+          "height": 2048,
+          "count": 22
+        }
+      ],
+      "tracks": [
+        {
+          "folder": "tb1-2",
+          "part": "tb1_2",
+          "frames": [
+            {"file":"高兴循环_000_125.png","index":0,"page":0,"sprite":"WinCheer_Base_tb1_2_000"},
+            {"file":"高兴循环_001_125.png","index":1,"page":0,"sprite":"WinCheer_Base_tb1_2_001"},
+            {"file":"高兴循环_002_125.png","index":2,"page":0,"sprite":"WinCheer_Base_tb1_2_002"},
+            {"file":"高兴循环_003_125.png","index":3,"page":0,"sprite":"WinCheer_Base_tb1_2_003"},
+            {"file":"高兴循环_004_125.png","index":4,"page":0,"sprite":"WinCheer_Base_tb1_2_004"},
+            {"file":"高兴循环_005_125.png","index":5,"page":0,"sprite":"WinCheer_Base_tb1_2_005"},
+            {"file":"高兴循环_006_125.png","index":6,"page":0,"sprite":"WinCheer_Base_tb1_2_002"},
+            {"file":"高兴循环_007_125.png","index":7,"page":0,"sprite":"WinCheer_Base_tb1_2_001"},
+            {"file":"高兴循环_008_125.png","index":8,"page":0,"sprite":"WinCheer_Base_tb1_2_008"},
+            {"file":"高兴循环_009_125.png","index":9,"page":0,"sprite":"WinCheer_Base_tb1_2_000"},
+            {"file":"高兴循环_010_125.png","index":10,"page":0,"sprite":"WinCheer_Base_tb1_2_002"},
+            {"file":"高兴循环_011_125.png","index":11,"page":0,"sprite":"WinCheer_Base_tb1_2_003"},
+            {"file":"高兴循环_012_125.png","index":12,"page":0,"sprite":"WinCheer_Base_tb1_2_004"},
+            {"file":"高兴循环_013_500.png","index":13,"page":0,"sprite":"WinCheer_Base_tb1_2_013"}
+          ]
+        },
+        {
+          "folder": "tb1-3",
+          "part": "tb1_3",
+          "frames": [
+            {"file":"摸高兴C_000_125.png","index":0,"page":0,"sprite":"WinCheer_Base_tb1_3_000"},
+            {"file":"摸高兴C_001_125.png","index":1,"page":0,"sprite":"WinCheer_Base_tb1_3_001"},
+            {"file":"摸高兴C_002_125.png","index":2,"page":0,"sprite":"WinCheer_Base_tb1_3_002"}
+          ]
+        },
+        {
+          "folder": "tb1",
+          "part": "tb1",
+          "frames": [
+            {"file":"摸高兴A_000_125.png","index":0,"page":0,"sprite":"WinCheer_Base_tb1_3_002"},
+            {"file":"摸高兴A_001_125.png","index":1,"page":0,"sprite":"WinCheer_Base_tb1_001"},
+            {"file":"摸高兴A_002_125.png","index":2,"page":0,"sprite":"WinCheer_Base_tb1_002"},
+            {"file":"摸高兴A_003_125.png","index":3,"page":0,"sprite":"WinCheer_Base_tb1_003"},
+            {"file":"摸高兴A_004_125.png","index":4,"page":0,"sprite":"WinCheer_Base_tb1_3_001"},
+            {"file":"摸高兴A_005_125.png","index":5,"page":0,"sprite":"WinCheer_Base_tb1_005"},
+            {"file":"摸高兴A_006_125.png","index":6,"page":0,"sprite":"WinCheer_Base_tb1_006"},
+            {"file":"摸高兴A_007_125.png","index":7,"page":0,"sprite":"WinCheer_Base_tb1_007"},
+            {"file":"摸高兴A_008_125.png","index":8,"page":0,"sprite":"WinCheer_Base_tb1_008"},
+            {"file":"摸高兴A_009_125.png","index":9,"page":0,"sprite":"WinCheer_Base_tb1_009"},
+            {"file":"摸高兴A_010_375.png","index":10,"page":0,"sprite":"WinCheer_Base_tb1_007"},
+            {"file":"摸高兴A_011_125.png","index":11,"page":0,"sprite":"WinCheer_Base_tb1_011"},
+            {"file":"摸高兴A_012_125.png","index":12,"page":0,"sprite":"WinCheer_Base_tb1_012"},
+            {"file":"摸高兴A_013_125.png","index":13,"page":0,"sprite":"WinCheer_Base_tb1_007"},
+            {"file":"摸高兴A_014_125.png","index":14,"page":0,"sprite":"WinCheer_Base_tb1_014"}
+          ]
+        }
+      ]
+    }
+  ]
+}

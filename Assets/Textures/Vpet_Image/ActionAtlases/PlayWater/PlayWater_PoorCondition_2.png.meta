@@ -1,0 +1,703 @@
+fileFormatVersion: 2
+guid: cf121613c59a1109d904eae8f05707ff
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 1
+    enableMipMap: 1
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 2
+    aniso: 1
+    mipBias: -0.55
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 51.2
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: iPhone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: PlayWater_PoorCondition_B_013
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 1624
+        width: 392
+        height: 416
+      alignment: 9
+      pivot: {x: 0.5204081632653061, y: 0.5480769230769231}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cef27d19a69701360000000000000000
+      internalID: 7138338908002529260
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayWater_PoorCondition_B_014
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 1192
+        width: 392
+        height: 416
+      alignment: 9
+      pivot: {x: 0.5204081632653061, y: 0.5480769230769231}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac5613e7cbde41730000000000000000
+      internalID: 3969058565447050698
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayWater_PoorCondition_B_2_000
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 760
+        width: 392
+        height: 416
+      alignment: 9
+      pivot: {x: 0.5204081632653061, y: 0.5480769230769231}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d7c76b033ef3f5b0000000000000000
+      internalID: -5335641638315767850
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayWater_PoorCondition_B_2_001
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 328
+        width: 392
+        height: 416
+      alignment: 9
+      pivot: {x: 0.5204081632653061, y: 0.5480769230769231}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85e811cbfacb42ac0000000000000000
+      internalID: -3880769515925959080
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayWater_PoorCondition_B_2_002
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 1624
+        width: 392
+        height: 416
+      alignment: 9
+      pivot: {x: 0.5204081632653061, y: 0.5480769230769231}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7adff2c3e713729f0000000000000000
+      internalID: -493371215928361561
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayWater_PoorCondition_B_2_006
+      rect:
+        serializedVersion: 2
+        x: 824
+        y: 1624
+        width: 392
+        height: 416
+      alignment: 9
+      pivot: {x: 0.5204081632653061, y: 0.5576923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 463391f46856e7f20000000000000000
+      internalID: 3422284394375230308
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayWater_PoorCondition_B_2_008
+      rect:
+        serializedVersion: 2
+        x: 1232
+        y: 1624
+        width: 392
+        height: 416
+      alignment: 9
+      pivot: {x: 0.5204081632653061, y: 0.5576923076923077}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b71ecd17ae368d020000000000000000
+      internalID: 2366751462766993787
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayWater_PoorCondition_B_2_012
+      rect:
+        serializedVersion: 2
+        x: 1640
+        y: 1624
+        width: 392
+        height: 416
+      alignment: 9
+      pivot: {x: 0.5204081632653061, y: 0.5480769230769231}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24426ce3d511ab020000000000000000
+      internalID: 2358216447064679490
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayWater_PoorCondition_B_2_013
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 1192
+        width: 392
+        height: 416
+      alignment: 9
+      pivot: {x: 0.5204081632653061, y: 0.5480769230769231}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c3fcca21aa2b81e0000000000000000
+      internalID: -2194613521716808766
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayWater_PoorCondition_B_2_014
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 760
+        width: 392
+        height: 416
+      alignment: 9
+      pivot: {x: 0.5204081632653061, y: 0.5480769230769231}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 592bdc0411cf4cce0000000000000000
+      internalID: -1385705634291404139
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayWater_PoorCondition_A_017
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 332
+        width: 392
+        height: 412
+      alignment: 9
+      pivot: {x: 0.5204081632653061, y: 0.5533980582524272}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b054cdffdeac991e0000000000000000
+      internalID: -2190496620190350069
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayWater_PoorCondition_B_004
+      rect:
+        serializedVersion: 2
+        x: 824
+        y: 1196
+        width: 392
+        height: 412
+      alignment: 9
+      pivot: {x: 0.5204081632653061, y: 0.5631067961165048}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7545d593b090b6290000000000000000
+      internalID: -7896207577852324777
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayWater_PoorCondition_B_010
+      rect:
+        serializedVersion: 2
+        x: 1232
+        y: 1196
+        width: 392
+        height: 412
+      alignment: 9
+      pivot: {x: 0.5204081632653061, y: 0.5631067961165048}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a83dd0ec044d272b0000000000000000
+      internalID: -5588170812813356150
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayWater_PoorCondition_B_011
+      rect:
+        serializedVersion: 2
+        x: 1640
+        y: 1196
+        width: 392
+        height: 412
+      alignment: 9
+      pivot: {x: 0.5204081632653061, y: 0.5631067961165048}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2192b72403005ee60000000000000000
+      internalID: 7990793321112611090
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayWater_PoorCondition_B_2_004
+      rect:
+        serializedVersion: 2
+        x: 824
+        y: 768
+        width: 392
+        height: 412
+      alignment: 9
+      pivot: {x: 0.5204081632653061, y: 0.5631067961165048}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 415ea62eb331f96a0000000000000000
+      internalID: -6440407794193865452
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayWater_PoorCondition_B_2_010
+      rect:
+        serializedVersion: 2
+        x: 824
+        y: 340
+        width: 392
+        height: 412
+      alignment: 9
+      pivot: {x: 0.5204081632653061, y: 0.5631067961165048}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9dcd067a2c2878890000000000000000
+      internalID: -7455846885545157415
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayWater_PoorCondition_B_2_011
+      rect:
+        serializedVersion: 2
+        x: 1232
+        y: 768
+        width: 392
+        height: 412
+      alignment: 9
+      pivot: {x: 0.5204081632653061, y: 0.5631067961165048}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 935f9b992f1e633b0000000000000000
+      internalID: -5532986660100639431
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayWater_PoorCondition_A_016
+      rect:
+        serializedVersion: 2
+        x: 1640
+        y: 772
+        width: 392
+        height: 408
+      alignment: 9
+      pivot: {x: 0.5204081632653061, y: 0.5588235294117647}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bdacd6a204bf8bbe0000000000000000
+      internalID: -1461141826073408805
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayWater_PoorCondition_B_005
+      rect:
+        serializedVersion: 2
+        x: 1640
+        y: 348
+        width: 392
+        height: 408
+      alignment: 9
+      pivot: {x: 0.5204081632653061, y: 0.5686274509803921}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49da23ca294bca080000000000000000
+      internalID: -9174759798813315692
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayWater_PoorCondition_B_2_005
+      rect:
+        serializedVersion: 2
+        x: 1232
+        y: 344
+        width: 392
+        height: 408
+      alignment: 9
+      pivot: {x: 0.5204081632653061, y: 0.5686274509803921}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cfedf6ecc0cca7620000000000000000
+      internalID: 2772752875975073532
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayWater_PoorCondition_A_014
+      rect:
+        serializedVersion: 2
+        x: 1232
+        y: 8
+        width: 392
+        height: 320
+      alignment: 9
+      pivot: {x: 0.5204081632653061, y: 0.7125}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c345ae86a03988f0000000000000000
+      internalID: -537845188578163770
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayWater_PoorCondition_A_002
+      rect:
+        serializedVersion: 2
+        x: 1640
+        y: 8
+        width: 384
+        height: 324
+      alignment: 9
+      pivot: {x: 0.5104166666666666, y: 0.7283950617283951}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25c71257213bd5820000000000000000
+      internalID: 2908677826207120466
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayWater_PoorCondition_A_001
+      rect:
+        serializedVersion: 2
+        x: 824
+        y: 32
+        width: 380
+        height: 292
+      alignment: 9
+      pivot: {x: 0.5263157894736842, y: 0.8493150684931506}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b8bed87cad3a48c0000000000000000
+      internalID: -4014328306875844423
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayWater_PoorCondition_A_008
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 80
+        width: 392
+        height: 236
+      alignment: 9
+      pivot: {x: 0.5204081632653061, y: 0.9830508474576272}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 196b109e3b4a9af70000000000000000
+      internalID: 9199064806496253585
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayWater_PoorCondition_A_005
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 80
+        width: 392
+        height: 232
+      alignment: 9
+      pivot: {x: 0.5204081632653061, y: 0.9482758620689655}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a1a436f8431c1920000000000000000
+      internalID: 2962263858992161184
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      PlayWater_PoorCondition_B_013: 7138338908002529260
+      PlayWater_PoorCondition_B_014: 3969058565447050698
+      PlayWater_PoorCondition_B_2_000: -5335641638315767850
+      PlayWater_PoorCondition_B_2_001: -3880769515925959080
+      PlayWater_PoorCondition_B_2_002: -493371215928361561
+      PlayWater_PoorCondition_B_2_006: 3422284394375230308
+      PlayWater_PoorCondition_B_2_008: 2366751462766993787
+      PlayWater_PoorCondition_B_2_012: 2358216447064679490
+      PlayWater_PoorCondition_B_2_013: -2194613521716808766
+      PlayWater_PoorCondition_B_2_014: -1385705634291404139
+      PlayWater_PoorCondition_A_017: -2190496620190350069
+      PlayWater_PoorCondition_B_004: -7896207577852324777
+      PlayWater_PoorCondition_B_010: -5588170812813356150
+      PlayWater_PoorCondition_B_011: 7990793321112611090
+      PlayWater_PoorCondition_B_2_004: -6440407794193865452
+      PlayWater_PoorCondition_B_2_010: -7455846885545157415
+      PlayWater_PoorCondition_B_2_011: -5532986660100639431
+      PlayWater_PoorCondition_A_016: -1461141826073408805
+      PlayWater_PoorCondition_B_005: -9174759798813315692
+      PlayWater_PoorCondition_B_2_005: 2772752875975073532
+      PlayWater_PoorCondition_A_014: -537845188578163770
+      PlayWater_PoorCondition_A_002: 2908677826207120466
+      PlayWater_PoorCondition_A_001: -4014328306875844423
+      PlayWater_PoorCondition_A_008: 9199064806496253585
+      PlayWater_PoorCondition_A_005: 2962263858992161184
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

@@ -14,8 +14,10 @@ public sealed class SceneTransit : MonoBehaviour
 
     [Tooltip("加载内容单独渐变，避免和原场景的角色及文字重叠")]
     [SerializeField] private CanvasGroup content;
-    [Tooltip("桌宠图像与进食动作使用的物品图像")]
-    [SerializeField] private Image actor, food;
+    [Tooltip("从后到前依次为身体、物品和握住物品的双手")]
+    [SerializeField] private Image actor, food, hand;
+    /// <summary>上一张已经提交给画布的动作帧，避免每帧重建布局。</summary>
+    private int lastFrame = -1;
     [Tooltip("加载标题和提示文本")]
     [SerializeField] private TMP_Text heading, tip;
     [Tooltip("按跳动顺序排列的圆点")]
@@ -100,7 +102,8 @@ public sealed class SceneTransit : MonoBehaviour
         food.sprite = pendingFood?.asset as Sprite;
         pendingPose = pendingFood = null;
         actor.enabled = pose;
-        food.enabled = pose && food.sprite;
+        hand.enabled = food.enabled = false;
+        lastFrame = -1;
         elapsed = 0;
         RenderFrame();
         Canvas.ForceUpdateCanvases();
@@ -189,20 +192,38 @@ public sealed class SceneTransit : MonoBehaviour
     /// <summary>首帧和后续各帧使用同一套动作、食物位置和圆点采样</summary>
     private void RenderFrame()
     {
-        if (pose) actor.sprite = pose.Sample(elapsed);
-        if (food.enabled)
+        if (pose)
         {
-            float t = elapsed % pose.duration;
-            float bite = Mathf.Sin(t * Mathf.PI / .55f);
-            food.color = new Color(1, 1, 1, 1 - Mathf.InverseLerp(1.6f, 1.8f, t));
-            food.rectTransform.anchoredPosition = new Vector2(-4, Mathf.Lerp(44, 9, Mathf.Clamp01(t * 2.5f)) + 8 * bite);
-            food.rectTransform.localScale = Vector3.one * (.87f - .22f * Mathf.Floor(t / .6f));
+            int frame = pose.FrameIndex(elapsed);
+            if (frame != lastFrame)
+            {
+                lastFrame = frame;
+                actor.sprite = pose.frames[frame];
+                if (pose.meal != null && frame < pose.meal.Length)
+                    ShowMeal(pose.meal[frame]);
+            }
         }
         for (int i = 0; i < dots.Length; i++)
         {
             float hop = Mathf.Max(0, Mathf.Sin(elapsed * 7 - i * .85f));
             dots[i].anchoredPosition = new Vector2(24 * (i - 1), 10 * hop);
         }
+    }
+
+    /// <summary>按局内进食片段烘焙的同一帧摆放图标和双手，随主体等比缩放。</summary>
+    /// <param name="frame">对应当前身体姿势的前景数据。</param>
+    private void ShowMeal(LoadingPose.MealFrame frame)
+    {
+        hand.sprite = frame.hand;
+        hand.enabled = frame.hand;
+        food.enabled = food.sprite && frame.alpha > 0;
+        if (!food.enabled) return;
+
+        float width = actor.rectTransform.rect.width;
+        food.rectTransform.anchoredPosition = frame.offset * width;
+        food.rectTransform.sizeDelta = Vector2.one * (frame.size * width);
+        food.rectTransform.localRotation = Quaternion.Euler(0, 0, frame.angle);
+        food.color = new Color(1, 1, 1, frame.alpha);
     }
 
     #endregion

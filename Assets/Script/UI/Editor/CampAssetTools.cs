@@ -36,7 +36,9 @@ public static class CampAssetTools
     private static bool CanClearProgress() => !EditorApplication.isPlayingOrWillChangePlaymode;
 
     /// <summary>图集中每帧的边长，单位为像素</summary>
-    private const int Cell = 256;
+    private const int Cell = 248;
+    /// <summary>角色原画布的世界宽度，身体、食物和前景手势共用同一坐标系</summary>
+    private const float ActorSize = 10f;
     /// <summary>加载图集输出目录</summary>
     private const string Art = "Assets/Textures/UI/Loading";
     /// <summary>加载动作配置输出目录</summary>
@@ -72,9 +74,79 @@ public static class CampAssetTools
             pose.duration = clip.length;
             pose.frames = keys.Select(k => sprites[System.Array.IndexOf(frames, (Sprite)k.value)]).ToArray();
             pose.times = keys.Select(k => k.time).ToArray();
+            pose.meal = BakeMeal(clip, keys);
             EditorUtility.SetDirty(pose);
             AssetDatabase.SaveAssetIfDirty(pose);
         }
+    }
+
+    /// <summary>由身体切帧时间采样手部及食物轨道，加载界面无需依赖整套场景动画。</summary>
+    /// <param name="clip">当前动作的源片段。</param>
+    /// <param name="body">按时间排序的主体精灵关键帧。</param>
+    /// <returns>逐帧的前景数据，非进食动作返回空数组。</returns>
+    private static LoadingPose.MealFrame[] BakeMeal(AnimationClip clip, ObjectReferenceKeyframe[] body)
+    {
+        var binding = EditorCurveBinding.PPtrCurve("hand", typeof(SpriteRenderer), "m_Sprite");
+        var keys = AnimationUtility.GetObjectReferenceCurve(clip, binding);
+        if (keys == null || keys.Length == 0) return System.Array.Empty<LoadingPose.MealFrame>();
+
+        var hands = keys.Select(k => (Sprite)k.value).Where(s => s).Distinct().ToArray();
+        var atlas = BakeAtlas(clip.name + "_hands", hands);
+        var x = FoodCurve(clip, "m_LocalPosition.x");
+        var y = FoodCurve(clip, "m_LocalPosition.y");
+        var size = FoodCurve(clip, "m_LocalScale.x");
+        var angle = FoodCurve(clip, "localEulerAnglesRaw.z");
+        var alpha = AnimationUtility.GetEditorCurve(clip,
+            EditorCurveBinding.FloatCurve("eatingItem", typeof(SpriteRenderer), "m_Color.a"));
+
+        var result = new LoadingPose.MealFrame[body.Length];
+        int grip = 0;
+        for (int i = 0; i < body.Length; i++)
+        {
+            float time = body[i].time;
+            while (grip + 1 < keys.Length && keys[grip + 1].time <= time) ++grip;
+            int index = System.Array.IndexOf(hands, (Sprite)keys[grip].value);
+            result[i] = new LoadingPose.MealFrame
+            {
+                hand = index < 0 ? null : atlas[index],
+                offset = new Vector2(x.Evaluate(time), y.Evaluate(time)) / ActorSize,
+                size = size.Evaluate(time) / ActorSize,
+                angle = angle.Evaluate(time),
+                alpha = alpha.Evaluate(time)
+            };
+        }
+        return result;
+    }
+
+    /// <summary>读取物品子节点的动画曲线。</summary>
+    /// <param name="clip">包含物品轨道的进食片段。</param>
+    /// <param name="property">变换属性路径。</param>
+    /// <returns>用于采样物品姿势的曲线。</returns>
+    private static AnimationCurve FoodCurve(AnimationClip clip, string property) =>
+        AnimationUtility.GetEditorCurve(clip, EditorCurveBinding.FloatCurve("eatingItem", typeof(Transform), property));
+
+    /// <summary>按切片轴心还原角色画布，只复制本帧范围，防止相邻精灵混入透明区</summary>
+    /// <param name="source">动作图集上的身体或手部切片</param>
+    /// <param name="target">单帧缩放缓冲</param>
+    /// <param name="sheet">加载图集</param>
+    /// <param name="x">目标格左边缘</param>
+    /// <param name="y">目标格下边缘</param>
+    private static void CopyActorFrame(Sprite source, RenderTexture target, Texture2D sheet, int x, int y)
+    {
+        var texture = source.texture;
+        var size = new Vector2(texture.width, texture.height);
+        float side = ActorSize * source.pixelsPerUnit;
+        Vector2 origin = source.rect.min + source.pivot - Vector2.one * (side * .5f);
+        Graphics.Blit(texture, target, Vector2.one * side / size, origin / size);
+        RenderTexture.active = target;
+
+        Vector2 min = (source.rect.min - origin) * (Cell / side);
+        Vector2 max = (source.rect.max - origin) * (Cell / side);
+        int left = Mathf.Max(0, Mathf.FloorToInt(min.x));
+        int bottom = Mathf.Max(0, Mathf.FloorToInt(min.y));
+        int right = Mathf.Min(Cell, Mathf.CeilToInt(max.x));
+        int top = Mathf.Min(Cell, Mathf.CeilToInt(max.y));
+        sheet.ReadPixels(new Rect(left, bottom, right - left, top - bottom), x + left, y + bottom, false);
     }
 
     /// <summary>绘制帧序列并按帧名导入切片</summary>
@@ -84,9 +156,16 @@ public static class CampAssetTools
     private static Sprite[] BakeAtlas(string name, Sprite[] frames)
     {
         string path = Art + "/" + name + ".png";
-        int columns = Mathf.CeilToInt(Mathf.Sqrt(frames.Length));
-        int rows = Mathf.CeilToInt((float)frames.Length / columns);
-        var sheet = new Texture2D(columns * Cell, rows * Cell, TextureFormat.RGBA32, false);
+        // 保持整张图集宽高为二的幂，避免生成多级纹理时退回未压缩格式。
+        int columns = Mathf.NextPowerOfTwo(Mathf.CeilToInt(Mathf.Sqrt(frames.Length)));
+        int rows = Mathf.NextPowerOfTwo(Mathf.CeilToInt((float)frames.Length / columns));
+        // 透明边距隔开相邻帧，缩小加载界面时避免采到旁边的轮廓。
+        const int padding = 4;
+        const int stride = Cell + padding * 2;
+        var sheet = new Texture2D(columns * stride, rows * stride, TextureFormat.RGBA32, false);
+        // 裁切后只写入角色所在区域，未写入的透明边、空格和帧间距需要显式清空。
+        var pixels = sheet.GetRawTextureData<Color32>();
+        for (int i = 0; i < pixels.Length; i++) pixels[i] = default;
         var meta = new SpriteMetaData[frames.Length];
         var previous = RenderTexture.active;
         var target = RenderTexture.GetTemporary(Cell, Cell, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
@@ -94,12 +173,8 @@ public static class CampAssetTools
         {
             for (int j = 0; j < frames.Length; j++)
             {
-                int x = j % columns * Cell, y = j / columns * Cell;
-                var source = frames[j];
-                Vector2 size = new Vector2(source.texture.width, source.texture.height);
-                Graphics.Blit(source.texture, target, source.rect.size / size, source.rect.min / size);
-                RenderTexture.active = target;
-                sheet.ReadPixels(new Rect(0, 0, Cell, Cell), x, y, false);
+                int x = j % columns * stride + padding, y = j / columns * stride + padding;
+                CopyActorFrame(frames[j], target, sheet, x, y);
                 meta[j] = new SpriteMetaData { name = name + "_" + j.ToString("00"), rect = new Rect(x,y,Cell,Cell) };
             }
             sheet.Apply(false);
@@ -112,21 +187,31 @@ public static class CampAssetTools
             Object.DestroyImmediate(sheet);
         }
 
-        AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceSynchronousImport);
+        // 已有图集先替换切片再一起导入，避免缩小图集后按旧坐标越界切图。
         var importer = (TextureImporter)AssetImporter.GetAtPath(path);
+        if (!importer)
+        {
+            AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceSynchronousImport);
+            importer = (TextureImporter)AssetImporter.GetAtPath(path);
+        }
         importer.textureType = TextureImporterType.Sprite;
         importer.spriteImportMode = SpriteImportMode.Multiple;
         importer.alphaIsTransparency = true;
-        importer.mipmapEnabled = false;
+        importer.mipmapEnabled = true;
+        importer.mipmapFilter = TextureImporterMipFilter.KaiserFilter;
+        importer.mipMapBias = -.45f;
         importer.maxTextureSize = 2048;
         importer.textureCompression = TextureImporterCompression.CompressedHQ;
         importer.wrapMode = TextureWrapMode.Clamp;
-        importer.filterMode = FilterMode.Bilinear;
+        importer.filterMode = FilterMode.Trilinear;
 #pragma warning disable CS0618
         importer.spritesheet = meta;
 #pragma warning restore CS0618
         importer.SaveAndReimport();
-        return AssetDatabase.LoadAllAssetsAtPath(path).OfType<Sprite>().OrderBy(s => s.name).ToArray();
+        var sprites = AssetDatabase.LoadAllAssetsAtPath(path).OfType<Sprite>().OrderBy(s => s.name).ToArray();
+        if (sprites.Length != frames.Length)
+            throw new InvalidDataException($"加载图集 {path} 需要 {frames.Length} 帧，实际导入 {sprites.Length} 帧");
+        return sprites;
     }
 
     /// <summary>将词典文案同步到预制体文本组件</summary>
