@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' file:; img-src 'self' file:; style-src 'self' file:; object-src 'none'; base-uri 'none'; connect-src 'none'">
+<title>神秘猫的临时课堂 | 新手教学分镜</title>
+<link rel="stylesheet" href="分镜.css">
+<main>
+<header>
+ <div class="brand"><span class="cat" aria-hidden="true"></span><div><small>森林篇　/　新手教学</small><h1>神秘猫的临时课堂</h1></div></div>
+ <div class="tools">
+ <button id="ask">首次询问</button><button id="input" title="切换操作提示">键鼠版</button><button id="edit">编辑对白</button><button id="full">全屏预览</button>
+ </div>
+</header>
+<section id="viewer">
+ <canvas id="scene" width="1920" height="1080" tabindex="0" aria-label="新手教学演出，点按推进对白，按指引练习道具"></canvas>
+ <p id="load">正在准备森林素材…</p>
+ <button id="leave" title="退出全屏">收起</button>
+</section>
+<div class="transport">
+ <button id="play" aria-label="暂停或继续">暂停</button>
+ <button id="start" title="从开场重新播放">重播</button>
+ <select aria-label="预览速度" id="rate"><option value="1">1×</option><option value="1.5">1.5×</option><option value="2">2×</option><option value="4">4×</option></select>
+ <output id="status" aria-live="polite"></output>
+</div>
+<nav id="chapters" aria-label="跳转分镜"></nav>
+<footer>本地交互分镜　/　动作时机、地形和道具效果为预演，正式手感以 Unity 试走为准</footer>
+</main>
+<dialog id="guide"><div class="bar"><h2>道具图鉴</h2><button id="dismiss">关闭</button></div><div id="entries"></div></dialog>
+<dialog id="editor">
+<form id="form">
+ <div class="bar"><h2>对白与操作提示</h2><button type="button" id="close">关闭</button></div>
+ <div class="scroll">
+ <div class="fields"><label>说话人 <input id="speaker" required maxlength="16"></label><label>每秒字数 <input type="number" id="speed" min="4" max="60" required></label></div>
+ <p>点击继续的对白为 01–10，自动对白从打字结束后计时。应用仅在本页生效，保留修改请导出 JSON。</p>
+ <div id="lines"></div>
+ <h3>操作提示</h3><div class="hints"><b>Windows</b><b>Android</b></div><div id="hints"></div>
+ </div>
+ <div class="tools bottom"><button type="button" id="import">导入 JSON</button><input type="file" id="upload" accept=".json" hidden><button type="button" id="export">导出 JSON</button><button id="apply">应用修改</button></div>
+ <output id="message" role="alert"></output>
+</form>
+</dialog>
+<script src="剧本.js"></script><script src="演出.js"></script><script src="画面.js"></script><script src="控制.js"></script>
+</html>

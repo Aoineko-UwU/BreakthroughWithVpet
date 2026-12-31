@@ -36,7 +36,7 @@ input{margin:0;width:100%;height:30px;cursor:pointer;accent-color:var(--gold)}
 article{min-height:176px;display:grid;grid-template-columns:1.25fr 1fr;gap:48px;padding:26px 32px 28px;background:#2b233a;border-top:1px solid var(--line)}
 article p{color:#e3d7dd;margin-top:6px}
 #signal{color:var(--rose);margin-bottom:4px}
-footer{color:var(--dim);font-size:14px;flex-wrap:wrap;margin-top:16px}
+footer a{color:var(--gold)}footer{color:var(--dim);font-size:14px;flex-wrap:wrap;margin-top:16px}
 #meta{color:var(--dim);margin-top:5px;font-size:15px}
 @media(max-width:850px){main{padding:18px 14px}h1{font-size:25px}h2{font-size:19px}
 #segments{grid-template-columns:repeat(var(--m),1fr)}
@@ -58,7 +58,7 @@ header,footer{gap:9px}#pin{display:none}.row{padding-bottom:6px}}
 <div><small>错过操作时</small><p id="rescue"></p></div>
 </article>
 </section>
-<footer><span>点选路段或拖动滑块查看操作设计</span><span>横轴为世界坐标，高差与地标放大示意，时间为试走目标</span></footer>
+<footer><a href="新手教学/分镜.html">试播神秘猫的教学 ↗</a><span>点选路段或拖动滑块查看操作设计</span><span>横轴为位置示意，点击与冻结引导用时因人而异</span></footer>
 </main>
 <script>
 'use strict';
@@ -66,19 +66,21 @@ const byId=id=>document.getElementById(id);
 const routes = {
 story:{title:'溪边的断桥',summary:'随机补给　/　两面旗　/　自选难度',end:296,total:180,focus:120,
 steps:[
-[0,0,'林口','先把镜头拉远','看着萝莉丝自动前进，越过第一道缓坡。A 拉远，D 拉近，手机用缩放条。','第一段没有敌人和断崖，维持默认镜头也能走过。'],
+[0,0,'林口','先把镜头拉远','出生后走到 X 4，拾取地上的小背包就能永久拥有。A 拉远，D 拉近，手机用缩放条。','不论有没有玩过教学都能拿到。永久获得后不再重复生成。'],
 [44,24,'倒木林','试试选取和取消','选中任意一件道具，观察落点预览。先取消一次，等看清用途再放。','不要求消耗道具。抽到地球、扭蛋或传送珍珠时只提示查看图鉴。'],
 [92,50,'浅滩断桥','把木头横放在两岸之间','过旗后看桥桩。手里有木头就提前四秒放下，让两端搭在岸上。','没木头就走浅滩，沿缓坡绕回主路，只多花几秒。'],
 [146,84,'树根梯','跟着梯子上去','从浅滩回到林中，萝莉丝碰梯自动爬上树台。留意落脚处，等站稳再放道具。','梯顶设宽平台，滑落时从低处回到梯脚。攀爬期间不安排敌人。'],
 [192,112,'蛙鸣坡','看血量，再决定要不要喂','过第二面旗后遇见一只青蛙。萝莉丝会自动还击，受伤后可把金苹果放在她面前。','没抽到回血道具也有一段空路。战败从第二面旗重来，不重走前半程。'],
 [240,146,'灯火小屋','自己选一条路回家','最后一处断口不再弹操作提示。木头铺上路，弹簧借低处跳起，灯亮的小屋就是终点。','下层保留能走通的缓坡。最后十二个单位不放敌人，留出看清终点的时间。']
 ]},
-intro:{title:'营地外的练习路',summary:'可跳过　/　固定补给　/　独立进度',end:120,total:85,focus:50,
+intro:{title:'神秘猫的临时课堂',summary:'按剧情发放　/　自由练习　/　结算后回营地',end:108,total:122,focus:18,
 steps:[
-[0,0,'看路','萝莉丝自己走，你来看路','让她跑过树桩。试着拉远镜头，看见前方的桥桩，再拉回习惯的大小。','保持原镜头也能过第一段。提示随位置收起，随时可以跳过教学。'],
-[24,15,'搭桥','转一转，横放木头','选木头，转到水平，再放到两岸之间。第一次搭桥时萝莉丝会在桥头等你。','取消不消耗。掉进水里就补一根再试，也可选继续走浅滩。'],
-[60,40,'照料','受伤后，把苹果放到前面','经过练习旗，观察一次青蛙接触和自动还击。掉血后发一颗金苹果，等萝莉丝碰到。','苹果滚走可重试。没受伤就略过回血演示，练习失败回到旗边。'],
-[91,64,'试一试','最后这段交给你了','给一根木头，不再标落点。自己搭过第二个小沟，或让萝莉丝走低路抵达小屋。','两条路都算完成。到达后进入正常难度选择，不带入教学道具、生命和重生点。']
+[0,0,'营地开场','神秘猫接手讲解','先聚焦萝莉丝再稍稍拉远。点击推进前十句，依次聚焦道具栏、图鉴和缩放条。木头在讲解道具栏时出现。','任何位置都能继续。高亮只做展示，不会误开图鉴或把木头用掉。'],
+[7,25,'追上她','等一下，她跑了！','镜头停住，等萝莉丝走出画面才说追赶台词。两句话结束后用三秒追上她，此时她正被墙边的弹簧反复弹回。','弹簧固定朝左，持续工作到斜坡就位。先看清至少一次弹回，再冻结操作。'],
+[16,42,'搭斜坡','让木头右端翘起','选木头，向上转一格，沿虚线放成斜坡。墙面弹簧让开，萝莉丝沿木头走到上层。','角度或位置不合适就保留预览。等她走上平台再进入下一段。'],
+[29,60,'雷击与投喂','把金苹果放到她头顶','闪电扣掉一半生命。等神秘猫说完三句，暂停并给金苹果。选中后在她头顶放下，等实际进食回血。','掉偏可重试。金苹果按普通难度回复十点，血量由十五变为二十五。'],
+[39,77,'小背包','把炸弹存起来','获得一格小背包，点击收下后把道具栏里的炸弹拖进背包。最后一句结束，六种道具开始随机补给。','落在背包外不消耗炸弹，练习存放期间不会点燃。'],
+[47,91,'自由练习','过蛙群，爬梯子，飘向终点','从斜坡走到平地，遇到两只青蛙。之后登梯上空中平台，离开平台飘落，抵达小屋。结算后点击返回主菜单。','神秘猫不再插话。可以取出炸弹对付青蛙，也能让萝莉丝自己反击。']
 ]}};
 const canvas=byId('map'),ctx=canvas.getContext('2d'),slider=byId('position');
 ctx.imageSmoothingEnabled=false;
@@ -91,7 +93,7 @@ const parts={oak:[316,240,200,220],cabin:[8,252,248,204],stone:[8,464,136,104],s
 caps:[656,80,76,56],log:[264,468,136,80],bush:[544,144,136,88],pine:[8,8,152,236],willow:[524,240,208,216],
 birch:[168,8,140,236],fern:[748,350,116,74],alder:[748,188,148,154],moss:[748,432,104,66]};
 const storyLine=[[0,111],[22,111],[32,99],[58,99],[66,105],[78,105],[86,99],[118,99],[119,117],[123,117],[127,99],[143,99],[153,111],[165,111],[166,87],[182,87],[190,99],[226,99],[236,111],[258,111],[260,125],[265,125],[272,111],[296,111]];
-const introLine=[[0,111],[46,111],[47,124],[50,124],[53,111],[71,111],[76,103],[87,103],[92,111],[101,111],[102,124],[105,124],[108,111],[120,111]];
+const introLine=[[0,111],[20,111],[20.01,96],[49,96],[58,109],[108,109]];
 let route,story,line,ready=false;
 const sx=x=>Math.round(24+x*592/route.end);
 function sy(x){
@@ -115,17 +117,17 @@ function draw(at){
  }
  const props=story?
  [[-4,'oak',71],[12,'stump',18],[21,'caps',12],[36,'pine',38],[42,'bush',20],[57,'birch',34],[71,'log',28],[83,'alder',38],[107,'willow',45],[114,'fern',12],[134,'moss',20],[146,'pine',28],[156,'bush',22],[173,'oak',65],[182,'caps',11],[198,'stump',15],[222,'alder',33],[233,'fern',22],[242,'pine',37],[253,'stone',14],[275,'birch',43],[291,'cabin',60],[303,'pine',36]]:
- [[-3,'oak',74],[5,'caps',12],[13,'pine',34],[22,'alder',45],[29,'stump',16],[38,'willow',58],[43,'fern',14],[56,'moss',17],[63,'birch',37],[79,'oak',59],[84,'bush',17],[91,'pine',41],[96,'log',22],[115,'cabin',64],[122,'pine',52]];
+ [[-3,'oak',58],[6,'stump',13],[12,'caps',12],[26,'birch',37],[35,'alder',34],[43,'bush',18],[47,'pine',36],[56,'fern',16],[68,'willow',52],[76,'moss',14],[88,'bush',18],[95,'birch',33],[105,'cabin',60]];
  for(const p of props)plant(...p);
  for(let i=0;i<640;i++){
   const y=sy((i-24)*route.end/592);
   ctx.drawImage(art[2],(i*2)%192,0,2,148,i,y,1,74);
  }
- for(const x of story?[94,192]:[61]){
+ for(const x of story?[94,192]:[]){
   const px=sx(x),y=sy(x);
   box(px-1,y-24,2,24,'#ffdc91');box(px-1,y-24,13,8,'#ff9b92');box(px+9,y-22,4,6,'#c85f75');
  }
- for(const x of story?[120,262]:[48,104]){
+ for(const x of story?[120,262]:[]){
   const px=sx(x),y=sy(x-3);
   const span=story?6:12;
   box(px-span+2,y+9,2*span-4,4,'#86c6c8');
@@ -137,17 +139,33 @@ function draw(at){
   if(x<route.end*.6)for(let i=-span;i<span;i+=4)box(px+i,y-2,3,1,'#fff6b1');
  }
  if(story){
-  const x=sx(165);
-  for(const n of [0,7])box(x-7+n,83,2,29,'#c8794d');
-  for(let i=0;i<6;i++)box(x-7,85+i*5,9,2,'#ffd289');
+  const px=sx(4),py=sy(4);
+  box(px-5,py-11,11,11,'#4d2235');box(px-4,py-10,9,7,'#ed885f');
+  box(px-2,py-13,5,3,'#60334a');box(px-1,py-8,3,3,'#ffec75');
+  box(px,py-20,1,5,'#ffec75');box(px-2,py-18,5,1,'#ffec75');
+ }else{
+  const wall=sx(20);
+  box(wall-7,103,7,5,'#ee6c5e');box(wall-9,101,3,9,'#f9c076');
+  for(let j=0;j<32;j++)box(wall-31+j,109-Math.floor(j*.47),2,3,'#ffce80');
+  for(let i=0;i<12;i++)box(sx(30)+Math.floor((i%6)*-.8),62+i*2,i===6?7:3,3,'#fff7ab');
+  box(sx(81),74,sx(92)-sx(81),5,'#83465a');
+  box(sx(81),73,sx(92)-sx(81),2,'#c4d26e');
  }
- const frog=story?212:69;
- ctx.drawImage(art[4],sx(frog)-8,sy(frog)-16,16,16);
+ const ladder=sx(story?165:81),top=story?83:72;
+ for(const n of [0,7])box(ladder-7+n,top,2,110-top,'#c8794d');
+ for(let i=top+2;i<110;i+=5)box(ladder-7,i,9,2,'#ffd289');
+ for(const frog of story?[212]:[63,72])ctx.drawImage(art[4],sx(frog)-8,sy(frog)-16,16,16);
  ctx.drawImage(art[3],21,sy(0)-18,18,18);
  for(const [x] of route.steps){
   box(sx(x),137,1,8,'#826783');
  }
- const x=sx(at),y=sy(at);
+ const x=sx(at);
+ let y=sy(at);
+ if(!story){
+  if(at>=14&&at<=20)y=Math.round(111-15*(at-14)/6);
+  if(at>=81&&at<=92)y=73;
+  if(at>92&&at<97)y=Math.round(73+7.2*(at-92));
+ }
  box(x-4,y-4,9,9,'#251830');box(x-3,y-3,7,7,'#fff1c6');box(x-2,y-2,5,5,'#ff967b');
  box(x-1,y+6,3,150-y,'#ffdc91');
 }
