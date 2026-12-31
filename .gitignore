@@ -44,3 +44,21 @@ ServerData/
 
 # Local Codex MCP diagnostics
 /.codex-work/
+
+# 按 .Work/技术/Unity插件接入.md 从本机资源包恢复，不将第三方原件随仓库分发
+/Assets/Plugins/Graphy/
+/Assets/Plugins/Graphy.meta
+/Assets/Plugins/EditorAttributes/
+/Assets/Plugins/EditorAttributes.meta
+/Assets/Plugins/Febucci/Text Animator/
+/Assets/Plugins/Febucci/Text Animator.meta
+/Assets/Plugins/Febucci.meta
+/Assets/Plugins/Sirenix/
+/Assets/Plugins/Sirenix.meta
+/Assets/Plugins/CampPluginSetup/
+/Assets/Plugins/CampPluginSetup.meta
+/Assets/AssetKits/ParticleImage/
+/Assets/AssetKits/ParticleImage.meta
+/Assets/AssetKits.meta
+/Assets/Shapes/
+/Assets/Shapes.meta
