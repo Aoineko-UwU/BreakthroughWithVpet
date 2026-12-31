@@ -14,4 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier:
   progressStartX: 0
   progressEndX: 108
-  bgmAddress: GameMusic
+  bgmAddress: bgm_Tutorial

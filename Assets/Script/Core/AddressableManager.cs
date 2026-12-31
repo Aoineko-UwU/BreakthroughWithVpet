@@ -190,7 +190,11 @@ public sealed class AddressableManager : Singleton<AddressableManager>
             }
             Require<AudioClip>("button_click");
             Require<AudioClip>(plan.Music);
-            if (!plan.IsMenu)
+            if (plan.IsMenu)
+            {
+                foreach (string track in SceneContent.MenuPlaylist) Require<AudioClip>(track);
+            }
+            else
             {
                 Require<AudioClip>("cat01");
                 Require<AudioClip>("cat02");

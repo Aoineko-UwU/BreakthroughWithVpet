@@ -18,7 +18,7 @@ Windows 通过 Steam 分发本地程序和本地 Addressables 的方案已完成
 `SceneContent.ForLevel` 为将来的正式壳场景提供入口。`LevelRoute` 挂在单关预制体根部，绑定出生点、终点、地图配置及背景渲染器。`GameManager` 只复制该关配置，进度范围来自标记点。正式场景尚未创建，给下面示例中的关卡配置、场景和地址登记好资源后才可使用。
 
 ```csharp
-var route = SceneContent.ForLevel("Classic", "Forest/1-1", "Theme/Forest/Shore", "Level/Forest/1-1", "GameMusic");
+var route = SceneContent.ForLevel("Classic", "Forest/1-1", "Theme/Forest/Shore", "Level/Forest/1-1", "bgm_Forest");
 SceneTransit.Go(route);
 ```
 

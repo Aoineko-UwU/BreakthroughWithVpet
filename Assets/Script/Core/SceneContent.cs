@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
@@ -11,6 +12,15 @@ public sealed class SceneContent
 
     /// <summary>菜单场景名</summary>
     public const string Menu = "0_MainMenu";
+    /// <summary>标题页轮播曲目。和营地共用场景，切换存档时仍需保留整组地址</summary>
+    public static readonly IReadOnlyList<string> MenuPlaylist = Array.AsReadOnly(new[]
+    {
+        "bgm_Mainmenu_01", "bgm_Mainmenu_02", "bgm_Mainmenu_03"
+    });
+    /// <summary>进入冒险营地后循环播放的单曲</summary>
+    public const string CampMusic = "bgm_Camp";
+    /// <summary>为商店预留，商店开放后再按需加载</summary>
+    public const string ShopMusic = "bgm_Shop";
     /// <summary>可领取永久背包的关卡编号</summary>
     public const string FirstForest = "Forest/1-1";
     /// <summary>场景、主题、关卡及实际地址</summary>
@@ -66,7 +76,7 @@ public sealed class SceneContent
     public static SceneContent ForMenu(string level)
     {
         string theme = ThemeOf(level);
-        return new SceneContent(Menu, theme, "", "Camp/" + theme + "/Vista", null, "MenuMusic");
+        return new SceneContent(Menu, theme, "", "Camp/" + theme + "/Vista", null, CampMusic);
     }
 
     /// <summary>为菜单或教学准备实际资源，正式关卡重试时沿用上次清单</summary>
@@ -76,7 +86,7 @@ public sealed class SceneContent
     {
         if (target == Menu) return ForMenu(GameProgress.Current.Level);
         if (target == TutorialProgress.SceneName)
-            return new SceneContent(target, "Forest", "Tutorial", ForestShore, "Level/Tutorial/Grove", "GameMusic");
+            return new SceneContent(target, "Forest", "Tutorial", ForestShore, "Level/Tutorial/Grove", "bgm_Tutorial");
         var active = AddressableManager.Instance?.Active;
         if (active != null && active.Scene == target) return active;
         throw new ArgumentException("正式关卡需要提供关卡清单", nameof(target));

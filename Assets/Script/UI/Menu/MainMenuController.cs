@@ -66,9 +66,8 @@ public sealed class MainMenuController : MonoBehaviour
         camp = Instantiate(campPrefab);
         camp.Initialize(camera, mainMenuView);
         mainMenuView.PlayIntro();
-        AudioManager.Instance.AdjustBGMVolume(1f);
         AudioManager.Instance.ClearBGM();
-        AudioManager.Instance.PlayBGM("MenuMusic");
+        AudioManager.Instance.PlayMenuMusic();
     }
 
     /// <summary>处理退出当前弹窗的返回键</summary>
@@ -123,6 +122,8 @@ public sealed class MainMenuController : MonoBehaviour
     private void EnterCamp(bool tutorial)
     {
         inCamp = true;
+        // 手册直接出发时沿用标题曲淡出，避免只响半秒的营地前奏。
+        if (!tutorial) StartCoroutine(ChangeMusic(true));
         mainMenuView.Travel(camp, true, tutorial ? (System.Action)BeginTutorial : null);
     }
 
@@ -131,7 +132,34 @@ public sealed class MainMenuController : MonoBehaviour
     {
         if (!Available || !inCamp) return;
         inCamp = false;
+        StartCoroutine(ChangeMusic(false));
         mainMenuView.Travel(camp, false);
+    }
+
+    /// <summary>在镜头推拉期间淡出旧曲，再淡入目标界面的音乐。</summary>
+    /// <param name="enter">进入营地时为真，返回标题时为假。</param>
+    /// <returns>跟随菜单动画使用不受暂停影响的时间。</returns>
+    private IEnumerator ChangeMusic(bool enter)
+    {
+        var audio = AudioManager.Instance;
+        const float half = .3f;
+        for (float t = 0; t < half; t += Time.unscaledDeltaTime)
+        {
+            if (SceneTransit.Busy) yield break;
+            audio.AdjustBGMVolume(1f - t / half);
+            yield return null;
+        }
+        if (SceneTransit.Busy) yield break;
+        audio.AdjustBGMVolume(0f);
+        if (enter) audio.PlayBGM(SceneContent.CampMusic);
+        else audio.PlayMenuMusic();
+        for (float t = 0; t < half; t += Time.unscaledDeltaTime)
+        {
+            if (SceneTransit.Busy) yield break;
+            audio.AdjustBGMVolume(t / half);
+            yield return null;
+        }
+        audio.AdjustBGMVolume(1f);
     }
 
     /// <summary>打开当前账号的三位置选择器</summary>

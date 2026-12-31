@@ -33,6 +33,15 @@ public class AudioManager : Singleton<AudioManager>
     [Header("Background Music")]
     [SerializeField] private AudioSource bgmAudioSource;
 
+    /// <summary>标题页选曲独立于玩法随机数，切换营地后继续这一轮</summary>
+    private readonly System.Random musicRandom = new();
+    private readonly List<string> remainingTracks = new();
+    private string lastMenuTrack;
+    /// <summary>只有标题页自然播完才换曲，暂停与切后台不消耗曲目</summary>
+    private bool playingMenu, bgmPaused, applicationPaused;
+    /// <summary>转场淡出与设置中的音量独立，换曲时仍沿用当前倍率</summary>
+    private float bgmMultiplier = 1f;
+
     #endregion
 
     #region 用户音量读取
@@ -281,21 +290,59 @@ public class AudioManager : Singleton<AudioManager>
 
     #region 背景音乐与音量设置
 
+    /// <summary>每轮随机播完全部标题曲，新一轮首曲避开上一轮末曲。</summary>
+    public void PlayMenuMusic()
+    {
+        if (remainingTracks.Count == 0)
+            remainingTracks.AddRange(SceneContent.MenuPlaylist);
+
+        int index;
+        do
+        {
+            index = musicRandom.Next(remainingTracks.Count);
+        } while (remainingTracks.Count > 1 && remainingTracks[index] == lastMenuTrack);
+        lastMenuTrack = remainingTracks[index];
+        remainingTracks.RemoveAt(index);
+        PlayTrack(lastMenuTrack, false);
+    }
+
+    /// <summary>标题曲播放结束后接下一首，单曲循环交给音源处理。</summary>
+    private void Update()
+    {
+        if (playingMenu && !bgmPaused && !applicationPaused && !AudioListener.pause &&
+            bgmAudioSource && !bgmAudioSource.isPlaying)
+            PlayMenuMusic();
+    }
+
+    /// <summary>记录应用是否在后台，避免系统暂停播放时跳曲。</summary>
+    /// <param name="paused">系统是否暂停应用。</param>
+    private void OnApplicationPause(bool paused) => applicationPaused = paused;
+
     /// <summary>
-    /// 请求加载背景音乐，在回调中设置用户音量并播放。
+    /// 退出标题轮播，循环播放指定的背景音乐。
     /// </summary>
     /// <param name="address">Addressables 背景音乐资源地址。</param>
-    public void PlayBGM(string address)
+    public void PlayBGM(string address) => PlayTrack(address, true);
+
+    /// <summary>仅允许最近一次请求接管背景音源。</summary>
+    /// <param name="address">背景音乐资源地址。</param>
+    /// <param name="loop">单曲循环时为真，标题曲播完后改由轮播接管。</param>
+    private void PlayTrack(string address, bool loop)
     {
+        playingMenu = false;
+        bgmPaused = false;
         int request = ++requestId;
         RequestClip(address, clip =>
         {
             if (request != requestId || bgmAudioSource == null)
                 return;
 
-            bgmAudioSource.volume = _currentBgmVolume;
+            bgmAudioSource.volume = _currentBgmVolume * bgmMultiplier;
+            bgmAudioSource.loop = loop;
             bgmAudioSource.clip = clip;
             bgmAudioSource.Play();
+            if (bgmPaused) bgmAudioSource.Pause();
+            playingMenu = !loop;
         });
     }
 
@@ -305,6 +352,8 @@ public class AudioManager : Singleton<AudioManager>
     public void ClearBGM()
     {
         ++requestId;
+        playingMenu = bgmPaused = false;
+        bgmMultiplier = 1f;
         if (bgmAudioSource == null)
             return;
 
@@ -318,8 +367,8 @@ public class AudioManager : Singleton<AudioManager>
     /// <param name="volumeMultiplier">临时音量倍率，使用前限制在零到一。</param>
     public void AdjustBGMVolume(float volumeMultiplier)
     {
-        float adjustedVolume = Mathf.Clamp01(volumeMultiplier) * _currentBgmVolume;
-        bgmAudioSource.volume = adjustedVolume;
+        bgmMultiplier = Mathf.Clamp01(volumeMultiplier);
+        bgmAudioSource.volume = bgmMultiplier * _currentBgmVolume;
     }
 
     /// <summary>
@@ -328,6 +377,7 @@ public class AudioManager : Singleton<AudioManager>
     /// <param name="isPause">为 true 时暂停，为 false 时继续。</param>
     public void PauseOrContinueBGM(bool isPause)
     {
+        bgmPaused = isPause;
         if (isPause)
             bgmAudioSource.Pause();
         else
@@ -341,7 +391,7 @@ public class AudioManager : Singleton<AudioManager>
     public void SetBgmVolume(float volume)
     {
         _currentBgmVolume = Mathf.Clamp01(volume);
-        bgmAudioSource.volume = _currentBgmVolume;
+        bgmAudioSource.volume = _currentBgmVolume * bgmMultiplier;
         PlayerPrefs.SetFloat("Volume.Music", _currentBgmVolume);
     }
 
