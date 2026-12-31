@@ -63,8 +63,8 @@ function tutor(mood){
    stamp(18,29,['pkkkkp','kfwddk','.pccp.','..pp..']);
  }else if(mood==='Shock'){
    eyes(['..ppp...','..kkkk..','.kwwwwk.','.kwpawwk','.kwakewk','.kweeywk','..wwwwk.']);
-   // 惊呼保留上唇、暗口腔和一条短舌尖，避免上下对称的菱形。
-   stamp(19,29,['.pp.','pkkp','pccp','.pp.']);
+   // 惊讶靠睁大的眼睛和微张的嘴表现，单线留白避免缩小时形成红唇。
+   stamp(19,30,['.kk.','k..k']);
  }else if(mood==='Sleep'){
    eyes(['........','........','........','........','k.....k.','.kkkkk..']);
    // 困倦时嘴巴自然合上，嘴角略抬，留出下颌处的肤色。
