@@ -259,6 +259,46 @@
     {
       "key": "cancel",
       "value": "取消"
+    },
+    {
+      "key": "modes",
+      "value": "选择模式"
+    },
+    {
+      "key": "tutorial",
+      "value": "新手教程"
+    },
+    {
+      "key": "classic",
+      "value": "经典模式"
+    },
+    {
+      "key": "random",
+      "value": "随机模式"
+    },
+    {
+      "key": "firstRun",
+      "value": "首次游玩推荐"
+    },
+    {
+      "key": "playing",
+      "value": "开始教学"
+    },
+    {
+      "key": "building",
+      "value": "开发中"
+    },
+    {
+      "key": "tutorialDesc",
+      "value": "跟神秘猫学会照顾萝莉丝"
+    },
+    {
+      "key": "classicDesc",
+      "value": "陪萝莉丝穿过四季"
+    },
+    {
+      "key": "randomDesc",
+      "value": "用种子开启一段新旅程"
     }
   ]
 }

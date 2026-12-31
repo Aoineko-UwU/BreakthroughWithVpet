@@ -13,6 +13,8 @@ public class DragController : Singleton<DragController>
 
     /// <summary>当前创建或持有的半透明拖拽预览对象。</summary>
     private GameObject previewItem;
+    /// <summary>记录实际来源，允许背包与道具栏存在同款道具</summary>
+    private int sourceIndex;
 
     /// <summary>半透明物品精灵。</summary>
     private SpriteRenderer preItemSprite;
@@ -44,7 +46,7 @@ public class DragController : Singleton<DragController>
 
         vpet = GameObject.FindGameObjectWithTag("Vpet");  //获取桌宠的游戏对象
         inv = FindObjectOfType<InventoryManager>(); //获取场景内的物品栏管理器
-        slotUIs = FindObjectsOfType<SlotUI>();
+        slotUIs = FindObjectsOfType<SlotUI>(true);
     }
 
     /// <summary>
@@ -52,8 +54,50 @@ public class DragController : Singleton<DragController>
     /// </summary>
     void Update()
     {
-        if (!previewItem || Time.timeScale == 0 || SceneTransit.Busy) return;
+        if (!previewItem || Time.timeScale == 0 || SceneTransit.Busy || Input.touchCount > 1) return;
         PreItemAndCheckKey();
+    }
+
+    #endregion
+
+    #region 手势放置与中断
+
+    /// <summary>松手时优先存放，拖入其他界面不会向场景投放</summary>
+    /// <param name="index">最初按住的格子</param>
+    /// <param name="eventData">松手位置和按键</param>
+    public void Drop(int index, PointerEventData eventData)
+    {
+        if (!isSelected || index != sourceIndex || eventData.button != PointerEventData.InputButton.Left) return;
+        var point = eventData.position;
+        if (!GameViewport.Contains(point) || Time.timeScale == 0 || SceneTransit.Busy ||
+            !GameManager.Instance.isAllowPlayerControl || Input.touchCount > 1 ||
+            (Input.touchCount == 1 && Input.GetTouch(0).phase == TouchPhase.Canceled))
+        {
+            CancelDrag();
+            return;
+        }
+        foreach (var slot in slotUIs)
+        {
+            if (!slot.isActiveAndEnabled || !RectTransformUtility.RectangleContainsScreenPoint(
+                    (RectTransform)slot.transform, point, eventData.pressEventCamera)) continue;
+            if (inv.At(index) == currentItemData && inv.Move(index, slot.index))
+                AudioManager.Instance.PlaySound("pickItem");
+            CancelDrag();
+            return;
+        }
+        if (OverUI(point)) { CancelDrag(); return; }
+        var world = Camera.main.ScreenToWorldPoint(point);
+        previewItem.transform.position = new Vector3(world.x, world.y, 0);
+        Physics2D.SyncTransforms();
+        CheckPlaceItem();
+        TryPlaceItem();
+    }
+
+    /// <summary>应用切到后台时放弃本次拖动</summary>
+    /// <param name="focus">是否仍拥有焦点</param>
+    private void OnApplicationFocus(bool focus)
+    {
+        if (!focus && isSelected) CancelDrag();
     }
 
     #endregion
@@ -68,11 +112,13 @@ public class DragController : Singleton<DragController>
     /// </summary>
     /// <param name="preview">已创建的预览对象；为空时忽略请求。</param>
     /// <param name="data">预览对应的物品数据；为空时忽略请求。</param>
-    public void BeginDrag(GameObject preview, ItemData data)
+    /// <param name="index">道具来源格</param>
+    public void BeginDrag(GameObject preview, ItemData data, int index)
     {
         if (preview == null || data == null)
             return;
 
+        sourceIndex = index;
         previewItem = preview;                                      //获取预览道具GameObject
         currentItemData = data;                                     //获取预览道具的道具数据
         preItemSprite = previewItem.GetComponent<SpriteRenderer>(); //获取预览道具的精灵渲染
@@ -222,7 +268,7 @@ public class DragController : Singleton<DragController>
             return;
         }
 
-        int itemIndex = inv.slots.IndexOf(currentItemData);
+        int itemIndex = inv.At(sourceIndex) == currentItemData ? sourceIndex : -1;
         if (itemIndex < 0)
         {
             CancelDrag();
@@ -249,7 +295,7 @@ public class DragController : Singleton<DragController>
             else if (currentItemData.placement == ItemPlacement.Throw)
             {
                 //处理点击投掷效果
-                Vector3 mouseWorldPosition = Camera.main.ScreenToWorldPoint(Input.mousePosition);   //获取鼠标坐标
+                Vector3 mouseWorldPosition = previewItem.transform.position;   //获取鼠标坐标
                 mouseWorldPosition.z = 0;  // 保证z轴为0
 
                 Vector2 dir = (mouseWorldPosition - vpet.transform.position).normalized;    // 计算从Vpet到鼠标的方向

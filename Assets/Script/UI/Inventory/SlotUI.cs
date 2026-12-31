@@ -1,11 +1,12 @@
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 /// <summary>
 /// 物品栏格子类
 /// - 显示单个格子的图标与选中框，并创建道具拖拽预览。
 /// </summary>
-public class SlotUI : MonoBehaviour
+public class SlotUI : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
 {
     #region 配置与运行状态
 
@@ -43,11 +44,29 @@ public class SlotUI : MonoBehaviour
     public void ClickSlot()
     {
         if (inv == null || GameManager.Instance == null || DragController.Instance == null) return;
-        if (!GameManager.Instance.isAllowPlayerControl) return;
-        if (index + 1 > inv.slots.Count) return;        // 若没有道具
-        if (DragController.Instance.isSelected) return; // 已在拖动中
+        if (!GameManager.Instance.isAllowPlayerControl || Time.timeScale == 0 || SceneTransit.Busy) return;
+        if (DragController.Instance.isSelected) return;
+        BeginDrag(inv.At(index));
+    }
 
-        BeginDrag(inv.slots[index]);
+    /// <summary>拖出物品时复用点选预览，并阻止松开触发第二次点选</summary>
+    /// <param name="eventData">起始手指或鼠标</param>
+    public void OnBeginDrag(PointerEventData eventData)
+    {
+        if (eventData.button != PointerEventData.InputButton.Left || Input.touchCount > 1) return;
+        eventData.eligibleForClick = false;
+        ClickSlot();
+    }
+
+    /// <summary>让事件系统持续向原格发送松手事件</summary>
+    /// <param name="eventData">由拖动控制器更新预览</param>
+    public void OnDrag(PointerEventData eventData) { }
+
+    /// <summary>以松手位置区分转移与使用</summary>
+    /// <param name="eventData">本次拖动的落点</param>
+    public void OnEndDrag(PointerEventData eventData)
+    {
+        if (DragController.Instance) DragController.Instance.Drop(index, eventData);
     }
 
     /// <summary>
@@ -97,7 +116,7 @@ public class SlotUI : MonoBehaviour
         previewItem.tag = "Ignore";
 
         // 将预览交给拖拽控制器，由其逐帧处理输入。
-        DragController.Instance.BeginDrag(previewItem, data);
+        DragController.Instance.BeginDrag(previewItem, data, index);
         SetActiveOfSelectedFrame(true);
 
         // 播放选中音效

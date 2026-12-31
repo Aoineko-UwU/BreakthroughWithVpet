@@ -35,7 +35,8 @@ public class InventoryManager : Singleton<InventoryManager>
         if (Instance != this)
             return;
 
-        slotUIs = FindObjectsOfType<SlotUI>();
+        while (slots.Count < totalSlotCount) slots.Add(null);
+        slotUIs = FindObjectsOfType<SlotUI>(true);
     }
 
     /// <summary>
@@ -43,7 +44,8 @@ public class InventoryManager : Singleton<InventoryManager>
     /// </summary>
     private void Start()
     {
-        InitValueBasedDifficulty(); //初始化数值
+        InitValueBasedDifficulty();
+        RefreshUI();
     }
 
     /// <summary>
@@ -94,10 +96,11 @@ public class InventoryManager : Singleton<InventoryManager>
     /// </summary>
     private void TryAddRandomItem()
     {
-        if (slots.Count >= totalSlotCount) return;      //若物品栏已满则不添加新物品
+        int empty = slots.IndexOf(null);
+        if (empty < 0 || allItemPool.Count == 0) return;
 
         int rand = Random.Range(0, allItemPool.Count);  //随机获取物品池相关的ID随机数
-        slots.Add(allItemPool[rand]);                   //添加到物品栏
+        slots[empty] = allItemPool[rand];                   //添加到物品栏
         RefreshUI();                                    //刷新UI
     }
 
@@ -106,64 +109,76 @@ public class InventoryManager : Singleton<InventoryManager>
     #region 物品操作与界面同步
 
     /// <summary>
-    /// 移除有效索引处的物品并刷新图标；越界时输出警告。
+    /// 清空指定格子并刷新图标，其他格子保留原位。
     /// </summary>
     /// <param name="index">待移除物品在列表中的零基索引。</param>
     public void RemoveAt(int index)
     {
-        if (index < 0 || index >= slots.Count)
-        {
-            Debug.LogWarning($"尝试移除无效的物品栏索引：{index}");
-            return;
-        }
-
-        slots.RemoveAt(index);      //移除物品栏物品
-        RefreshUI();                //刷新UI
+        if (index == totalSlotCount) stored = null;
+        else if (index >= 0 && index < slots.Count) slots[index] = null;
+        RefreshUI();
     }
 
-    /// <summary>
-    /// 按格子索引同步物品图标，超出物品数量的格子隐藏图标；不修改选中框。
-    /// </summary>
-    public void RefreshUI()
+    /// <summary>本场景额外开放的单格背包，和普通格分开补货</summary>
+    private bool hasBag;
+    /// <summary>临时保存的物品，不写入存档</summary>
+    private ItemData stored;
+
+    /// <summary>领取本局的小背包</summary>
+    public void EquipBag() => hasBag = true;
+
+    /// <summary>索引紧跟道具栏的格子代表背包</summary>
+    /// <param name="index">格子索引</param>
+    /// <returns>具体格子的内容，空格或无效索引返回空</returns>
+    public ItemData At(int index) => index == totalSlotCount && hasBag ? stored :
+        index >= 0 && index < totalSlotCount ? slots[index] : null;
+
+    /// <summary>只允许移入空格，物品相同也按实际来源扣除</summary>
+    /// <param name="from">原格</param>
+    /// <param name="to">目标格</param>
+    /// <returns>是否成功移动</returns>
+    public bool Move(int from, int to)
     {
-        foreach(SlotUI slot in slotUIs)
-        {
-            int i = slot.index;     //物品栏的索引(第几格)(第一格物品栏index值为0)
-
-            if(i < slots.Count)     //对应格子的物品栏与后台Slot进行匹配
-            {
-                slot.SetItemImage(slots[i]);
-            }
-            else
-            {
-                slot.SetItemImage(null);
-            }
-
-        }
-
-    }
-
-    /// <summary>
-    /// 物品栏有空位时追加指定条目并刷新图标，不在此处校验物品是否为空。
-    /// </summary>
-    /// <param name="item">待追加的物品数据。</param>
-    /// <returns>有空位且完成追加时为 true，物品栏已满时为 false。</returns>
-    public bool TryAddSpecificItem(ItemData item)
-    {
-        if (slots.Count >= totalSlotCount)
-        {
-            return false;
-        }
-
-        slots.Add(item);    //添加物品
-        RefreshUI();        //刷新UI显示
+        var item = At(from);
+        if (!item || to < 0 || to >= totalSlotCount + (hasBag ? 1 : 0) || At(to)) return false;
+        if (to == totalSlotCount) stored = item;
+        else slots[to] = item;
+        RemoveAt(from);
         return true;
     }
 
-    /// <summary>
-    /// 从物品池随机读取一个条目，不修改物品栏；要求物品池非空。
-    /// </summary>
-    /// <returns>抽中的物品数据引用。</returns>
+    /// <summary>刷新道具栏和背包图标</summary>
+    public void RefreshUI()
+    {
+        foreach (var slot in slotUIs) slot.SetItemImage(At(slot.index));
+    }
+
+    /// <summary>地面掉落物优先收进空背包</summary>
+    /// <param name="item">掉落物数据</param>
+    /// <returns>双满时返回失败以保留掉落物</returns>
+    public bool TryPickup(ItemData item)
+    {
+        if (!item || !GameManager.Instance.isAllowPlayerControl) return false;
+        if (!hasBag || stored) return TryAddSpecificItem(item);
+        stored = item;
+        RefreshUI();
+        return true;
+    }
+
+    /// <summary>将指定道具放入道具栏的第一个空位</summary>
+    /// <param name="item">要发放的道具</param>
+    /// <returns>放置是否成功</returns>
+    public bool TryAddSpecificItem(ItemData item)
+    {
+        int empty = slots.IndexOf(null);
+        if (!item || empty < 0) return false;
+        slots[empty] = item;
+        RefreshUI();
+        return true;
+    }
+
+    /// <summary>从当前地图的候选池取一件道具</summary>
+    /// <returns>随机道具</returns>
     public ItemData GetRandomItem()
     {
         int rand = Random.Range(0, allItemPool.Count);  //随机获取物品池相关的ID随机数

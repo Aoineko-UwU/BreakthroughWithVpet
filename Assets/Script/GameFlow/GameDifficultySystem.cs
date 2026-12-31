@@ -44,7 +44,8 @@ public class GameDifficultySystem : Singleton<GameDifficultySystem>
         get
         {
             GameDifficultyConfig config;
-            switch (CurrentDifficulty)
+            switch (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == TutorialProgress.SceneName
+                ? GameDifficultyLevel.Normal : CurrentDifficulty)
             {
                 case GameDifficultyLevel.Easy:
                     config = easyConfig;

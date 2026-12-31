@@ -18,6 +18,8 @@ public class CanPickItem : MonoBehaviour
 
     [Tooltip("是否允许物品在超时后自动销毁。")]
     public bool isAllowSelfDestroy = true;
+    /// <summary>避免同一物理帧多次接触重复发奖</summary>
+    private bool claimed;
 
     #endregion
 
@@ -57,8 +59,9 @@ public class CanPickItem : MonoBehaviour
     /// </summary>
     public void ItemPickUpLogic()
     {
-        if (InventoryManager.Instance.TryAddSpecificItem(itemData))
+        if (!claimed && InventoryManager.Instance.TryPickup(itemData))
         {
+            claimed = true;
             Destroy(gameObject);
             AudioManager.Instance.PlaySound("pickItem");
         }

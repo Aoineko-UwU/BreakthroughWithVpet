@@ -37,6 +37,12 @@ MonoBehaviour:
     instanceMode: 0
     cacheInstance: 1
     closeOnSceneChange: 1
+  - key: Modes
+    prefab: {fileID: 1921544271868580916, guid: b3007247fc59d5d4fa741eb9493974a2, type: 3}
+    layer: 10
+    instanceMode: 0
+    cacheInstance: 1
+    closeOnSceneChange: 1
   - key: Difficulty
     prefab: {fileID: 7197746413409359991, guid: d1c062bf617a3e1438be146a93b63d6e, type: 3}
     layer: 10

@@ -74,6 +74,8 @@ public class GameManager : Singleton<GameManager>
 
     [Tooltip("游戏流程是否允许玩家操作，由开场、结算及交互入口读取或更新。")]
     public bool isAllowPlayerControl = true;
+    /// <summary>由教学场景接管开场、暂停恢复和结算</summary>
+    private TutorialDirector tutorial;
 
     #endregion
 
@@ -88,6 +90,8 @@ public class GameManager : Singleton<GameManager>
         if (Instance != this)
             return;
 
+        tutorial = GetComponent<TutorialDirector>();
+        if (tutorial) isAllowPlayerControl = false;
         vpet = GameObject.FindGameObjectWithTag("Vpet");    //获取桌宠对象
     }
 
@@ -96,9 +100,18 @@ public class GameManager : Singleton<GameManager>
     /// </summary>
     private void Start()
     {
-        InitRespawn();      //初始化重生标志
-        GameStartInit();    //游戏开场初始
-        InitPanel();        //面板初始化
+        InitPanel();
+        if (tutorial)
+        {
+            UIManager.SetWhiteTransition(0);
+            GUICanvasGroup.alpha = 1;
+            GUICanvasGroup.interactable = GUICanvasGroup.blocksRaycasts = true;
+        }
+        else
+        {
+            InitRespawn();
+            GameStartInit();
+        }
         AudioManager.Instance.AdjustBGMVolume(1);
         AudioManager.Instance.ClearBGM();
         AudioManager.Instance.PlayBGM(mapConfig.bgmAddress);
@@ -111,7 +124,7 @@ public class GameManager : Singleton<GameManager>
     {
         if (SceneTransit.Busy) return;
         HandleEscape();             //处理ESC
-        CheckWin();                 //玩家胜利监测
+        if (!tutorial) CheckWin();                 //玩家胜利监测
     }
 
     #endregion
@@ -123,7 +136,7 @@ public class GameManager : Singleton<GameManager>
     /// </summary>
     private void HandleEscape()
     {
-        if (!isAllowPlayerControl) return;
+        if (!isAllowPlayerControl && !tutorial) return;
 
         if (Input.GetKeyDown(KeyCode.Escape))
         {
@@ -290,6 +303,7 @@ public class GameManager : Singleton<GameManager>
     /// </summary>
     public void VpetDeadHandle()
     {
+        if (tutorial) tutorial.StopLesson();
         SceneTransit.Prewarm();
         isAllowPlayerControl = false;                   //禁止玩家操作UI
         cameraScale.DieCameraScale();                   //死亡镜头缩放特写
@@ -334,6 +348,7 @@ public class GameManager : Singleton<GameManager>
     /// </summary>
     public void VpetWinHandle()
     {
+        if (tutorial) return;
         SceneTransit.Prewarm();
         isAllowPlayerControl = false;                   //禁止玩家操作UI
         cameraScale.WinCameraScale();                   //胜利镜头缩放特写
@@ -399,7 +414,8 @@ public class GameManager : Singleton<GameManager>
     /// </summary>
     public void OnClickBtn_Pause()
     {
-        if (!isAllowPlayerControl || isPaused || SceneTransit.Busy) return;
+        if (isPaused || SceneTransit.Busy || (!isAllowPlayerControl && (!tutorial || tutorial.Ended))) return;
+        if (tutorial) tutorial.SetPaused(true);
         Time.timeScale = 0;     //暂停游戏
         isPaused = true;
         AudioManager.Instance.PlaySound("button_click");
@@ -415,7 +431,8 @@ public class GameManager : Singleton<GameManager>
     /// </summary>
     public void OnClickBtn_Continue()
     {
-        Time.timeScale = 1;     //继续游戏
+        if (tutorial) tutorial.SetPaused(false);
+        else Time.timeScale = 1;
         isPaused = false;
         AudioManager.Instance.PlaySound("button_click");
         settingPanel.GetComponent<UIAnimation>().Kill();
@@ -455,6 +472,11 @@ public class GameManager : Singleton<GameManager>
     /// </summary>
     public void OnClickBtn_Respawn()
     {
+        if (tutorial)
+        {
+            OnClickBtn_Restart();
+            return;
+        }
         //将重启数据写入并保存
         PlayerPrefs.SetInt("isRestart", 1);                             //标记为isRestart = true;
         PlayerPrefs.SetFloat("respawnX", respawnPosition.position.x);   //保存重生坐标X
@@ -484,6 +506,7 @@ public class GameManager : Singleton<GameManager>
     {
         if (!isAllowPlayerControl || isPaused || SceneTransit.Busy) return;
 
+        if (tutorial) tutorial.SetPaused(true);
         Time.timeScale = 0;     //暂停游戏
         isPaused = true;
         AudioManager.Instance.PlaySound("button_click");
@@ -497,7 +520,8 @@ public class GameManager : Singleton<GameManager>
         if (!this) return;
         guideBtn.gameObject.SetActive(true);
         isPaused = false;
-        Time.timeScale = 1;
+        if (tutorial) tutorial.SetPaused(false);
+        else Time.timeScale = 1;
     }
 
     /// <summary>请求关闭局内玩法指南</summary>

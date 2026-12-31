@@ -4,7 +4,7 @@ using UnityEngine;
 
 /// <summary>
 /// 主菜单流程控制器
-/// - 管理菜单入场、难度选择和进入游戏过渡；具体按钮视觉由MainMenuView负责
+/// - 管理菜单入场、模式选择和进入游戏过渡；具体按钮视觉由MainMenuView负责
 /// </summary>
 public sealed class MainMenuController : MonoBehaviour
 {
@@ -54,7 +54,7 @@ public sealed class MainMenuController : MonoBehaviour
     {
         // Esc 与 Android 返回键只退出弹窗，不能关闭主菜单本身。
         if (startingGame || SceneTransit.Busy || !Input.GetKeyDown(KeyCode.Escape)) return;
-        foreach (var key in new[] { "Settings", "Guide", "About", "Difficulty" })
+        foreach (var key in new[] { "Settings", "Guide", "About", "Modes" })
             if (UIManager.GetOpenUI(key)) { UIManager.CloseUI(key); break; }
     }
 
@@ -66,25 +66,23 @@ public sealed class MainMenuController : MonoBehaviour
     }
     #endregion
 
-    #region 开始游戏与难度
+    #region 开始游戏与模式
 
-    /// <summary>通过注册表打开难度窗口，传递本场景的游戏启动回调</summary>
+    /// <summary>通过注册表打开模式窗口，传递本场景的游戏启动回调</summary>
     public void OnClickBtn_Start()
     {
         if (startingGame)
             return;
         AudioManager.Instance.PlaySound("button_click");
-        UIManager.OpenUI("Difficulty", (System.Action<GameDifficultyLevel>)SelectDifficulty);
+        UIManager.OpenUI("Modes", (System.Action)BeginTutorial);
     }
 
-    /// <summary>设置难度并启动进入游戏过渡</summary>
-    /// <param name="difficulty">目标难度</param>
-    private void SelectDifficulty(GameDifficultyLevel difficulty)
+    /// <summary>模式窗口关闭后开始教学转场</summary>
+    private void BeginTutorial()
     {
         if (this == null || startingGame)
             return;
         startingGame = true;
-        GameDifficultySystem.Instance.SetDifficulty(difficulty);
         SceneTransit.Prewarm();
         camp.Depart();
         StartCoroutine(StartAnimation());
@@ -112,7 +110,7 @@ public sealed class MainMenuController : MonoBehaviour
             AudioManager.Instance.AdjustBGMVolume(1 - t / .91f);
             yield return null;
         }
-        SceneTransit.Go("1_GameScene");
+        SceneTransit.Go(TutorialProgress.SceneName);
     }
     #endregion
 

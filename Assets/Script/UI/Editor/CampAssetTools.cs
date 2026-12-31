@@ -12,6 +12,21 @@ using UnityEngine.UI;
 /// </summary>
 public static class CampAssetTools
 {
+    /// <summary>仅清理当前项目的游戏进度，保留音量、窗口和画质</summary>
+    [MenuItem("Tools/暮色营地/清理存档", false, 200)]
+    private static void ClearProgress()
+    {
+        foreach (string key in new[] { TutorialProgress.Visit, TutorialProgress.Finish, "isRestart", "respawnX", "respawnY", "respawnOrder" })
+            PlayerPrefs.DeleteKey(key);
+        PlayerPrefs.Save();
+        Debug.Log("已清理教学记录与重生点，保留游戏设置");
+    }
+
+    /// <summary>避免运行中停留的状态重新写回存档</summary>
+    /// <returns>编辑器处于编辑模式时允许清理</returns>
+    [MenuItem("Tools/暮色营地/清理存档", true)]
+    private static bool CanClearProgress() => !EditorApplication.isPlayingOrWillChangePlaymode;
+
     /// <summary>图集中每帧的边长，单位为像素</summary>
     private const int Cell = 256;
     /// <summary>加载图集输出目录</summary>

@@ -58,14 +58,14 @@ UIMessageService.ShowToast("Saved", 2f);
 
 ### 窗口过渡
 
-指南、难度、关于、设置窗口的 Scrim 保持全屏。UIAnimation 的 motionRoot 绑定 SafeArea 下的 Content，遮罩先淡入，内容晚 0.08 秒滑入。关闭时只滑动内容，根节点原地淡出。暂停面板只做淡入淡出。新的全屏窗口需要检查遮罩是否为内容容器的同级节点。
+模式选择、指南、难度、关于、设置窗口的 Scrim 保持全屏。UIAnimation 的 motionRoot 绑定 SafeArea 下的 Content，遮罩先淡入，内容晚 0.08 秒滑入。关闭时只滑动内容，根节点原地淡出。暂停面板只做淡入淡出。新的全屏窗口需要检查遮罩是否为内容容器的同级节点。
 
 ## 预制体和数据入口
 
-- 菜单、难度、设置、手册、关于和 Toast 在 `Assets/Prefabs/UI/System`。关卡里的 Canvas_GUI 连接同目录下的 `GameHUD.prefab`。按钮到 GameManager 的回调、角色和虚拟相机等跨场景对象引用留在场景实例上。
+- 菜单、模式选择、难度、设置、手册、关于和 Toast 在 `Assets/Prefabs/UI/System`。关卡里的 Canvas_GUI 连接同目录下的 `GameHUD.prefab`。按钮到 GameManager 的回调、角色和虚拟相机等跨场景对象引用留在场景实例上。
 - 设置和手册由菜单与关卡共用。手册有两个滚动页，第一页展示玩法专用图标，第二页按游戏里的实际图像辨认道具。新增条目只需要修改目录和图标。
 - `DisplayOptions` 保存帧率、画质和窗口模式。Android 的无限制以当前显示刷新率为目标，系统仍可受刷新率、功耗和温度限制。流畅减少环境粒子、阴影和后处理，默认保留场景基准，极致增加局部光、阴影和调色。
-- 进关、重生、重新出发和返回营地统一使用 `SceneTransit.Go`。加载界面在 `Assets/Resources/UI/Loading.prefab`。确定难度、暂停或结算时调用 `SceneTransit.Prewarm`，只预取下一套 LoadingPose 及可选食物，随机避开上次动作。未预热就切换时先等首帧就绪。预制体根节点和 SafeArea/Content 上各有一个 CanvasGroup，默认透明，Actor 默认禁用且不挂占位图。约 0.44 秒内先淡入底色再显示内容，内容完全可见后至少停留两秒。目标场景激活并完成首帧布局后，用约 0.56 秒先收起内容再淡出底色。更新角色动画后可在 Unity 的 Tools → 暮色营地 → 重建加载动画 中更新六张图集和时间轴。
+- 进关、重生、重新出发和返回营地统一使用 `SceneTransit.Go`。加载界面在 `Assets/Resources/UI/Loading.prefab`。选择教学、暂停或结算时调用 `SceneTransit.Prewarm`，只预取下一套 LoadingPose 及可选食物，随机避开上次动作。未预热就切换时先等首帧就绪。预制体根节点和 SafeArea/Content 上各有一个 CanvasGroup，默认透明，Actor 默认禁用且不挂占位图。约 0.44 秒内先淡入底色再显示内容，内容完全可见后至少停留两秒。目标场景激活并完成首帧布局后，用约 0.56 秒先收起内容再淡出底色。更新角色动画后可在 Unity 的 Tools → 暮色营地 → 重建加载动画 中更新六张图集和时间轴。
 - Addressables 的 Audio Group 按资源分包。切场景先停止旧音源，释放不用的音频句柄，保留公共按钮音效。只预取目标场景所需的起始音频。新增关卡时需同步更新 PrepareScene 和地图音乐地址。正式发布前需为目标平台重新构建 Addressables 内容。
 
 ## 游戏文案
@@ -82,3 +82,9 @@ UIMessageService.ShowToast("Saved", 2f);
 - 为Toast、浮层和列表项接入现有 `ObjectPoolManager`。
 - 复用现有实例策略与页面栈，按需扩展异步打开回调。
 - 在现有窗口动画上补充中断与反向播放测试。
+
+## 新手教学与编辑器存档
+
+- 主菜单调用 `UIManager.OpenUI("Modes")`。可进入教学，另外两张模式卡禁用。首次推荐只读 `Tutorial.Entered`，教学真正加载后才写入。抵达终点单独写 `Tutorial.Completed`。难度面板留给后续正式模式。
+- [教学场景](../Assets/Scenes/2_Tutorial.unity)沿用 GameHUD。教学蒙层和临时背包分别用 `TutorialOverlay.prefab` 和 `TutorialBag.prefab`。运行时剧本在 [tutorial.json](../Assets/Resources/UI/tutorial.json)，模式卡文案在 [words.json](../Assets/Resources/UI/words.json)。Fusion Pixel 已开启多图集，避免首张图集写满后新汉字显示为空白。
+- 退出 Play 后选 **Tools → 暮色营地 → 清理存档**。点击即删除当前项目编辑器中的教学记录和旧重生点，不留备份，保留画面、窗口和声音设置。不会清理独立运行的 Windows 游戏或 Android 设备数据。
