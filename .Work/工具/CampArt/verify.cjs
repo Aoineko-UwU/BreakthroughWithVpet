@@ -57,6 +57,56 @@ function inspect(i, profile, line) {
   return { id, entry: side(0,0), exit: side(art.w-1,end) };
 }
 
+// 仅在含多个颜色且结构充分的区域中找重复片段。报告用于定位，不能替代美术复核。
+function inspectForest(atlas, rects) {
+  const table = JSON.parse(text('.Work/美术/森林小样/切片.js').match(/const forestRects=(\[.*\]);/)[1]);
+  assert.deepEqual(table, rects.map(r => [r.id,r.x,r.y,r.w,r.h]), '浏览器切片表与 Unity 不一致');
+  for (const file of ['.Work/关卡/新手教学/画面.js','.Work/关卡/森林1-1路线图.html']) {
+    const parts = JSON.parse(text(file).match(/const parts=(\{.+?\});/)[1]);
+    for (const rect of Object.values(parts)) {
+      assert(table.some(([, ...values]) => values.every((n,i) => n===rect[i])), file+' 有失效的切片坐标');
+    }
+  }
+  const stamps = new Map(), findings = new Set();
+  for (const r of rects) {
+    const at = (x,y) => atlas.get(r.x+x,r.y+y);
+    for (let j=0;j<r.h;j++) for (let i=0;i<r.w;i++) {
+      if (!at(i,j)) continue;
+      assert(i>0 && j>0 && i<r.w-1 && j<r.h-1,r.id+' 缺少透明留边');
+      let adjacent=0;
+      for (let dy=-1;dy<=1;dy++) for (let dx=-1;dx<=1;dx++) if (at(i+dx,j+dy)) adjacent++;
+      assert(adjacent>1, r.id+' 悬空单点 '+i+','+j);
+    }
+    // 只查 8 种树木。排除稀疏负形、整块阴影，相同的灯笼等人造物可人工确认。
+    if (![1,5,13,14,15,16,23,24].includes(Number(r.id.split('_')[1]))) continue;
+    const size=12;
+    for(let j=0;j<=r.h-size;j++) for(let i=0;i<=r.w-size;i++){
+      if (!at(i+6,j+6)) continue;
+      const colors=new Set();
+      let solid=0;
+      for (let y=0;y<size;y+=2) for (let x=0;x<size;x+=2) {
+        const p=at(i+x,j+y);
+        if (p){solid++;colors.add(p);}
+      }
+      if (solid<20 || colors.size<4) continue;
+      const rows=[];
+      for(let y=0;y<size;y++){
+        const offset=((r.y+j+y)*atlas.w+r.x+i)*4;
+        rows.push(atlas.b.subarray(offset,offset+size*4));
+      }
+      const key=Buffer.concat(rows).toString('base64');
+      const old=stamps.get(key);
+      if(!old){stamps.set(key,{name:r.id,x:i,y:j});continue;}
+      if(old.name===r.id && Math.abs(i-old.x)<size && Math.abs(j-old.y)<size) continue;
+      const pair=old.name+' / '+r.id;
+      if(findings.has(pair)) continue;
+      findings.add(pair);
+      console.warn('复查相同笔触',pair,[old.x,old.y],[i,j]);
+    }
+  }
+  console.log('Forest',rects.length,'切片，8 种树木，待复核的重复区域组合',findings.size);
+}
+
 let joins = 0;
 for (let i = 0; i < themes.length; i++) {
   const sheet = folder(i) + 'EnvAtlas_' + themes[i] + '.png';
@@ -72,6 +122,7 @@ for (let i = 0; i < themes.length; i++) {
   const lines = i === 0 ? {...profiles, Meadow:[[0,0],[10,0]], Bank:[[0,0],[9,0]]} : profiles;
   if(i===0){
     assert.equal(atlas.w,512);
+    inspectForest(atlas,rects);
     const shore=read(folder(0)+'BG_Forest.png');
     for(let y=0;y<shore.h;y++)assert.equal(shore.get(0,y),shore.get(shore.w-1,y),'湖岸接缝');
     const used = new Set();

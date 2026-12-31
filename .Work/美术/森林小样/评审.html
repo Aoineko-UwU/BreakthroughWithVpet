@@ -24,17 +24,20 @@ figure img,svg{display:block;width:100%;height:auto}svg{position:absolute;inset:
 @media(max-width:650px){main{padding-top:14px}button{padding:6px 9px;font-size:14px}nav{gap:5px}h1{font-size:22px}#guide{margin-bottom:12px}#canvas{place-items:safe center}}
 #gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(124px,1fr));gap:8px;margin-top:12px}
 #gallery button{display:grid;place-content:center;justify-items:center;grid-template-rows:96px auto;align-items:center;font-size:14px;padding:8px 0}
-#gallery span,#crop{display:block;overflow:hidden;flex-shrink:0}
-#review{margin:36px 0 15px}#closeup{display:flex;align-items:center;justify-content:safe center;overflow:auto;min-height:190px;border:1px solid #54445f;border-radius:8px;margin-top:12px;padding:16px;background-color:#211d2d}
-#closeup.light{background:#ffdec3}#caption{margin-top:8px}
+#gallery span,#crop,#oldCrop{display:block;overflow:hidden;flex-shrink:0}
+#review{margin:36px 0 15px}#closeup{display:flex;gap:24px;flex-wrap:wrap;align-items:center;justify-content:safe center;overflow:auto;min-height:190px;border:1px solid #54445f;border-radius:8px;margin-top:12px;padding:16px;background-color:#211d2d}
+#closeup.light{background:#ffdec3;color:#392836}
+.version{display:grid;flex:0 0 auto;gap:10px;justify-items:center;font-size:14px}
+#closeup [hidden]{display:none}
+#closeup.gray img{filter:grayscale(1)}#caption{margin-top:8px}
 #panorama{width:100%;height:auto;border-radius:6px;margin:14px 0 24px}hr{border:0;border-top:1px solid #54445f;margin:34px 0}
 </style>
 <main>
 <header><div><small>FOREST　/　24 PPU</small><h1>森林教学</h1></div><nav><a href="#review">28 个环境切片</a>　<a href="#sample">洞口与平台</a>　<a href="../Forest美术制作.md">制作规范</a></nav></header>
 <p>从营火出发，经过林坡与树梢长台，最后抵达猫脸旗。四张图由 Unity 关卡预览渲染，使用行走帧核对尺度</p>
 <img src="森林教学一览.png" id="panorama" alt="营地、林坡、爬梯、终点旗">
-<div id="review" class="tools"><h2>环境图集</h2><nav><button id="atlasZoom">放大 3×</button><button id="contrast" aria-pressed="false">浅色底</button></nav></div>
-<div id="closeup"><span id="crop"></span></div>
+<div id="review" class="tools"><h2>环境图集</h2><nav><button id="compare" aria-pressed="true">对照旧稿</button><button id="gray" aria-pressed="false">灰度</button><button id="atlasZoom">放大 3×</button><button id="contrast" aria-pressed="false">浅色底</button></nav></div>
+<div id="closeup"><div class="version" id="previous"><span id="oldCrop"></span>校订前</div><div class="version"><span id="crop"></span>当前</div></div>
 <p id="caption" aria-live="polite"></p>
 <div id="gallery"></div>
 <hr id="sample">
@@ -66,11 +69,11 @@ const $=id=>document.getElementById(id);
 const pressed=(id,yes)=>$(id).setAttribute('aria-pressed',String(yes));
 const show=(id,yes)=>$(id).toggleAttribute('hidden',!yes);
 const labels='挂灯树 终点旗 苔岩 山蕨 幼树 空心桩 红菇 倒木 花灌木 木箱 荆刺 垂根 白桦 柳树 冷杉 树洞橡木 琥珀菇 三联菇 加固箱 低蕨 树桩 卵石 双桦 溪边赤杨 蕨丛 枯枝 蜜菇 裂石'.split(' ');
-let selected=1, mag=3;
+let selected=22, mag=3;
 function cut(holder,i,scale){
  const [name,x,y,w,h]=forestRects[i];
  const img=document.createElement('img');
- img.src='../../../Assets/Textures/Map/01 Forest/EnvAtlas_Forest.png';
+ img.src=holder.id==='oldCrop'?'校订前图集.png':'../../../Assets/Textures/Map/01 Forest/EnvAtlas_Forest.png';
  img.alt=labels[i];
  img.style.cssText='display:block;width:'+512*scale+'px;height:'+512*scale+'px;max-width:none;margin-left:'+(-x*scale)+'px;margin-top:'+(-y*scale)+'px';
  holder.style.width=w*scale+'px';holder.style.height=h*scale+'px';
@@ -78,7 +81,7 @@ function cut(holder,i,scale){
 }
 function choose(i){
  selected=i;
- cut($('crop'),i,mag/(window.devicePixelRatio||1));
+ for (const id of ['crop','oldCrop']) cut($(id),i,mag/(window.devicePixelRatio||1));
  const [name,x,y,w,h]=forestRects[i];
  $('caption').textContent=labels[i]+'　'+name+'　'+w+' × '+h+' px';
  Array.from($('gallery').children).forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)));
@@ -90,6 +93,12 @@ forestRects.forEach(([key,x,y,w,h],i)=>{
  $('gallery').append(b);
 });
 $('atlasZoom').onclick=()=>{mag=({1:2,2:3,3:4,4:1})[mag];choose(selected)};
+$('compare').onclick=()=>{
+ const enabled=$('previous').hidden;
+ $('previous').hidden=!enabled;
+ pressed('compare',enabled);
+};
+$('gray').onclick=()=>pressed('gray',$('closeup').classList.toggle('gray'));
 $('contrast').onclick=()=>pressed('contrast',$('closeup').classList.toggle('light'));
 let platforms=false, overlay=false;
 function preview(){

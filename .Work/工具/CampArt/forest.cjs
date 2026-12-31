@@ -1,9 +1,9 @@
 // 林灯湖岸量产。通用笔触、控制色与样板共享，地形在世界坐标中先算轮廓，再排岩层和根须。
 const {Art,folder,read,slices,R,mix}=require('./pixel.cjs');
-const {pen,crown,vine,blossom,lantern,block,sod,mushroom,leaves,fire,stone,moss,ink,night,aubergine:violet,plum,wood,rust,coral,amber,honey,milk}=require('./grove.cjs');
+const {pen,crown,vine,blossom,block,sod,leaves,moss,ink,night,aubergine:violet,plum,wood,rust,coral,amber,honey,milk}=require('./grove.cjs');
 const {paint,grade}=require('./finish-grove.cjs');
 const {profiles}=require('./terrain.cjs');
-const fs=require('node:fs'), assert=require('node:assert/strict'),fx=require('fast-pixelizer');
+const assert=require('node:assert/strict'),fx=require('fast-pixelizer');
 const dir=folder(0), file=dir+'EnvAtlas_Forest.png', src=read(file);
 const ui=k=>read('Assets/Textures/UI/Camp/'+k+'.png');
 const save=(a,p)=>a.save(dir+p+'.png');
@@ -19,82 +19,6 @@ function fern(a,x,y,n=1){
    shape(leaves[j>3?4:2],dx,dy+1,dx+s,dy-z,dx+2*s,dy-1,dx+z*s,dy,dx+s,dy+2);
   }
  }
-}
-function shrub(a,x,y,n){
- const p=n>1;
- crown(a,x+6,y-9,p?18:11,9,leaves,3);
- crown(a,x-8,y-5,p?15:9,6,leaves,3,-1);
- crown(a,x+3,y-3,10,5,leaves,2);
- for(const [u,v] of [[-8,-9],[5,-11],[11,-7]])blossom(a,x+u,y+v,coral);
-}
-function tree(a,k,x,y){
- const {shape,line,rect}=pen(a);
- const oak=k===16,willow=k===14,birch=k===13||k===23;
- const s=k===5?.63:k===24?.86:oak?1.2:1;
- const canopy=k===5?fire:leaves;
- function branch(x,y,h,w,t,pale){
-  const b=pale?stone[3]:violet,d=pale?stone[4]:plum,l=pale?'c29079':wood;
-  const X=x+t,Y=y-h,q=R(w*.59);
-  shape(ink,x-3*w,y+1,x-w,y-9,x-w+2,y-h*.5,X-w,Y,X+q,Y,x+w-2,y-h*.54,x+w,y-10,x+3*w,y+1);
-  shape(b,x-2*w,y,x-q,y-13,x-q+2,y-h*.54,X-q,Y,X+q-1,Y,x+w-3,y-h*.52,x+w-1,y-9,x+2*w,y);
-  shape(d,x+q,y-16,x+2,y-h*.52,X+q-2,Y,X+q,Y,x+w-2,y-h*.51,x+w,y-9,x+2*w,y-2);
-  line(l,x+w*2,y-2,x+w-2,y-9,x+q,y-h*.36);line(plum,x-w*2,y-2,x-q-1,y-10,x-q,y-18);
-  for(const side of [-1,1]){
-    if(k===15)continue;
-    const u=x+side*w*2,v=Y+R(h*(side>0?.23:.42)),dx=x+side*w*3.4;
-    const tip=Y+(side>0?-5:2);
-    shape(ink,x,v+10,u,v-2,dx,tip,dx-side,tip+7,u,v+6,x,v+19);
-    line(d,x,v+12,u,v,dx,tip);
-    line(b,u,v+1,u+side*4,v-16);
-    if(side<0&&k!==14)crown(a,R(dx),tip+3,R(12*s),7,canopy,2,-1);
-  }
-  if(pale){
-   for(let i=8;i<h-7;i+=7+a.rand(9)){
-    const u=R(x+t*i/h)-q;
-    rect(violet,u,y-i,q,2);rect(night,u+q+1,y-i-5,q);
-    rect('c29079',u+2,y-i+2,q+1);
-   }
-  }else{
-   line(plum,x-1,y-6,x+1,y-20,x-1,y-30);
-   a.oval(x,y-h*.37,q-1,2*q,ink);
-   line(wood,x-q,y-h*.37,x-2,y-h*.37-q*2,x+2,y-h*.37-q*2);
-   if(w>=10)for(let i=0;i<3;i++){
-    const r=x+w-1+3*i,b=y-22+4*i;
-    a.oval(r,b,5-i,2,rust);rect(coral,r-4+i,b-2,7-i);rect(honey,r,b-2,3-i);
-   }
-  }
- }
- if(k===15){
-  branch(x,y,128,7,3,false);
-  for(let i=6;i>=0;i--){
-   const h=y-128+i*15,w=8+5*i;
-   for(let t of [-1,1]){
-    shape(leaves[0],x,h-22,x+t*w*.6,h,x+t*w,h+7,x+t*w*.55,h+7,x+t*w*.6,h+11,x,h+6);
-    shape(leaves[1],x,h-22,x+t*w*.7,h,x+t*w,h+6,x+t*w*.45,h+2,x,h+4);
-    line(leaves[t>0?3:2],x,h-20,x+t*w*.7,h,x+t*w,h+6);
-    for(let j=5;j<w-2;j+=6)crown(a,x+t*j,h+j*.21,6,4,leaves,t>0?3:2,t);
-   }
-  }
- }else{
-  if(k===23)branch(x-14,y,92,5,-9,true);
-  branch(x+(k===23?8:0),y,R((birch?104:87)*s),birch?6:willow?9:R(12*s),k===13?6:-5,birch);
-  const top=y-R((k===13?112:k===23?100:willow?94:k===24?86:k===5?94:96)*s);
-  const w=birch?.78:1;
-  const knots=k===24?[[7,-14,25,13],[-19,-4,21,13],[25,4,16,9],[-8,11,20,9],[11,17,16,7]]:
-    k===23?[[-29,13,16,11],[-13,0,22,10],[6,17,18,11],[16,-9,24,14],[29,9,16,9]]:
-    [[-34,13,21,13],[27,12,27,13],[-8,15,23,10],[-20,-2,26,14],[4,-15,28,13],[25,-3,19,12],[-1,2,24,13]];
-  for(const [u,v,r,h] of knots){
-   const dx=x+R(u*w*s),dy=top+R(v*s);
-   if(willow)for(let i=-r+3;i<r;i+=5)vine(a,dx+i,dy,12+a.rand(42),i>0?1:-1);
-   crown(a,dx,dy,R(r*w*s),R(h*s),canopy,v>8?2:3,u<0?-1:1);
-  }
-  if(!willow&&k!==5)for(const [u,v] of [[-34,15],[-17,19],[25,8]])crown(a,x+R(u*w*s),top+R(v*s),R(12*s),6,k===13?leaves:fire,3);
-  if(k===1||oak){
-   const dx=x+R(35*s);shape(ink,x+6,y-51,dx+6,y-73,dx+1,y-64,x+7,y-46);line(plum,x+9,y-51,dx,y-67);line(ink,dx,y-68,dx,y-43);rect(wood,dx-3,y-66,7,2);lantern(a,dx,y-37);
-   if(oak){a.oval(x-4,y-18,10,18,plum);a.oval(x-4,y-18,8,16,ink);rect(ink,x-12,y-17,16,17);line(wood,x-12,y-26,x-8,y-34,x-3,y-36);rect(honey,x-7,y-16,2,2);rect(honey,x-2,y-16,2,2);vine(a,x-25,top+20,31)}
-  }
- }
- fern(a,x-14,y,.92); if(k!==5)shrub(a,x+18,y,1);
 }
 function pennant(a,x,y){
  const {line,rect,shape}=pen(a);
@@ -112,117 +36,27 @@ function pennant(a,x,y){
  fern(a,x-11,y,.68);blossom(a,x-8,y-4,coral);
 }
 
-function prop(k){
- const a=new Art(200,192,k*11+51),x=94,y=186,{line,rect,shape}=pen(a);
- if([1,5,13,14,15,16,23,24].includes(k))tree(a,k,x,y);
- if(k===2)pennant(a,x,y);
- if([3,22,28].includes(k)){
-  const stones=k===3?[[-21,-17,30,19],[3,-24,16,25],[16,-10,9,11]]:k===22?[[-10,-6,11,7],[1,-4,8,5],[10,-3,5,4]]:[[-18,-9,13,10],[-5,-14,19,15]];
-  for(let [u,v,w,h] of stones){
-   block(a,x+u,y+v,w,h);
-   if(k!==22){
-    shape(moss[2],x+u,y+v+6,x+u+3,y+v,x+u+w-4,y+v-1,x+u+w,y+v+4,x+u+w*.4,y+v+4,x+u+3,y+v+7);
-    line(moss[4],x+u+1,y+v+4,x+u+4,y+v,x+u+w-4,y+v-1);
-    rect(moss[3],x+u+5,y+v,w-10,2);
-   }
-  }
+// 在原有切片内重画。禁止因单张轮廓变化重新打包，避免影响预制体和分镜。
+const {draw}=require('./woodland.cjs');
+function atlas(destination){
+ const rects=slices(file,src.h),sheet=new Art(src.w,src.h);
+ assert.equal(rects.length,28);
+ for(const r of rects){
+   const k=Number(r.id.split('_')[1]);
+   let icon;
+   if(k===2){
+     const a=new Art(200,192,k*11+51);
+     pennant(a,94,186);
+     const out=new Art(r.w,r.h);
+     out.paste(a,R(r.px*r.w)-94,R((1-r.py)*r.h)-186);
+     icon=paint(out,grade);
+   }else icon=draw(k,r);
+   assert.equal(icon.w,r.w);assert.equal(icon.h,r.h);
+   sheet.paste(icon,r.x,r.y);
  }
- if([4,20,25].includes(k)){
-  if(k===25){fern(a,x-13,y,.85);fern(a,x+13,y,.68)}
-  fern(a,x,y,k===20?.58:1.1);
- }
- if([6,8,21].includes(k)){
-  const h=k===6?18:12,w=k===21?8:11;
-  if(k===8){
-   shape(ink,x-15,y,x-15,y-19,x+17,y-21,x+21,y-16,x+19,y,x-15,y);
-   rect(violet,x-14,y-17,33,16);rect(plum,x-14,y-16,33,6);rect(wood,x-14,y-18,31,3);
-   line(ink,x-1,y-17,x-5,y-27,x-1,y-25,x+1,y-20,x+6,y-26,x+2,y-17);
-   rect(wood,x-4,y-9,16,2);rect(plum,x+6,y-5,13,1);
-   for(const [r,c] of [[10,ink],[9,rust],[7,plum],[6,ink]])a.oval(x-13,y-10,r*.8,r,c);
-   crown(a,x+12,y-19,9,4,leaves,3);
-  }else{
-   shape(ink,x-w-5,y+1,x-w,y-8,x-w,y-h,x+w,y-h,x+w,y-5,x+w+4,y+1);
-   for(let i=-w+1;i<w;i+=4){rect(i<0?violet:plum,x+i,y-h,3,h-1);rect(wood,x+i+2,y-h+3,1,h-7)}
-   for(const [r,c] of [[w,ink],[w-1,amber],[w-3,rust],[w-5,k===6?ink:honey]])a.oval(x,y-h,r,r*.47,c);
-   if(k===6)a.oval(x,y-h,6,3,ink);
-   fern(a,x-w,y,.48);
-  }
- }
- if([7,17,18,27].includes(k)){
-  if(k!==17)mushroom(a,x-7,y,4,6);
-  mushroom(a,x+1,y,k===17?8:6,k===18?10:8);
-  if(k===18||k===27)mushroom(a,x+8,y,4,4);
-  if(k===27)for(let j=0;j<a.h;j++)for(let i=0;i<a.w;i++){
-   let c=a.get(i,j);if(c===0xeb795bff)a.p(i,j,amber);
-  }
- }
- if(k===9)shrub(a,x,y,2);
- if(k===10||k===19){
-  rect(ink,x-12,y-23,25,24);rect(wood,x-11,y-22,23,22);
-  for(let i=-10;i<=10;i+=5)rect(plum,x+i,y-21,4,20);
-  for(let d of [-1,1]){
-   for(let t=0;t<4;t++)line([ink,wood,rust,coral][t],x-10*d,y-20+t,x+9*d,y-2+t);
-   if(k===10)break;
-  }
-  for(let u of [-11,9])rect(rust,x+u,y-20,3,19);
-  for(let v of [-22,-3]){
-   rect(rust,x-11,y+v,23,3);rect(amber,x-11,y+v,23);rect(ink,x-10,y+v+1,2);rect(ink,x+9,y+v+1,2);
-  }
- }
- if(k===11||k===26){
-  const t=k===11;
-  for(let s of [-1,1]){
-   shape(ink,x-19*s,y,x+8*s,y-7,x+21*s,y-17,x+16*s,y-8,x+6*s,y-2,x+21*s,y+1);
-   line(wood,x-12*s,y-1,x+7*s,y-6,x+20*s,y-15);
-   line(plum,x+10*s,y-8,x+8*s,y-16,x+13*s,y-8);
-   if(!t)fern(a,x+12*s,y,.55);
-  }
-  if(t)for(let u of [-16,-5,6,16]){
-   shape(plum,x+u-5,y,x+u+2,y-17,x+u+4,y);
-   line(coral,x+u-4,y-3,x+u+2,y-17,x+u+2,y-10);
-  }
- }
- if(k===12){
-  for(let u of [-18,-13,-7,3,6,14,19]){
-   let v=y-43,h=9+a.rand(34);
-   shape(violet,x+u-5,v,x+u+4,v,x+u-1,v+9,x+u+1,v+h,x+u-3,v+10);
-   line(plum,x+u+2,v,x+u-2,v+9,x+u+1,v+h);
-   if(u%2)vine(a,x+u,v,h);
-  }
- }
- // 收紧透明边，保证点击框和构图相符。悬根用上边缘作锚点
- let l=200,r=0,t=192,b=0;
- for(let j=0;j<a.h;j++)for(let i=0;i<a.w;i++)if(a.get(i,j)){l=Math.min(l,i);r=Math.max(i,r);t=Math.min(t,j);b=Math.max(b,j)}
- assert(t>0&&l>0&&b<191&&r<199&&b>t,k+' clipped');
- const out=new Art(r-l+3,b-t+3);
- out.paste(a,1-l,1-t);
- return {a:paint(out,grade),px:(x-l+1)/out.w,py:k===12?1-1/out.h:(b-y+2)/out.h};
-}
-function atlas(){
- const meta=file+'.meta', rects=slices(file,src.h);let m=fs.readFileSync(meta,'utf8').replaceAll('\r','');
- let map={},sheet=new Art(512,512),x=4,y=4,rh=0;
- const parts=rects.map((v,i)=>({...prop(i+1),i,id:v.id})).sort((p,q)=>q.a.h-p.a.h);
- for(const {a,px,py,i,id} of parts){
-  if(x+a.w+4>512){x=4;y+=rh+6;rh=0}
-  assert(y+a.h+4<=512);sheet.paste(a,x,y);rh=Math.max(rh,a.h);map[i+1]=[x,y,a.w,a.h];
-  const start=m.indexOf('      name: '+id+'\n'),end=m.indexOf('      border:',start);assert(start>=0&&end>start);
-  m=m.slice(0,start)+m.slice(start,end).replace(/ x: \d+/, ' x: '+x).replace(/ y: \d+/, ' y: '+(512-y-a.h))
-   .replace(/width: \d+/,'width: '+a.w).replace(/height: \d+/,'height: '+a.h).replace(/pivot: .*/,'pivot: {x: '+px.toFixed(8)+', y: '+py.toFixed(8)+'}')+m.slice(end);
-  x+=a.w+6;
- }
- fs.writeFileSync(meta,m);
- sheet.save(file);
- const stats=fx.analyzePixelArt({width:512,height:512,data:new Uint8ClampedArray(sheet.b)});
- console.log('Atlas',parts.length,'sprites',stats.colors,'colors',stats.orphanPixels,'single pixels');
- fs.writeFileSync('.Work/美术/森林小样/切片.js','// forest.cjs 按 Unity 切片 ID 同步，原点在图片左上角\nconst forestRects='+JSON.stringify(rects.map((r,i)=>[r.id,...map[i+1]]))+';\n');
- const ids={oak:1,flag:2,stone:3,stump:6,caps:7,log:8,bush:9,pine:15,willow:14,birch:13,fern:25,alder:24,moss:28};
- const coords=JSON.stringify(Object.fromEntries(Object.entries(ids).map(([n,i])=>[n,map[i]])));
- for(const board of ['.Work/关卡/新手教学/画面.js','.Work/关卡/森林1-1路线图.html']){
-  const html=fs.readFileSync(board,'utf8');
-  assert(/const parts=[\s\S]+?;/.test(html),'找不到分镜切片表');
-  fs.writeFileSync(board,html.replace(/const parts=[\s\S]+?;/,'const parts='+coords+';'));
- }
- const bush=new Art(37,24,141);shrub(bush,18,20,1);save(paint(bush,grade),'Forest_09_Shrub_37x24');
+ const stats=fx.analyzePixelArt({width:sheet.w,height:sheet.h,data:new Uint8ClampedArray(sheet.b)});
+ console.log('Atlas',rects.length,'sprites',stats.colors,'colors',stats.orphanPixels,'single pixels');
+ sheet.save(destination);
 }
 
 // 用手配折线同时约束绘制和验收，斜坡的岩石本身不做剪切变形
@@ -291,7 +125,16 @@ function scenery(){
  for(let y=0;y<300;y++)bg.p(479,y,bg.get(0,y));
  save(bg,'BG_Forest');
 }
-atlas();
+assert([undefined,'--preview','--atlas-only'].includes(process.argv[2]),'未知导出选项');
+if(process.argv[2]==='--preview'){
+ const output=process.argv[3];
+ assert(output&&output.startsWith('.codex-work/')&&!output.includes('..')&&output.endsWith('.png'));
+ atlas(output);
+ process.exit(0);
+}
+atlas(file);
+save(draw(9,{w:37,h:24}),'Forest_09_Shrub_37x24');
+if(process.argv[2]==='--atlas-only')process.exit(0);
 scenery();
 for(let [i,[name,profile]] of Object.entries({...profiles,Meadow:[[0,0],[10,0]],Bank:[[0,0],[9,0]]}).entries()){
  save(ground(profile,i*2047+84),'Surfaces/Forest_'+name);

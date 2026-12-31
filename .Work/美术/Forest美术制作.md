@@ -18,6 +18,28 @@
 - **统一网格**　Forest 新近景每世界单位 24 像素，Point 过滤、无压缩、无 mipmap。禁止将同一地面横向压短，禁止给像素块补半透明抗锯齿。主菜单素材沿用自身导入设置，移至教学按 1/24 等比换算。教学木板、梯子、树梢长台单独画，子精灵抵消父物体的历史缩放，原触发器和站立面不动。
 - **头像**　`cat.cjs` 每张 40 × 40。五张最后七行共用下颌与衣领。惊讶用眼线色的短弧，嘴部不填红色，困倦用闭合弧线。检查眼、嘴、下巴间的肤色留白。见[表情表](../关卡/新手教学/神秘猫表情.png)。
 
+## 林木校订记录
+
+[逐张对照](森林小样/评审.html#review)可切换原稿、灰度和浅色底。第一行是曾通过整图检查的量产稿，第二行是这次校订。成组缩略图容易掩盖树皮、暗部和重复笔触的问题。以后每个切片都按[项目图像规范第 9 节](../规范/AI图像生成与验收规范.txt)检查。
+
+![上排校订前，下排校订后。依次为双桦、倒木、柳树、冷杉](森林小样/林木校订对照.png)
+
+| 观察参考 | 在图中怎么处理 |
+| --- | --- |
+| 北卡州立大学 [纸皮桦](https://plants.ces.ncsu.edu/plants/betula-papyrifera/) | 桦树有单干和多干，树皮呈纸片状剥落。13 和 23 各画一套枝轴，保留短皮孔和翻皮，把等宽长条改成顺着分叉和树节的断痕。双桦保留一组绿叶，橙叶放到独立幼树上 |
+| [The Wood Database 木纹](https://www.wood-database.com/wood-grain-texture/) | 枝节和分叉会改变纤维走向。08 倒木的裂缝弯过断枝和凹节，洞口下沿留冷色反光，侧皮和断口分开。06、21 两种树桩分别画腐空与锯切的端面 |
+| 北卡州立大学 [垂柳](https://plants.ces.ncsu.edu/plants/salix-babylonica/) | 14 的主干先分叉，细枝从各自枝端垂落，远侧柳条沉入冠影，外侧叶片从右上受光。长短和透光缝按组安排 |
+| 北卡州立大学 [香脂冷杉](https://plants.ces.ncsu.edu/plants/abies-balsamea/) | 15 保留尖顶、窄锥轮廓，左右主枝分别安排长度和下垂弧度，背面与近侧短枝穿插。第二轮去掉按列填色引出的竖纹，沿侧枝画成簇针叶 |
+| Derek Yu 的[像素基础](https://www.derekyu.com/makegames/pixelart.html)与[常见错误](https://www.derekyu.com/makegames/pixelart2.html)、SLYNYRD 的[树木教程](https://www.slynyrd.com/blog/2023/5/22/pixelblog-44-top-down-trees) | 眯眼先读大明暗。控制叶簇尺寸，调整交接处的零散像素。俯视教程只参考叶束组织，侧视树冠逐株设计。相邻树脚不再重复同一丛花。挂灯树用方灯，树洞橡木用带提环的圆灯 |
+| Proko 的[明暗与体积](https://www.proko.com/course-lesson/shading-light-and-form-basics) | 区分转折暗面、遮挡投影和反光。主光来自右上，在亮部保留密度变化。背光面合并色块，局部灯光只影响邻近枝干 |
+
+### 复核范围
+
+- [woodland.cjs](../工具/CampArt/woodland.cjs) 维护八株树和倒木。[understory.cjs](../工具/CampArt/understory.cjs) 维护林下物件、木箱、灌木和石块。采用原生网格坐标、逐物体骨架和固定种子。参考资料用于观察，未引入第三方美术原图。
+- 28 个切片中重绘 27 个。02 终点旗逐像素不变。09 灌木的两个预制体指向独立 37 × 24 版本，同步绘制。所有切片尺寸、枢轴、ID 和碰撞保持不变。校订前图集仅放在本地评审目录中，不参与 Unity 打包。
+- 使用 Xprite Pixelate 0.2.3 清理孤点并按 OKLab 限色，fast-pixelizer 1.5.0 分析色数及零散像素。单个颜色点可能是眼睛、高光或针叶，额外检查透明底上与周围八格均断开的像素。保留手工检查。
+- Unity 编辑器抽查营地、林坡、梯台、终点及双桦林间五个视角。加载教学布景，绑定湖岸，固定一帧行走姿势核对尺度。隐藏 HUD 和运行时才赋图的拾取占位，未修改场景。56 个普通及镜像预制体引用与 72 个教学布景实例均核对。当前记录限于编辑器预览，移动端真机、植被动态与发布包需另验。
+
 ## 资源与碰撞
 
 | 入口 | 内容 |
@@ -40,14 +62,15 @@ npm ci --prefix .Work/工具/CampArt --ignore-scripts --no-audit --no-fund
 node .Work/工具/CampArt/finish-grove.cjs .codex-work/Previews/Forest
 ```
 
-确认要重绘正式资源后才执行导出，单独复查接缝只运行最后一行。
+先生成临时图。确认后用第二条命令只更新图集及独立花灌木。最后一步检查接缝和切片。
 
 ```powershell
-node .Work/工具/CampArt/forest.cjs
+node .Work/工具/CampArt/forest.cjs --preview .codex-work/Previews/Forest/atlas.png
+node .Work/工具/CampArt/forest.cjs --atlas-only
 node .Work/工具/CampArt/verify.cjs
 ```
 
 1. [pixel.cjs](../工具/CampArt/pixel.cjs) 提供整数点、折线、多边形和 PNG 读写。[grove.cjs](../工具/CampArt/grove.cjs) 共享叶团、苔面、树藤、灯具和石块。先在网格上构图，固定种子决定细节分布，避免从大图降采样得到宽窄不一的像素块。
 2. [finish-grove.cjs](../工具/CampArt/finish-grove.cjs) 把头像和样板写入指定的临时目录。[fast-pixelizer](https://github.com/handsupmin/fast-pixelizer) 整理头像轮廓、统计孤点，[Xprite](https://github.com/rhinoc/xprite-pixelate) 清除场景孤点并按 OKLab 贴合调色板。显式保护表情、花蕊、叶尖和透明轮廓。单像素数量只用于定位问题。
-3. [forest.cjs](../工具/CampArt/forest.cjs) **会重写正式图集、切片坐标与枢轴、六段路面、湖岸、三件木构件和两份交互分镜的坐标表**。图集按现有导入表的 01–28 顺序重排。重画前先检查本地差异，导出后复核 prefab 的 sprite ID。保留无损 PNG，禁用任意比例打包。[vistas.cjs](../工具/CampArt/vistas.cjs) 单独导出其他三主题的菜单远景。旧 `render.cjs` 已跳过 Forest。
+3. [forest.cjs](../工具/CampArt/forest.cjs) 按原有导入表绘制，保留切片坐标和枢轴。**无参数运行时还会重写六段路面、湖岸与三件木构件**。修改图集时使用 `--atlas-only`。`verify.cjs` 核查分镜、评审页坐标、透明留边和孤立像素，并比对八种树木中包含多色细节的 12 × 12 完全相同片段。它无法判断近似重复、光照、材质或接枝合理性。其他三主题的菜单远景由 [vistas.cjs](../工具/CampArt/vistas.cjs) 单独导出。
 4. 在原尺寸及 2×、4× 上检查横向亮条、竖向断色、悬枝、重复碎色、裁边与透明像素。再用同一相机查看起点、坡面、平台与终点，确认树桩和火焰留出间隔、旗尖和柳枝分离。已核对 1920 × 1080 编辑器画面。Android 真机、Windows 可调窗口和整关连走需另测。
