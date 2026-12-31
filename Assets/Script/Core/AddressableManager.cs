@@ -196,7 +196,10 @@ public sealed class AddressableManager : Singleton<AddressableManager>
                 Require<AudioClip>("cat02");
             }
             Require<Sprite>(plan.Background, !plan.IsMenu);
-            Require<Sprite>(plan.Lake);
+            Require<Sprite>(plan.Lake, !plan.IsMenu);
+            Require<Sprite>(plan.DayLake, !plan.IsMenu);
+            Require<Sprite>(plan.DayBackground, !plan.IsMenu);
+            Require<Sprite>(plan.DayTrees);
             Require<Sprite>(plan.Trees);
             Require<GameObject>(plan.Prefab);
             while (pending > 0) yield return null;

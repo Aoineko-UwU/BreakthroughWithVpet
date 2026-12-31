@@ -22,6 +22,24 @@ public sealed class SceneQuality : MonoBehaviour
     /// <summary>调色效果的运行时配置</summary>
     private VolumeProfile profile;
 
+    /// <summary>仅极致档启用的曝光、暗角和晕光</summary>
+    private ColorAdjustments grade;
+    /// <summary>画面边缘压暗强度</summary>
+    private Vignette vignette;
+    /// <summary>日光下减少高亮外溢，保持像素轮廓</summary>
+    private Bloom bloom;
+
+    /// <summary>随森林日照逐渐减轻画面压暗，黄昏和夜晚保留原预设</summary>
+    /// <param name="sun">从无直射光到正午的权重</param>
+    public void SetForestDaylight(float sun)
+    {
+        if (!volume || !volume.enabled) return;
+        grade.postExposure.Override(.16f * sun);
+        grade.contrast.Override(Mathf.Lerp(3, 1, sun));
+        vignette.intensity.Override(Mathf.Lerp(.14f, .035f, sun));
+        bloom.intensity.Override(Mathf.Lerp(.115f, .075f, sun));
+    }
+
     /// <summary>记录相机的初始渲染设置</summary>
     private void Awake()
     {
@@ -50,13 +68,13 @@ public sealed class SceneQuality : MonoBehaviour
             volume.priority = 15;
             profile = ScriptableObject.CreateInstance<VolumeProfile>();
             volume.sharedProfile = profile;
-            var bloom = profile.Add<Bloom>();
+            bloom = profile.Add<Bloom>();
             bloom.intensity.Override(.115f);
             bloom.threshold.Override(.92f);
-            var grade = profile.Add<ColorAdjustments>();
+            grade = profile.Add<ColorAdjustments>();
             grade.saturation.Override(4);
             grade.contrast.Override(3);
-            var vignette = profile.Add<Vignette>();
+            vignette = profile.Add<Vignette>();
             vignette.intensity.Override(.14f);
             vignette.smoothness.Override(.48f);
         }

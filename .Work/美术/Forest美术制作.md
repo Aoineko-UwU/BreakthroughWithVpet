@@ -6,9 +6,21 @@
 
 ## 定稿依据
 
-以通过评审的第二版「林灯湖岸」为准。森林十关共用环境美术，通过地形长度、障碍组合和布景变化调整节奏。营地沿用菜单帐篷、篝火帧和暮色天空。终点固定为金色杆头、珊瑚色三角旗和奶白猫脸，旗杆根部对齐终点标记。保留走到终点的判定。中途检查点避免使用同一面大旗。
+以通过评审的第二版「林灯湖岸」为准。森林十关共用环境美术，通过地形长度、障碍组合和布景变化调整节奏。营地沿用菜单帐篷、篝火帧和昼夜天空。首次进入营地与教学从明亮的午后开始。终点固定为金色杆头、珊瑚色三角旗和奶白猫脸，旗杆根部对齐终点标记。保留走到终点的判定。中途检查点避免使用同一面大旗。
 
 四格图来自 Unity 教学关相机预览，隐藏 HUD，放入同一行走帧比较角色比例。上排是帐篷营火和连续下坡，下排是梯子长台和终点。关卡内的挂灯树、桦木、灌木、菌菇、倒木和苔石共用一套笔触。角色前后留出可读的轮廓，树干避开弹簧、交互物和梯子。跨越高差的树根和整块石头移到平地，避免悬空。
+
+## 地貌与日照校订
+
+[原生像素对照](森林小样/地貌对照.png)　[连续拼接](森林小样/组合模块.png)　[菜单与教学昼夜](森林小样/森林昼夜.png)
+
+| 观察依据 | 本轮处理和复核方式 |
+| --- | --- |
+| SLYNYRD [侧视地形](https://www.slynyrd.com/blog/2020/5/21/pixelblog-28-side-view-tiles)和[岩石刻面](https://www.slynyrd.com/blog/2019/1/22/pixelblog-13-rocks) | 大块面先定走势，断角顺受力方向，草根从表土绕石下探。Glade 有 5 种，Meadow 有 2 种。试铺连续 3 段看裸岩位置、亮带长度和根系间隔，再叠树木 |
+| 美国国家公园管理局的[洞穴形成](https://www.nps.gov/subjects/caves/solution-caves.htm)和 [Wood Database 木纹](https://www.wood-database.com/wood-grain-texture/) | 洞壁沿裂隙退进，洞内阶梯借远处天光拉出纵深。大小台各有独立重心。木梯和台面沿材质走向画年轮、节疤和绑扎处暗面 |
+| SLYNYRD [风景分层](https://www.slynyrd.com/blog/2018/11/16/pixelblog-11-landscape-pixeling)和[水面倒影](https://www.slynyrd.com/blog/2018/10/12/pixelblog-10-water-in-motion) | 两侧峰高错开，远层压低反差。波纹按水深切断山影。日月和反光独立，只让亮纹落在两岸之间 |
+
+白天从浅青天顶 `#52BDD3` 过渡到浅金地平线 `#FFF2BB`，以雾绿 `#96C8A2`、松绿 `#34614D` 和碧水 `#74C7BE` 承接原版暖色帐篷、草地金边和树干。黄昏与夜间保留暖灰山脉和蓝紫背光。四对远景逐像素复核透明遮罩，避免日照过渡重影。近景不套全屏色滤镜。微光的 41 × 41 软遮罩保留 32 档透明度，其余硬边稿只允许全透明或实色。
 
 ## 画法和色板
 
@@ -49,9 +61,20 @@
 | [连续路面](../../Assets/Prefabs/Map/Modules) | Glade、Meadow、Bank 分别长 12、10、9。Rise 升 3，Hollow 下凹 1.5，Descent 降 3。入口原点对齐上一段出口，根缩放 1 |
 | [洞口与平台](../../Assets/Prefabs/Map/Modules/Forest) | Arch 是石拱洞顶，洞下另配平地。Step、Ledge 是大小单向落脚面。Canopy 是 11.5 宽的树梢木台。Ladder 提供梯子触发器。LanternGrove 保留定稿样板 |
 | [教学布景](../../Assets/Prefabs/Map/TutorialGrove.prefab) | 72 个环境实例与 12 段地面。槽位、教学道具、梯台触发器、相机、帐篷和火留在教学场景。编辑时把预制体临时拖到原点对位，勿把副本保存回场景 |
-| [校验工具](../工具/CampArt/verify.cjs) | 四主题 18 段基础路面，Forest 6 × 6 加另三主题各 4 × 4，共 84 种同主题拼接 |
+| [校验工具](../工具/CampArt/verify.cjs) | 四主题 23 款路面，Forest 11 × 11 加另三主题各 4 × 4，共 169 种同主题拼接。另测两种样板地表的 4 种接法 |
 
 所有地面用手配矩形或多边形。平台的碰撞、梯子触发器和布景分别维护。藤蔓、伞盖、蘑菇和树梢不参与地表判定。复制模块时显式检查入口出口、净空、角色飘落和放置提示。
+
+## 只更新地貌
+
+[地貌入口](../工具/CampArt/landforms.cjs)统一调用 [岩土](../工具/CampArt/strata.cjs)、[洞口与平台](../工具/CampArt/outcrops.cjs)、[木构](../工具/CampArt/joinery.cjs)、[湖岸与日照](../工具/CampArt/lake.cjs)和[挂灯树](../工具/CampArt/alder.cjs)。原生稿经 Xprite 0.2.3 清理离群像素并对齐色板，再用 fast-pixelizer 1.5.0 分析。固定的地表构图与种子在 `designs` 里，新增款式追加到末尾，以免改动原有种子序号。菜单背景与教学共用 [Environment](../../Assets/Textures/Map/01%20Forest/Environment)，湖面和前岸分层存放。
+
+```powershell
+node .Work/工具/CampArt/landforms.cjs --preview .codex-work/ForestPreview
+# 检查预览和接缝后再写入工程
+node .Work/工具/CampArt/landforms.cjs --write
+node .Work/工具/CampArt/verify.cjs
+```
 
 ## 可重复制作
 
@@ -70,7 +93,7 @@ node .Work/工具/CampArt/forest.cjs --atlas-only
 node .Work/工具/CampArt/verify.cjs
 ```
 
-1. [pixel.cjs](../工具/CampArt/pixel.cjs) 提供整数点、折线、多边形和 PNG 读写。[grove.cjs](../工具/CampArt/grove.cjs) 共享叶团、苔面、树藤、灯具和石块。先在网格上构图，固定种子决定细节分布，避免从大图降采样得到宽窄不一的像素块。
+1. [pixel.cjs](../工具/CampArt/pixel.cjs) 提供整数点、折线、多边形和 PNG 读写。[grove.cjs](../工具/CampArt/grove.cjs) 共享基础色板、灯具与石块，树冠复用 [woodland.cjs](../工具/CampArt/woodland.cjs)。先在网格上构图，固定种子决定细节分布，避免从大图降采样得到宽窄不一的像素块。
 2. [finish-grove.cjs](../工具/CampArt/finish-grove.cjs) 把头像和样板写入指定的临时目录。[fast-pixelizer](https://github.com/handsupmin/fast-pixelizer) 整理头像轮廓、统计孤点，[Xprite](https://github.com/rhinoc/xprite-pixelate) 清除场景孤点并按 OKLab 贴合调色板。显式保护表情、花蕊、叶尖和透明轮廓。单像素数量只用于定位问题。
-3. [forest.cjs](../工具/CampArt/forest.cjs) 按原有导入表绘制，保留切片坐标和枢轴。**无参数运行时还会重写六段路面、湖岸与三件木构件**。修改图集时使用 `--atlas-only`。`verify.cjs` 核查分镜、评审页坐标、透明留边和孤立像素，并比对八种树木中包含多色细节的 12 × 12 完全相同片段。它无法判断近似重复、光照、材质或接枝合理性。其他三主题的菜单远景由 [vistas.cjs](../工具/CampArt/vistas.cjs) 单独导出。
-4. 在原尺寸及 2×、4× 上检查横向亮条、竖向断色、悬枝、重复碎色、裁边与透明像素。再用同一相机查看起点、坡面、平台与终点，确认树桩和火焰留出间隔、旗尖和柳枝分离。已核对 1920 × 1080 编辑器画面。Android 真机、Windows 可调窗口和整关连走需另测。
+3. [forest.cjs](../工具/CampArt/forest.cjs) 按原有导入表绘制，保留切片坐标和枢轴。**无参数运行时还会重写所有森林地貌、日照和样板**。修改图集时使用 `--atlas-only`。`verify.cjs` 核查分镜、评审页坐标、透明留边和孤立像素，并比对八种树木中包含多色细节的 12 × 12 完全相同片段。它无法判断近似重复、光照、材质或接枝合理性。其他三主题的菜单远景由 [vistas.cjs](../工具/CampArt/vistas.cjs) 单独导出。
+4. 在原尺寸及 2×、4× 上检查横向亮条、竖向断色、悬枝、重复碎色、裁边与透明像素。再用同一相机查看起点、坡面、平台与终点，确认树桩和火焰留出间隔、旗尖和柳枝分离。本轮按 1440 × 810 检查编辑器预览，含教学开场、坡、梯子、终点与固定机位的昼夜对照。Android 真机、Windows 可调窗口和整关连走需另测。

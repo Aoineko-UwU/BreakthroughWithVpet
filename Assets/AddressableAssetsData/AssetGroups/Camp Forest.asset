@@ -17,13 +17,28 @@ MonoBehaviour:
     m_SerializedData: []
   m_GUID: 20788e69112e61548976dff4ec5cf8cf
   m_SerializeEntries:
+  - m_GUID: 181178b31ddc4837803f4c93a4941752
+    m_Address: Camp/Forest/PinesDay
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 3258b31e33e45c89399dcac0067fe503
     m_Address: Camp/Forest/Vista
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4e570b7d83a54cde899c4bc2fc1998cb
+    m_Address: Camp/Forest/LakeDay
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: c8cb5634896cab97b94c0b162d9d3515
     m_Address: Camp/Forest/Lake
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ef701c3e471f46ac8156992f467df221
+    m_Address: Camp/Forest/VistaDay
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0

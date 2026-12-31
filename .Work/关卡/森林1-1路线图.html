@@ -85,9 +85,9 @@ steps:[
 const canvas=byId('map'),ctx=canvas.getContext('2d'),slider=byId('position');
 ctx.imageSmoothingEnabled=false;
 const base='../../Assets/Textures/Map/01 Forest/';
-const paths=[base+'BG_Forest.png',base+'EnvAtlas_Forest.png',base+'Surfaces/Forest_Glade.png',
- '../../Assets/Textures/UI/Camp/Flame04.png',
- '../../Assets/ExtraPackages/SunnyLand Artwork/Sprites/Enemies/frog/idle/frog-idle-1.png'];
+const paths=[base+'Environment/BG_Forest.png',base+'EnvAtlas_Forest.png',base+'Surfaces/Forest_Glade.png',
+ base+'Environment/Flame04.png',
+ '../../Assets/ExtraPackages/SunnyLand Artwork/Sprites/Enemies/frog/idle/frog-idle-1.png',base+'Environment/Lake.png'];
 const art=paths.map(src=>{const img=new Image();img.src=src;return img});
 const parts={"oak":[347,4,116,130],"flag":[222,166,66,110],"stone":[113,301,49,29],"stump":[236,301,33,26],"caps":[186,349,21,17],"log":[61,301,46,30],"bush":[275,301,56,25],"pine":[149,4,92,154],"willow":[99,166,117,127],"birch":[247,4,94,147],"fern":[371,301,48,22],"alder":[294,166,90,104],"moss":[145,349,35,18]};
 const storyLine=[[0,111],[22,111],[32,99],[58,99],[66,105],[78,105],[86,99],[118,99],[119,117],[123,117],[127,99],[143,99],[153,111],[165,111],[166,87],[182,87],[190,99],[226,99],[236,111],[258,111],[260,125],[265,125],[272,111],[296,111]];
@@ -106,7 +106,10 @@ const box=(x,y,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(x,y,w,h)};
 function draw(at){
  if(!ready)return;
  ctx.clearRect(0,0,640,160);
- for(let i=0;i<2;i++)ctx.drawImage(art[0],i*320,-22,320,200);
+ for(let i=0;i<2;i++){
+  ctx.drawImage(art[5],i*320,-18,320,180);
+  ctx.drawImage(art[0],i*320,-22,320,200);
+ }
  box(0,0,640,160,'#28193b22');
  box(0,134,640,26,'#231e30');
  function plant(x,name,w){

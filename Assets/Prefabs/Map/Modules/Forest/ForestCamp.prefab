@@ -439,7 +439,7 @@ SpriteRenderer:
   m_Size: {x: 480, y: 270}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
 --- !u!1 &3595258751736814410
@@ -1111,7 +1111,7 @@ SpriteRenderer:
   m_Size: {x: 480, y: 270}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
 --- !u!1 &5628263274741816000
@@ -1293,7 +1293,7 @@ GameObject:
   - component: {fileID: 2651274535610633350}
   - component: {fileID: 8575660597328875134}
   m_Layer: 0
-  m_Name: DuskCamp
+  m_Name: ForestCamp
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1343,7 +1343,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 683fe7a9f708f374f9a127c042c9afc4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  initialTime: 0.676
+  initialTime: 0.565
   autoCycle: 1
   cycleDurationSeconds: 180
   sky: {fileID: 4060839914543631961}
@@ -1362,6 +1362,10 @@ MonoBehaviour:
   - {fileID: 8383745228749901368}
   - {fileID: 6589919689353679096}
   - {fileID: 7689996032399555222}
+  dot: {fileID: 21300000, guid: 7a99800e92a968a45d4132f666277a1b, type: 3}
+  glimmer: {fileID: 21300000, guid: b6789d55b49f7c4d86747e0970567bff, type: 3}
+  leaf: {fileID: 21300000, guid: 2e50dfd3bb882ec92ffe9f0d95b2c7df, type: 3}
+  unlit: {fileID: 2100000, guid: aa13bbf6927da2641af27795fe7cb909, type: 2}
   lake: {fileID: 2833496804197369601}
   headlands: {fileID: 3983610889479085594}
   pines: {fileID: 4015287837374374123}
@@ -1370,10 +1374,6 @@ MonoBehaviour:
   fireLight: {fileID: 6142122135346594370}
   shadow: {fileID: 3612964649298566972}
   sleeper: {fileID: 2212102423964801537}
-  dot: {fileID: 21300000, guid: 7a99800e92a968a45d4132f666277a1b, type: 3}
-  glimmer: {fileID: 21300000, guid: b6789d55b49f7c4d86747e0970567bff, type: 3}
-  leaf: {fileID: 21300000, guid: 2e50dfd3bb882ec92ffe9f0d95b2c7df, type: 3}
-  unlit: {fileID: 2100000, guid: aa13bbf6927da2641af27795fe7cb909, type: 2}
 --- !u!1 &8779954717472847530
 GameObject:
   m_ObjectHideFlags: 0
@@ -1455,7 +1455,7 @@ SpriteRenderer:
   m_Size: {x: 480, y: 270}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
 --- !u!1001 &3117113130615711438

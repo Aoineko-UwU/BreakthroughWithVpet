@@ -13,7 +13,8 @@ public sealed class TutorialDirector : MonoBehaviour
     [Tooltip("教学画布")] public TutorialHUD hud;
     [Tooltip("当前桌宠")] public VpetAction pet;
     [Tooltip("游戏主相机")] public Camera lens;
-    [Tooltip("远景根节点")] public Transform background;
+    [Tooltip("森林湖岸昼夜环境")] public ForestLevelEnvironment background;
+    [Tooltip("起点篝火，供火星定位")] public SpriteRenderer campfire;
     [Tooltip("镜头缩放条")] public Slider zoom;
     [Tooltip("临时背包面板")] public GameObject bagPanel;
     [Tooltip("木桥、弹簧与头顶投喂点")] public Transform ramp, spring, feedPoint;
@@ -104,10 +105,8 @@ public sealed class TutorialDirector : MonoBehaviour
             Time.timeScale = 1;
         }
         var plan = manager.Active;
-        if (manager.TryGetCached<Sprite>(plan.Background, out var lake))
-            foreach (var shore in background.GetComponentsInChildren<SpriteRenderer>())
-                if (shore.name == "Shore") shore.sprite = lake;
-        if (manager.TryGetCached<GameObject>(plan.Prefab, out var grove)) Instantiate(grove);
+        if (manager.TryGetCached<GameObject>(plan.Prefab, out var grove))
+            background.Initialize(lens, campfire, Instantiate(grove), manager, plan);
         while (SceneTransit.Busy) yield return null;
         TutorialProgress.Mark(TutorialProgress.Visit);
         yield return new WaitForSeconds(.5f);
@@ -298,9 +297,6 @@ public sealed class TutorialDirector : MonoBehaviour
         }
         lens.transform.position = Vector3.SmoothDamp(lens.transform.position, aim, ref velocity, .26f);
         lens.orthographicSize = Mathf.Lerp(lens.orthographicSize, size, 1 - Mathf.Exp(-3.4f * Time.deltaTime));
-        var p = lens.transform.position;
-        background.position = new Vector3(p.x * .94f, p.y - lens.orthographicSize * .05f, 0);
-        background.localScale = Vector3.one * lens.orthographicSize;
     }
 
     #endregion

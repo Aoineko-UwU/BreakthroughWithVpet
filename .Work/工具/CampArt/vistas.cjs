@@ -2,7 +2,7 @@
 const fs=require('node:fs'),landscape=require('./landscape.cjs');
 const {Art,read,themes,mix}=require('./pixel.cjs');
 const root='Assets/Textures/UI/Camp/';
-const edge=read(root+'Pines.png');
+const edge=read('Assets/Textures/Map/01 Forest/Environment/Pines.png');
 for(let i=1;i<themes.length;i++){
  const source=landscape(i),art=new Art(480,270);
  for(let y=0;y<270;y++)for(let x=0;x<480;x++){

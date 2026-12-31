@@ -16,6 +16,8 @@ public class GameManager : Singleton<GameManager>
 
     [Tooltip("摄像机缩放脚本。")]
     [SerializeField] private CameraScaleBar cameraScale;
+    [Tooltip("正式森林关卡由场景持有一套天空和粒子，其他主题及教学留空")]
+    [SerializeField] private ForestLevelEnvironment forestEnvironment;
 
     [Tooltip("GUI画布组。")]
     [SerializeField] private CanvasGroup GUICanvasGroup;
@@ -109,7 +111,10 @@ public class GameManager : Singleton<GameManager>
             mapConfig.progressEndX = winPosTransform.position.x;
             mapConfig.bgmAddress = plan.Music;
             vpet.transform.position = respawnPosition.position;
-            if (assets.TryGetCached<Sprite>(plan.Background, out var scenery)) route.Bind(scenery);
+            if (plan.Background == SceneContent.ForestShore && forestEnvironment && route.forestScenery)
+                forestEnvironment.Initialize(Camera.main, route.campfire, route.forestScenery, assets, plan);
+            else if (assets.TryGetCached<Sprite>(plan.Background, out var scenery))
+                route.Bind(scenery);
         }
     }
 

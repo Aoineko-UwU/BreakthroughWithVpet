@@ -34,7 +34,13 @@ figure img,svg{display:block;width:100%;height:auto}svg{position:absolute;inset:
 </style>
 <main>
 <header><div><small>FOREST　/　24 PPU</small><h1>森林教学</h1></div><nav><a href="#review">28 个环境切片</a>　<a href="#sample">洞口与平台</a>　<a href="../Forest美术制作.md">制作规范</a></nav></header>
-<p>从营火出发，经过林坡与树梢长台，最后抵达猫脸旗。四张图由 Unity 关卡预览渲染，使用行走帧核对尺度</p>
+<nav id="scenes" aria-label="场景对照">
+<button id="teaching" aria-pressed="true">教学沿途</button>
+<button id="times" aria-pressed="false">营地与关卡</button>
+<button id="joined" aria-pressed="false">连续拼接</button>
+<button id="materials" aria-pressed="false">地貌前后</button>
+</nav>
+<p id="sceneText" aria-live="polite">从营地出发，经过林坡与树梢长台，抵达猫脸旗</p>
 <img src="森林教学一览.png" id="panorama" alt="营地、林坡、爬梯、终点旗">
 <div id="review" class="tools"><h2>环境图集</h2><nav><button id="compare" aria-pressed="true">对照旧稿</button><button id="gray" aria-pressed="false">灰度</button><button id="atlasZoom">放大 3×</button><button id="contrast" aria-pressed="false">浅色底</button></nav></div>
 <div id="closeup"><div class="version" id="previous"><span id="oldCrop"></span>校订前</div><div class="version"><span id="crop"></span>当前</div></div>
@@ -66,6 +72,18 @@ figure img,svg{display:block;width:100%;height:auto}svg{position:absolute;inset:
 <script src="切片.js"></script>
 <script>
 const $=id=>document.getElementById(id);
+const scenery={
+ teaching:['森林教学一览','从营地出发，经过林坡与树梢长台，抵达猫脸旗'],
+ times:['森林昼夜','左边是菜单营地，右边是教学起点。从上到下为白天、傍晚、夜间'],
+ joined:['组合模块','上排对照挂灯树和石拱洞。下排沿路向右，检查岩层、苔面与林线'],
+ materials:['地貌对照','上方旧稿，下方新稿。地面连续铺三段，按原生像素对照']
+};
+for(const [id,[file,caption]] of Object.entries(scenery)){
+ $(id).onclick=()=>{
+  for(const k of Object.keys(scenery))$(k).setAttribute('aria-pressed',String(k===id));
+  $('panorama').src=file+'.png';$('panorama').alt=caption;$('sceneText').textContent=caption;
+ };
+}
 const pressed=(id,yes)=>$(id).setAttribute('aria-pressed',String(yes));
 const show=(id,yes)=>$(id).toggleAttribute('hidden',!yes);
 const labels='挂灯树 终点旗 苔岩 山蕨 幼树 空心桩 红菇 倒木 花灌木 木箱 荆刺 垂根 白桦 柳树 冷杉 树洞橡木 琥珀菇 三联菇 加固箱 低蕨 树桩 卵石 双桦 溪边赤杨 蕨丛 枯枝 蜜菇 裂石'.split(' ');
@@ -117,7 +135,8 @@ const parts=[
  ['Step','小平台',72,34,'单向落脚面宽 2.75 个世界单位'],
  ['Ledge','大平台',156,48,'单向落脚面宽 6.25 个世界单位'],
  ['Shore','岸边',480,216,'远岸林线、围栏、落叶和右侧枝条共用同一层'],
- ['Loam','湖岸地表',240,78,'两端逐行对齐，场景里连续摆放了两段']
+ ['Loam','湖岸地表',240,78,'左段露岩，顶部与实心碰撞对齐'],
+ ['LoamMoss','覆苔地表',240,78,'右段苔面较厚，与左段逐行相接']
 ];
 let current=0, zoom=2;
 function focusPart(index){

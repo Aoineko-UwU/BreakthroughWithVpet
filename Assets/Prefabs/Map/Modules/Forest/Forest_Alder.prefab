@@ -127,6 +127,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8276280480824307486}
   - component: {fileID: 4602775176949185403}
+  - component: {fileID: 3903591225947418599}
   m_Layer: 0
   m_Name: Halo
   m_TagString: Untagged
@@ -144,7 +145,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 4.375, y: 2.0833333, z: 0}
-  m_LocalScale: {x: 0.01875, y: 0.01875, z: 0.45}
+  m_LocalScale: {x: 0.045, y: 0.045, z: 0.045}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2969632456519269133}
@@ -190,8 +191,8 @@ SpriteRenderer:
   m_SortingLayerID: 1570116133
   m_SortingLayer: 2
   m_SortingOrder: 3
-  m_Sprite: {fileID: 21300000, guid: c696c901937f8cfe6b0062f788cef038, type: 3}
-  m_Color: {r: 1, g: 0.6, b: 0.17, a: 0.29}
+  m_Sprite: {fileID: 21300000, guid: be89bf5fe80b48c0838070f7aa2e64a8, type: 3}
+  m_Color: {r: 1, g: 0.78, b: 0.44, a: 0.35}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -201,3 +202,17 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &3903591225947418599
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8440998421266349329}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0872f07b6381ea741a83e537113a35f2, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  period: 3.8
+  amplitude: 0.18

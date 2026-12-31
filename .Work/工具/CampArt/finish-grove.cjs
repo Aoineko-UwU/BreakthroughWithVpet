@@ -49,9 +49,8 @@ for(let i=1;i<poses.length;i++)for(let y=33;y<=39;y++)
  for(let x=0;x<40;x++)assert.equal(faces.get(x,y),faces.get(x+40*i,y),'下颌或衣领发生变化');
 faces.scaled(1000,200).save(path.join(output,'神秘猫表情.png'));
 
-for(const [name,draft] of Object.entries({Alder:grove.alder(),Shore:grove.shore(),Hollow:grove.cave(),Step:grove.soil('Step'),Ledge:grove.soil('Ledge'),Loam:grove.soil('Loam')})){
- const sprite=paint(draft,grade,false);
- if(name==='Loam')for(let y=0;y<sprite.h;y++)assert.equal(sprite.get(0,y),sprite.get(sprite.w-1,y));
+for(const [name,sprite] of Object.entries(require('./landforms.cjs').sample())){
+ if(name.startsWith('Loam'))for(let y=0;y<sprite.h;y++)assert.equal(sprite.get(0,y),sprite.get(sprite.w-1,y));
  save(name,sprite);
 }
 }

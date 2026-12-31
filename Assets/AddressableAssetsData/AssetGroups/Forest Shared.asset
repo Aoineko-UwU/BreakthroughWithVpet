@@ -27,6 +27,26 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1ff38737408f4f1e9a9895230561edd8
+    m_Address: Theme/Forest/Ground/GladeBank
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2170e3c07ab24971bb95091e7a80f454
+    m_Address: Theme/Forest/Ground/MeadowMoss
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3e06ac7463084088ad7a77a081beb59a
+    m_Address: Theme/Forest/Ground/GladeShale
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5255be8cb6ee4173902c2632842e77ff
+    m_Address: Theme/Forest/Ground/GladeRoots
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 7bd4f3ec1f857aa33113bb4cb0f5a730
     m_Address: Theme/Forest/Ground/Glade
     m_ReadOnly: 0
@@ -52,13 +72,28 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: be89bf5fe80b48c0838070f7aa2e64a8
+    m_Address: Theme/Forest/LampGlow
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: c288812701876c14daaaf261d592d2e5
     m_Address: Theme/Forest/Shrub
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: cb7b585a0f9b4b8ea1ef88d53f935734
+    m_Address: Theme/Forest/ShoreDay
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: d33b35f3bdb2e3649a6f7902f3b347e7
     m_Address: Theme/Forest/Ground/Bank
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d525c71f79c54ee8b4e63d6e037e901e
+    m_Address: Theme/Forest/Ground/GladeTor
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0

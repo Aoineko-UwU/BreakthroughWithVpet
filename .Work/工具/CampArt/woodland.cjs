@@ -397,4 +397,4 @@ function draw(k,r){
  }
  return out;
 }
-module.exports={draw};
+module.exports={draw,studio};

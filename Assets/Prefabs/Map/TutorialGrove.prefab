@@ -1237,6 +1237,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Forest_Glade
       objectReference: {fileID: 0}
+    - target: {fileID: 8720604782855491321, guid: e445386e3eba5ca4baecba1b6277293e, type: 3}
+      propertyPath: m_Sprite
+      value:
+      objectReference: {fileID: 21300000, guid: d525c71f79c54ee8b4e63d6e037e901e, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3587,6 +3591,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Forest_Glade
       objectReference: {fileID: 0}
+    - target: {fileID: 8720604782855491321, guid: e445386e3eba5ca4baecba1b6277293e, type: 3}
+      propertyPath: m_Sprite
+      value:
+      objectReference: {fileID: 21300000, guid: 1ff38737408f4f1e9a9895230561edd8, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -4501,6 +4509,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Forest_Glade
       objectReference: {fileID: 0}
+    - target: {fileID: 8720604782855491321, guid: e445386e3eba5ca4baecba1b6277293e, type: 3}
+      propertyPath: m_Sprite
+      value:
+      objectReference: {fileID: 21300000, guid: 5255be8cb6ee4173902c2632842e77ff, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -4675,6 +4687,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 962954992450640410}
     m_Modifications:
+    - target: {fileID: 804516081456776959, guid: b6beddeae14e2bd40b19afe983ffc3ad, type: 3}
+      propertyPath: m_Sprite
+      value:
+      objectReference: {fileID: 21300000, guid: 2170e3c07ab24971bb95091e7a80f454, type: 3}
     - target: {fileID: 5144100400330099296, guid: b6beddeae14e2bd40b19afe983ffc3ad, type: 3}
       propertyPath: m_LocalPosition.x
       value: 30
@@ -5403,6 +5419,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Forest_Glade
       objectReference: {fileID: 0}
+    - target: {fileID: 8720604782855491321, guid: e445386e3eba5ca4baecba1b6277293e, type: 3}
+      propertyPath: m_Sprite
+      value:
+      objectReference: {fileID: 21300000, guid: 3e06ac7463084088ad7a77a081beb59a, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -5827,6 +5847,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Forest_Glade
       objectReference: {fileID: 0}
+    - target: {fileID: 8720604782855491321, guid: e445386e3eba5ca4baecba1b6277293e, type: 3}
+      propertyPath: m_Sprite
+      value:
+      objectReference: {fileID: 21300000, guid: 3e06ac7463084088ad7a77a081beb59a, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -5963,6 +5987,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Forest_Glade
       objectReference: {fileID: 0}
+    - target: {fileID: 8720604782855491321, guid: e445386e3eba5ca4baecba1b6277293e, type: 3}
+      propertyPath: m_Sprite
+      value:
+      objectReference: {fileID: 21300000, guid: 5255be8cb6ee4173902c2632842e77ff, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

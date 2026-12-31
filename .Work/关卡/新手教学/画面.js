@@ -5,16 +5,16 @@ const image=(id,path)=>{
  const im=new Image();images[id]=im;im.src=window.inlineArt?.[path]||'../../../Assets/'+path;
  assets.push(im.decode().catch(()=>{throw Error(path)}));
 };
-const forest='Textures/Map/01 Forest/',camp='Textures/UI/Camp/',loading='Textures/UI/Loading/';
-image('land',forest+'BG_Forest.png');image('trees',forest+'EnvAtlas_Forest.png');image('soil',forest+'Surfaces/Forest_Glade.png');
+const forest='Textures/Map/01 Forest/',camp='Textures/UI/Camp/',sky=forest+'Environment/',loading='Textures/UI/Loading/';
+image('land',sky+'BG_Forest.png');image('lake',sky+'Lake.png');image('trees',forest+'EnvAtlas_Forest.png');image('soil',forest+'Surfaces/Forest_Glade.png');
 image('avatar','Textures/UI/Gaming/VpetAvatarState/Heahthy.png');
 const expressions={normal:'平常',joy:'开心',shock:'惊讶',wry:'无奈',sleep:'困倦'};
 for(const key of Object.keys(expressions)){
  const suffix=key==='normal'?'':key[0].toUpperCase()+key.slice(1);
  image('cat-'+key,camp+'TutorCat'+suffix+'.png');
 }
-image('book',camp+'Book.png');image('tent',camp+'Tent.png');
-for(let i=0;i<12;i++)image('fire'+i,camp+'Flame'+String(i).padStart(2,'0')+'.png');
+image('book',camp+'Book.png');image('tent',sky+'Tent.png');
+for(let i=0;i<12;i++)image('fire'+i,sky+'Flame'+String(i).padStart(2,'0')+'.png');
 for(const name of pool)image(name,'Resources/UI/Guide/ico_'+name+'.png');
 for(let i=1;i<=4;i++){
  image('frog'+i,'ExtraPackages/SunnyLand Artwork/Sprites/Enemies/frog/idle/frog-idle-'+i+'.png');
@@ -63,6 +63,7 @@ function scenery(){
  halo(sun,191,145,'#ffb760c9');
  for(let j=-10;j<=10;j++){const dx=Math.floor(Math.sqrt(108-j*j))*4;box(sun-dx,181+j*4,dx*2,4,'#fff2c1')}
  const bx=Math.round(-m.cam*5)%1024;
+ draw('lake',bx,-72+m.base*4,1024,576);draw('lake',bx+1024,-72+m.base*4,1024,576);
  draw('land',bx,-85+m.base*4,1024,640);draw('land',bx+1024,-85+m.base*4,1024,640);
  for(const [x,id,w] of plants){
   let xx=X(x),ww=w*m.scale;if(xx< -ww||xx>960+ww)continue;

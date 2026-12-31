@@ -19,8 +19,18 @@ public sealed class SceneContent
     public bool IsMenu => Scene == Menu;
     /// <summary>教学复用森林远景，奖励不计入正式关卡</summary>
     public bool IsTutorial => Scene == TutorialProgress.SceneName;
-    /// <summary>森林营地独立的湖面</summary>
-    public string Lake => IsMenu && Theme == "Forest" ? "Camp/Forest/Lake" : null;
+    /// <summary>森林关卡使用的岸线，山和湖在其后独立绘制</summary>
+    public const string ForestShore = "Theme/Forest/Shore";
+    /// <summary>仅森林营地和采用湖岸的关卡需要叠画日照稿</summary>
+    private bool UsesForestLake => Theme == "Forest" && (IsMenu || Background == ForestShore);
+    /// <summary>远山和湖水在菜单、教学与森林关卡之间复用</summary>
+    public string Lake => UsesForestLake ? "Camp/Forest/Lake" : null;
+    /// <summary>正午的湖面、近岸和菜单松林随各自暮色层一起预热</summary>
+    public string DayLake => UsesForestLake ? Lake + "Day" : null;
+    /// <summary>菜单岬角或关卡岸线的日照稿</summary>
+    public string DayBackground => UsesForestLake ? Background + "Day" : null;
+    /// <summary>森林营地专用的前景日照稿</summary>
+    public string DayTrees => Trees == null ? null : Trees + "Day";
     /// <summary>森林营地独立的树影</summary>
     public string Trees => IsMenu && Theme == "Forest" ? "Camp/Forest/Pines" : null;
 
@@ -61,7 +71,7 @@ public sealed class SceneContent
             return new SceneContent(Menu, theme, "", "Camp/" + theme + "/Vista", null, "MenuMusic");
         }
         if (target == TutorialProgress.SceneName)
-            return new SceneContent(target, "Forest", "Tutorial", "Theme/Forest/Shore", "Level/Tutorial/Grove", "GameMusic");
+            return new SceneContent(target, "Forest", "Tutorial", ForestShore, "Level/Tutorial/Grove", "GameMusic");
         var active = AddressableManager.Instance?.Active;
         if (active != null && active.Scene == target) return active;
         throw new ArgumentException("正式关卡需要提供关卡清单", nameof(target));
