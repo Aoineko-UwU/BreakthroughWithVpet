@@ -12,10 +12,10 @@ public sealed class SmallBagPickup : MonoBehaviour
     /// <summary>配置独立的背包触发区域</summary>
     private void Reset() => GetComponent<BoxCollider2D>().isTrigger = true;
 
-    /// <summary>已领取的账号重玩时不再出现地面饰品</summary>
+    /// <summary>已领取的存档重玩时不再出现地面饰品</summary>
     private void Start()
     {
-        if (GameProgress.Current.Data.smallBag) gameObject.SetActive(false);
+        if (GameProgress.Current.Data.owned.Contains(PlayerProgress.Bag)) gameObject.SetActive(false);
     }
 
     /// <summary>桌宠走到地面背包时解锁额外格子</summary>

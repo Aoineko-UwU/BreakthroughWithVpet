@@ -1,50 +1,72 @@
-using System;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// 模式选择
-/// - 只给可玩的教学卡绑定入口，等待窗口关闭后再出发
+/// 营地冒险入口
+/// - 首次询问与两种正式模式共用同一窗口，教学重玩由手册进入
 /// </summary>
 public sealed class MenuModeWindow : UIWindow
 {
-    #region 模式选择
+    #region 冒险与教学
 
-    [SerializeField, Tooltip("新手教程卡片")] private Button tutorial;
-    [SerializeField, Tooltip("首次进入教学前显示的推荐标记")] private GameObject recommendation;
-    /// <summary>按下教学卡后等待关闭的出发操作</summary>
-    private Action depart;
+    [SerializeField, Tooltip("首次教学询问和正式模式组")]
+    private GameObject prompt, modes;
+    [SerializeField, Tooltip("首次选择进入教学或跳过")]
+    private Button accept, skip;
+    [SerializeField, Tooltip("冒险选择标题")]
+    private TMP_Text heading;
+    private MainMenuController menuController;
+    private bool depart;
 
-    /// <summary>绑定唯一可用的模式</summary>
+    /// <summary>按钮只注册一次，复用时重新读取所属存档</summary>
     protected override void Awake()
     {
         base.Awake();
-        tutorial.onClick.AddListener(ChooseTutorial);
+        accept.onClick.AddListener(() => Choose(true));
+        skip.onClick.AddListener(() => Choose(false));
     }
 
-    /// <summary>每次打开重新检查首次推荐</summary>
-    /// <param name="data">主菜单传入的出发操作</param>
+    /// <summary>手动关闭弹窗不算跳过</summary>
+    /// <param name="data">当前场景的菜单控制器</param>
     protected override void OnOpening(object data)
     {
-        recommendation.SetActive(!TutorialProgress.Entered);
-        tutorial.interactable = data is Action;
+        menuController = data as MainMenuController;
+        depart = false;
+        Display(!GameProgress.Current.Data.answered);
     }
 
-    /// <summary>关闭或返回时不触发出发操作</summary>
-    private void ChooseTutorial()
+    /// <summary>只显示对应的内容，正式玩法开放前保持禁用</summary>
+    /// <param name="ask">是否显示提问</param>
+    private void Display(bool ask)
     {
-        if (State != UIWindowState.Open || depart != null) return;
-        depart = OpenData as Action;
+        heading.text = GameWords.Get(ask ? "tutorial" : "modes");
+        prompt.SetActive(ask);
+        modes.SetActive(!ask);
+    }
+
+    /// <summary>保存选择成功后才进入下一步</summary>
+    /// <param name="play">进入教学或跳过</param>
+    private void Choose(bool play)
+    {
+        if (!menuController || State != UIWindowState.Open || !prompt.activeSelf) return;
         AudioManager.Instance.PlaySound("button_click");
+        if (!GameProgress.Current.MarkTutorial(false, false))
+        {
+            UIMessageService.ShowToast(GameWords.Get("saveError"));
+            return;
+        }
+        if (!play) { Display(false); return; }
+        depart = true;
         CloseSelf();
     }
 
-    /// <summary>收起遮罩后开始起飞</summary>
+    /// <summary>收起弹窗后执行一次出发动作</summary>
     protected override void OnClosed()
     {
-        var start = depart;
-        depart = null;
-        start?.Invoke();
+        if (depart && menuController) menuController.ReplayTutorial();
+        menuController = null;
+        depart = false;
     }
 
     #endregion

@@ -27,6 +27,13 @@ public sealed class MainMenuView : MonoBehaviour
     [Tooltip("标题上的闪烁装饰图像")]
     [SerializeField] private Image[] twinkles;
 
+    [SerializeField, Tooltip("标题存档入口和营地操作区")]
+    private CanvasGroup slotGroup, campGroup;
+    [SerializeField, Tooltip("存档、返回标题、开始冒险和手册按钮")]
+    private Button slotButton, backTitle, adventure, campGuide;
+    [SerializeField, Tooltip("标题主操作、档号、营地难度、金币与饰品位")]
+    private TMP_Text startCaption, slotCaption, campName, coins, gear;
+
     /// <summary>接收按钮事件的流程控制器</summary>
     private MainMenuController controller;
     /// <summary>窗口和标题的透明度组件</summary>
@@ -40,10 +47,14 @@ public sealed class MainMenuView : MonoBehaviour
     /// <summary>标题位移、缩放、菜单栏位移和待机计时</summary>
     private float entranceOffset, entranceScale, barDrop, idle;
     /// <summary>入场是否结束并允许输入</summary>
-    private bool ready;
+    private bool ready, inside;
+    private RectTransform dock;
+    private Vector2 dockHome;
+    /// <summary>标题与营地均使用同一输入锁</summary>
+    public bool Ready => ready;
 
     /// <summary>窗口允许营地接收点击或拖动的条件</summary>
-    public bool AcceptsSkyInput => ready && window.interactable && window.blocksRaycasts;
+    public bool AcceptsSkyInput => ready && window.interactable && window.blocksRaycasts && controller && !controller.HasModal;
 
     #endregion
 
@@ -65,6 +76,13 @@ public sealed class MainMenuView : MonoBehaviour
         safeArea = (RectTransform)content.parent;
         titleRest = titleImage.rectTransform.anchoredPosition;
         barRest = Bar.anchoredPosition;
+        dock = (RectTransform)campGroup.transform.Find("Actions");
+        dockHome = dock.anchoredPosition;
+        campGroup.gameObject.SetActive(false);
+        slotButton.onClick.AddListener(() => controller.OpenSlots());
+        adventure.onClick.AddListener(() => controller.OpenModes());
+        backTitle.onClick.AddListener(() => controller.BackToTitle());
+        campGuide.onClick.AddListener(() => controller.OnClickBtn_OpenGuidePanel());
     }
 
     /// <summary>底部菜单栏的矩形变换</summary>
@@ -101,7 +119,9 @@ public sealed class MainMenuView : MonoBehaviour
     private void AllowInput(bool value)
     {
         ready = value;
-        menuBarGroup.interactable = menuBarGroup.blocksRaycasts = value;
+        menuBarGroup.interactable = menuBarGroup.blocksRaycasts = value && !inside;
+        slotGroup.interactable = slotGroup.blocksRaycasts = value && !inside;
+        campGroup.interactable = campGroup.blocksRaycasts = value && inside;
     }
 
     #endregion
@@ -116,7 +136,8 @@ public sealed class MainMenuView : MonoBehaviour
         AllowInput(false);
         if (!SceneTransit.Busy)
             UIManager.Instance.GetComponent<UIRoot>().Transition.FadeFrom(new Color32(28, 23, 47, 255), .78f);
-        titleGroup.alpha = menuBarGroup.alpha = versionText.alpha = 0;
+        RefreshProfile();
+        titleGroup.alpha = menuBarGroup.alpha = versionText.alpha = slotGroup.alpha = 0;
         entranceOffset = 46;
         idle = 0;
         entranceScale = .91f;
@@ -134,6 +155,7 @@ public sealed class MainMenuView : MonoBehaviour
             sequence.Insert(.84f + i*.067f, group.DOFade(1, .31f).SetEase(Ease.OutCubic));
         }
         sequence.Insert(1.08f, versionText.DOFade(1, .32f));
+        sequence.Insert(.96f, slotGroup.DOFade(1, .32f));
         sequence.OnComplete(() => AllowInput(true));
         if (SceneTransit.Covering) sequence.Pause();
     }
@@ -159,6 +181,66 @@ public sealed class MainMenuView : MonoBehaviour
         }
     }
 
+    /// <summary>显示本档的状态，重新开启时从存档刷新</summary>
+    public void RefreshProfile()
+    {
+        var file = GameProgress.Current;
+        var body = file.Data;
+        startCaption.text = GameWords.Get(file.ReadOnly ? "slotSelect" : file.Created ? "enterCamp" : "start");
+        slotCaption.text = string.Format(GameWords.Get("slotName"), file.Slot);
+        campName.text = string.Format(GameWords.Get("campChosen"), file.Slot,
+            file.Created ? GameWords.Get(body.difficulty) : "");
+        coins.text = string.Format(GameWords.Get("campWallet"), body.coins);
+        gear.text = string.Format(GameWords.Get("campEquip"), body.equipped.FindAll(id => !string.IsNullOrEmpty(id)).Count,
+            body.equipped.Count);
+    }
+
+    /// <summary>等待目标存档的营地远景，关闭全部菜单输入</summary>
+    /// <param name="blocked">是否正在换档</param>
+    public void WaitForTheme(bool blocked)
+    {
+        speech.Hide();
+        AllowInput(!blocked);
+        if (!blocked) RefreshProfile();
+    }
+
+    /// <summary>让标题和近景营地沿同一时间线交替显示</summary>
+    /// <param name="camp">本次使用的营地实例</param>
+    /// <param name="enter">进入营地或拉回标题</param>
+    /// <param name="done">退场结束后的可选操作</param>
+    public void Travel(MenuCampEnvironment camp, bool enter, System.Action done = null)
+    {
+        sequence?.Kill();
+        speech.Hide();
+        inside = enter;
+        AllowInput(false);
+        RefreshProfile();
+        campGroup.gameObject.SetActive(true);
+        float title = enter ? 0 : 1;
+        campGroup.alpha = enter ? 0 : 1;
+        dock.anchoredPosition = dockHome - Vector2.up * (enter ? 38 : 0);
+        sequence = DOTween.Sequence().SetUpdate(true);
+        sequence.Insert(0, DOTween.To(() => camp.Approach, v => camp.Approach = v, 1 - title, .69f)
+            .SetEase(Ease.InOutCubic));
+        float when = enter ? 0 : .27f;
+        sequence.Insert(when, titleGroup.DOFade(title, .32f));
+        sequence.Insert(when, menuBarGroup.DOFade(title, .29f));
+        sequence.Insert(when, slotGroup.DOFade(title, .29f));
+        sequence.Insert(when, versionText.DOFade(title, .29f));
+        sequence.Insert(when, DOTween.To(() => entranceOffset, v => entranceOffset = v, enter ? 38 : 0,
+            .36f).SetEase(Ease.OutCubic));
+        sequence.Insert(when, DOTween.To(() => barDrop, v => barDrop = v, enter ? 32 : 0, .33f));
+        sequence.Insert(enter ? .29f : 0, campGroup.DOFade(1 - title, .31f));
+        sequence.Insert(enter ? .26f : 0, dock.DOAnchorPosY(dockHome.y - (enter ? 0 : 38), .38f)
+            .SetEase(Ease.OutCubic));
+        sequence.OnComplete(() =>
+        {
+            campGroup.gameObject.SetActive(enter);
+            AllowInput(true);
+            done?.Invoke();
+        });
+    }
+
     /// <summary>关闭输入并在指定时间内淡出菜单</summary>
     /// <param name="duration">淡出秒数</param>
     public void FadeOut(float duration)
@@ -170,6 +252,9 @@ public sealed class MainMenuView : MonoBehaviour
         sequence.Join(menuBarGroup.DOFade(0, duration));
         sequence.Join(DOTween.To(() => barDrop, v => barDrop = v, 24f, duration).SetEase(Ease.InQuad));
         sequence.Join(versionText.DOFade(0, duration));
+        sequence.Join(slotGroup.DOFade(0, duration));
+        sequence.Join(campGroup.DOFade(0, duration));
+        speech.Hide();
     }
 
     #endregion

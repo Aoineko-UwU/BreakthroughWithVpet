@@ -58,7 +58,7 @@ UIMessageService.ShowToast("Saved", 2f);
 
 ### 窗口过渡
 
-模式选择、指南、难度、关于、设置窗口的 Scrim 保持全屏。UIAnimation 的 motionRoot 绑定 SafeArea 下的 Content，遮罩先淡入，内容晚 0.08 秒滑入。关闭时只滑动内容，根节点原地淡出。暂停面板只做淡入淡出。新的全屏窗口需要检查遮罩是否为内容容器的同级节点。
+切换存档、模式选择、指南、难度、关于、设置窗口的 Scrim 保持全屏。UIAnimation 的 motionRoot 绑定 SafeArea 下的 Content，遮罩先淡入，内容晚 0.08 秒滑入。关闭时只滑动内容，根节点原地淡出。暂停面板只做淡入淡出。新的全屏窗口需要检查遮罩是否为内容容器的同级节点。
 
 ## 预制体和数据入口
 
@@ -72,13 +72,13 @@ UIMessageService.ShowToast("Saved", 2f);
 
 营地对白保存在 `Assets/Resources/UI/camp-lines.json`，详见[暮色营地](主菜单地图系统.md)。通用文案保存在 `Assets/Resources/UI/words.json`，按键名读取。固定标签挂 `UiCaption`，状态变化用 `GameWords.Get`。加载提示用连续的 tip0、tip1、tip2 等键。手册保存在 `Assets/Resources/UI/Guide/catalog.json`，移动端可用 mobileSummary 和 mobileBody 覆盖操作说明。
 
-界面布局和用词按 [UI 与文案](../规范/UI与文案.md) 复查。玩法指南隐藏无正文的行内文本，内容放得下时收起滚动条。模式卡只显示名称、状态和首次推荐，未开放项禁用。
+界面布局和用词按 [UI 与文案](../规范/UI与文案.md) 复查。玩法指南隐藏无正文的行内文本，内容放得下时收起滚动条。模式卡只显示名称和状态，未开放项禁用。
 
 修改后执行 **Tools → 暮色营地 → 同步文案到预制体**，更新静态标签、手册、普通难度示例和加载预览。游戏中加载提示随机抽取，难度数值从选中的 GameDifficultyConfig 获取。切换候选档位不会修改当前难度。验证与后续扩展见[任务看板](../任务看板.md)。
 
 ## 新手教学与编辑器存档
 
-- 当前主菜单调用 `UIManager.OpenUI("Modes")`。可进入教学，另外两张模式卡禁用。首次推荐读取当前账号进度，教学真正加载后写入 `entered`，抵达终点写 `completed`。当前单档支持旧 PlayerPrefs 迁移。
-- 下一版按[标题与营地流程](营地与存档.md#在标题和营地之间切换)调整。难度面板用于新档首次确认，展示[金币损失规则](营地与存档.md#死亡与金币)。营地复用主菜单场景，每档首次点「开始冒险」询问教学，重玩入口放在「冒险手册」。模式页保留经典和随机两项。
+- [标题与营地](营地与存档.md#在标题和营地之间切换)共用主菜单场景。标题左上角打开 `Saves`，三行分别选择存档，删除要二次确认。空位点「开始游戏」打开 `Difficulty`，显示[金币损失规则](营地与存档.md#死亡与金币)。成功建档才关闭选择并入营。
+- 营地「开始冒险」打开 `Modes`。当前档尚未答复时显示教学询问，跳过后只显示经典与随机。关闭询问不记选择。标题与营地的 `Guide` 都能进入教学，局内手册不提供出发操作。
 - [教学场景](../../Assets/Scenes/2_Tutorial.unity)沿用 GameHUD。教学蒙层和临时背包分别用 `TutorialOverlay.prefab` 和 `TutorialBag.prefab`。运行时剧本在 [tutorial.json](../../Assets/Resources/UI/tutorial.json)，模式卡文案在 [words.json](../../Assets/Resources/UI/words.json)。Fusion Pixel 已开启多图集，避免首张图集写满后新汉字显示为空白。
-- 退出 Play 后选 **Tools → 暮色营地 → 清理存档**。立即清除当前账号的教学、关卡进度、永久饰品、存档备份及本机重生标记。保留画面、窗口和声音设置。使用前核对实际存档目录与账号，尤其注意 Windows 编辑器和同名独立游戏可能共用目录。
+- 退出 Play 后选 **Tools → 暮色营地 → 清理存档**。仅清空当前存档位和对应副本。「清理当前账号全部三档」同时清除最近位置。两项均直接执行，无法撤销。保留画面、窗口和声音设置。使用前核对实际存档目录与账号，尤其注意 Windows 编辑器和同名独立游戏可能共用目录。

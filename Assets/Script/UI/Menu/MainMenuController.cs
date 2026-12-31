@@ -17,7 +17,21 @@ public sealed class MainMenuController : MonoBehaviour
     /// <summary>当前打开的主菜单视图</summary>
     private MainMenuView mainMenuView;
     /// <summary>是否已开始出发流程，用于阻止重复提交</summary>
-    private bool startingGame;
+    private bool startingGame, inCamp, switching;
+    private static readonly string[] Modals = { "Settings", "Guide", "About", "Modes", "Difficulty", "Saves" };
+    /// <summary>弹窗显示时背景不接收拖动或其他操作</summary>
+    public bool HasModal
+    {
+        get
+        {
+            foreach (var key in Modals)
+                if (UIManager.GetOpenUI(key)) return true;
+            return false;
+        }
+    }
+    /// <summary>允许切换菜单层级的稳定状态</summary>
+    private bool Available => mainMenuView && mainMenuView.Ready && !startingGame && !switching &&
+        !SceneTransit.Busy && !HasModal;
     /// <summary>起飞时的位置补间</summary>
     private Tween departureMotion;
 
@@ -61,9 +75,16 @@ public sealed class MainMenuController : MonoBehaviour
     private void Update()
     {
         // Esc 与 Android 返回键只退出弹窗，不能关闭主菜单本身。
-        if (startingGame || SceneTransit.Busy || !Input.GetKeyDown(KeyCode.Escape)) return;
-        foreach (var key in new[] { "Settings", "Guide", "About", "Modes" })
-            if (UIManager.GetOpenUI(key)) { UIManager.CloseUI(key); break; }
+        if (startingGame || switching || SceneTransit.Busy || !Input.GetKeyDown(KeyCode.Escape)) return;
+        foreach (var key in Modals)
+        {
+            var window = UIManager.GetOpenUI(key);
+            if (!window) continue;
+            if (window.State == UIWindowState.Open && !(window is MenuSaveWindow saves && saves.CancelDelete()))
+                UIManager.CloseUI(key);
+            return;
+        }
+        BackToTitle();
     }
 
     /// <summary>停止尚未结束的出发补间</summary>
@@ -76,13 +97,99 @@ public sealed class MainMenuController : MonoBehaviour
 
     #region 开始游戏与模式
 
-    /// <summary>通过注册表打开模式窗口，传递本场景的游戏启动回调</summary>
+    /// <summary>空档先确认难度，已有存档直接进入近景</summary>
     public void OnClickBtn_Start()
     {
-        if (startingGame)
-            return;
+        if (!Available || inCamp) return;
+        if (GameProgress.Current.ReadOnly) { OpenSlots(); return; }
         AudioManager.Instance.PlaySound("button_click");
-        UIManager.OpenUI("Modes", (System.Action)BeginTutorial);
+        if (GameProgress.Current.Created) EnterCamp(false);
+        else AskDifficulty(false);
+    }
+
+    /// <summary>选中空位后首次出发。关闭面板不会建档</summary>
+    /// <param name="tutorial">由手册直接进入教学</param>
+    private void AskDifficulty(bool tutorial)
+    {
+        UIManager.OpenUI("Difficulty", new MenuDifficultyWindow.Request
+        {
+            file = GameProgress.Current,
+            enter = () => { if (this) EnterCamp(tutorial); }
+        });
+    }
+
+    /// <summary>沿用当前环境和昼夜时间，过渡到营地</summary>
+    /// <param name="tutorial">推进完毕后直接开始手册选择的教学</param>
+    private void EnterCamp(bool tutorial)
+    {
+        inCamp = true;
+        mainMenuView.Travel(camp, true, tutorial ? (System.Action)BeginTutorial : null);
+    }
+
+    /// <summary>从营地返回标题，允许重新选择存档</summary>
+    public void BackToTitle()
+    {
+        if (!Available || !inCamp) return;
+        inCamp = false;
+        mainMenuView.Travel(camp, false);
+    }
+
+    /// <summary>打开当前账号的三位置选择器</summary>
+    public void OpenSlots()
+    {
+        if (Available && !inCamp) UIManager.OpenUI("Saves", this);
+    }
+
+    /// <summary>切换存档前预热远景，避免失败时切到半加载的档位</summary>
+    /// <param name="target">玩家刚刚确认的目标快照</param>
+    public void SwitchTo(ProgressFile target)
+    {
+        if (!switching && !inCamp && !startingGame) StartCoroutine(ChangeProfile(target));
+    }
+
+    /// <summary>仅在主题改变时更换营地实例</summary>
+    /// <param name="file">已选位置</param>
+    /// <returns>等待新主题加载并释放旧主题的过程</returns>
+    private IEnumerator ChangeProfile(ProgressFile file)
+    {
+        switching = true;
+        mainMenuView.WaitForTheme(true);
+        var assets = AddressableManager.GetOrCreate();
+        var plan = SceneContent.ForMenu(file.Level);
+        bool replace = assets.Active?.Theme != plan.Theme;
+        if (replace) yield return assets.PrepareScene(plan);
+        if ((replace && assets.Prepared != plan) || !GameProgress.SelectSlot(file))
+            UIMessageService.ShowToast(GameWords.Get("switchError"));
+        else if (replace)
+        {
+            assets.Activate(plan);
+            var previous = camp;
+            camp = Instantiate(campPrefab);
+            camp.Initialize(Camera.main, mainMenuView);
+            previous.gameObject.SetActive(false);
+            Destroy(previous.gameObject);
+            yield return null;
+            assets.ReleaseUnused();
+        }
+        mainMenuView.WaitForTheme(false);
+        switching = false;
+    }
+
+    /// <summary>首次询问与模式页使用同一面板</summary>
+    public void OpenModes()
+    {
+        if (!Available || !inCamp) return;
+        AudioManager.Instance.PlaySound("button_click");
+        UIManager.OpenUI("Modes", this);
+    }
+
+    /// <summary>从手册或首次询问出发，空档仍然需要玩家明确选择难度</summary>
+    public void ReplayTutorial()
+    {
+        if (!this || startingGame || switching) return;
+        if (GameProgress.Current.ReadOnly) { UIManager.OpenUI("Saves", this); return; }
+        if (!GameProgress.Current.Created) AskDifficulty(true);
+        else BeginTutorial();
     }
 
     /// <summary>模式窗口关闭后开始教学转场</summary>
@@ -91,6 +198,7 @@ public sealed class MainMenuController : MonoBehaviour
         if (this == null || startingGame)
             return;
         startingGame = true;
+        GameProgress.BeginAdventure();
         SceneTransit.Prewarm();
         camp.Depart();
         StartCoroutine(StartAnimation());
@@ -149,7 +257,7 @@ public sealed class MainMenuController : MonoBehaviour
     public void OnClickBtn_OpenGuidePanel()
     {
         AudioManager.Instance.PlaySound("button_click");
-        UIManager.OpenUI("Guide");
+        if (Available) UIManager.OpenUI("Guide", this);
     }
 
     /// <summary>退出应用程序</summary>

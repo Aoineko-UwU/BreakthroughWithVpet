@@ -16,22 +16,23 @@ public static class CampAssetTools
     [MenuItem("Tools/暮色营地/清理存档", false, 200)]
     private static void ClearProgress()
     {
-        var file = GameProgress.Current;
-        file.Clear();
-        if (file.Account == "local")
-        {
-            PlayerPrefs.DeleteKey(TutorialProgress.Visit);
-            PlayerPrefs.DeleteKey(TutorialProgress.Finish);
-        }
-        foreach (string key in new[] { "isRestart", "respawnX", "respawnY", "respawnOrder" })
-            PlayerPrefs.DeleteKey(GameProgress.DeviceKey(key));
-        PlayerPrefs.Save();
-        Debug.Log("已清理当前账号的关卡、教学、永久饰品和重生点，保留游戏设置");
+        GameProgress.SelectAccount(GameProgress.Current.Account);
+        GameProgress.Current.Clear();
+        Debug.Log("已清理当前存档位，其他存档与设置保留");
+    }
+
+    /// <summary>清空当前账号三个存档位，保留画面和声音设置</summary>
+    [MenuItem("Tools/暮色营地/清理当前账号全部三档", false, 202)]
+    private static void ClearAllSlots()
+    {
+        GameProgress.ClearAllSlots();
+        Debug.Log("已清理当前账号的三个存档位，设置保留");
     }
 
     /// <summary>避免运行中停留的状态重新写回存档</summary>
     /// <returns>编辑器处于编辑模式时允许清理</returns>
     [MenuItem("Tools/暮色营地/清理存档", true)]
+    [MenuItem("Tools/暮色营地/清理当前账号全部三档", true)]
     private static bool CanClearProgress() => !EditorApplication.isPlayingOrWillChangePlaymode;
 
     /// <summary>图集中每帧的边长，单位为像素</summary>

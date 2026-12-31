@@ -286,28 +286,11 @@ public class GameManager : Singleton<GameManager>
     /// <summary>当前重生点优先级。</summary>
     private int currentRespawnOrder = -1;
 
-    /// <summary>
-    /// 读取一次性重启标记、重生坐标与优先级，应用后删除对应 PlayerPrefs 键。
-    /// </summary>
+    /// <summary>从同一存档、同一关的本次冒险中接收一次重生位置</summary>
     private void InitRespawn()
     {
-        //读取PlayerPrefs中的复活标志
-        isRestart = PlayerPrefs.GetInt(GameProgress.DeviceKey("isRestart"), 0) == 1;
-        //若读取成功
-        if (isRestart)
-        {
-            // 读取并应用重生点
-            float x = PlayerPrefs.GetFloat(GameProgress.DeviceKey("respawnX"), 0f);
-            float y = PlayerPrefs.GetFloat(GameProgress.DeviceKey("respawnY"), 0f);
-            respawnPosition.position = new Vector2(x, y);
-            // 读取优先级
-            currentRespawnOrder = PlayerPrefs.GetInt(GameProgress.DeviceKey("respawnOrder"), -1);
-            // 用完清除
-            PlayerPrefs.DeleteKey(GameProgress.DeviceKey("isRestart"));
-            PlayerPrefs.DeleteKey(GameProgress.DeviceKey("respawnX"));
-            PlayerPrefs.DeleteKey(GameProgress.DeviceKey("respawnY"));
-            PlayerPrefs.DeleteKey(GameProgress.DeviceKey("respawnOrder"));
-        }
+        isRestart = GameProgress.TakeRespawn(out var point, out currentRespawnOrder);
+        if (isRestart) respawnPosition.position = point;
     }
 
     /// <summary>
@@ -507,12 +490,7 @@ public class GameManager : Singleton<GameManager>
             OnClickBtn_Restart();
             return;
         }
-        //将重启数据写入并保存
-        PlayerPrefs.SetInt(GameProgress.DeviceKey("isRestart"), 1);                             //标记为isRestart = true;
-        PlayerPrefs.SetFloat(GameProgress.DeviceKey("respawnX"), respawnPosition.position.x);   //保存重生坐标X
-        PlayerPrefs.SetFloat(GameProgress.DeviceKey("respawnY"), respawnPosition.position.y);   //保存重生坐标Y
-        PlayerPrefs.SetInt(GameProgress.DeviceKey("respawnOrder"), currentRespawnOrder);        //保存当前重生点优先级
-
+        GameProgress.RememberRespawn(respawnPosition.position, currentRespawnOrder);
         DOTween.KillAll();
         //重新加载当前场景
         SceneTransit.Go(SceneManager.GetActiveScene().name);
@@ -523,6 +501,7 @@ public class GameManager : Singleton<GameManager>
     /// </summary>
     public void OnClickBtn_Restart()
     {
+        GameProgress.BeginAdventure();
         DOTween.KillAll();
         //重新加载当前场景
         AudioManager.Instance.StopSound("WinMusic");

@@ -83,6 +83,7 @@ public sealed class SceneTransit : MonoBehaviour
     /// <returns>控制加载动画、预热和场景激活的迭代器</returns>
     private IEnumerator Cross(SceneContent plan)
     {
+        var origin = GameProgress.Current;
         bool menu = plan.IsMenu;
         var group = GetComponent<CanvasGroup>();
         content.alpha = group.alpha = 0;
@@ -131,10 +132,12 @@ public sealed class SceneTransit : MonoBehaviour
         yield return op;
         yield return null;
         manager.ReleaseUnused();
-        if (!plan.IsMenu && !plan.IsTutorial && GameProgress.Current.Data.level != plan.Level)
+        if (!plan.IsMenu && !plan.IsTutorial && origin == GameProgress.Current &&
+            origin.Created && origin.Level != plan.Level)
         {
-            GameProgress.Current.Data.level = plan.Level;
-            GameProgress.Current.Save();
+            var body = origin.Data;
+            body.level = plan.Level;
+            if (!origin.TrySave(origin.RevisionId, body)) Debug.LogWarning("关卡进度未保存");
         }
         // 激活场景可能引起长帧，按可见帧限步，避免一帧跳完整个淡出。
         Canvas.ForceUpdateCanvases();

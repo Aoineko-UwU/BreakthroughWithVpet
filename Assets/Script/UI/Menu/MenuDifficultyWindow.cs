@@ -20,8 +20,21 @@ public sealed class MenuDifficultyWindow : UIWindow
     [Tooltip("确认当前难度并进入游戏的按钮。")]
     [SerializeField] private Button confirmButton;
 
-    /// <summary>本次打开窗口时传入的开始游戏回调。</summary>
-    private Action<GameDifficultyLevel> onConfirmed;
+    /// <summary>
+    /// 建档请求
+    /// - 保留原位置并在写盘成功后进入营地
+    /// </summary>
+    public sealed class Request
+    {
+        /// <summary>打开时选中的存档位</summary>
+        public ProgressFile file;
+        /// <summary>窗口收起后的入营操作</summary>
+        public Action enter;
+    }
+
+    private Request request;
+    [SerializeField, Tooltip("随选中难度显示本次未结算金币的损失规则")]
+    private TMP_Text loss;
 
     /// <summary>当前选中的难度。</summary>
     private GameDifficultyLevel selectedDifficulty;
@@ -37,19 +50,19 @@ public sealed class MenuDifficultyWindow : UIWindow
     /// <param name="data">由主菜单传入的难度确认回调。</param>
     protected override void OnOpening(object data)
     {
-        onConfirmed = data as Action<GameDifficultyLevel>;
+        request = data as Request;
         confirmed = false;
-        confirmButton.interactable = onConfirmed != null;
-        SetSelection(GameDifficultySystem.Instance.CurrentDifficulty);
+        confirmButton.interactable = request?.file != null;
+        SetSelection(GameDifficultyLevel.Normal);
     }
 
     /// <summary>等待窗口退场结束后通知流程控制器，并释放场景回调。</summary>
     protected override void OnClosed()
     {
-        Action<GameDifficultyLevel> callback = confirmed ? onConfirmed : null;
-        onConfirmed = null;
+        Action callback = confirmed && request.file == GameProgress.Current ? request.enter : null;
+        request = null;
         confirmed = false;
-        callback?.Invoke(selectedDifficulty);
+        callback?.Invoke();
     }
 
     #endregion
@@ -68,8 +81,13 @@ public sealed class MenuDifficultyWindow : UIWindow
     /// <summary>确认当前难度并开始关闭窗口。</summary>
     public void Confirm()
     {
-        if (State != UIWindowState.Open || confirmed || onConfirmed == null)
+        if (State != UIWindowState.Open || confirmed || request == null)
             return;
+        if (request.file != GameProgress.Current || !request.file.Create(selectedDifficulty))
+        {
+            UIMessageService.ShowToast(GameWords.Get("saveError"));
+            return;
+        }
 
         confirmed = true;
         confirmButton.interactable = false;
@@ -93,6 +111,8 @@ public sealed class MenuDifficultyWindow : UIWindow
         }
 
         description.text = GetDescription(difficulty);
+        loss.text = GameWords.Get(difficulty == GameDifficultyLevel.Easy ? "campEasy" :
+            difficulty == GameDifficultyLevel.Hard ? "campHard" : "campNormal");
     }
 
     /// <summary>读取待选难度的数值，预览时不改动当前档位</summary>

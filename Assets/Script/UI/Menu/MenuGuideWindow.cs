@@ -24,6 +24,9 @@ public sealed class MenuGuideWindow : UIWindow
 
     /// <summary>当前显示的页面索引。</summary>
     private int pageIndex;
+    [SerializeField, Tooltip("仅在标题及营地的冒险手册显示教学入口")]
+    private Button replay;
+    private MainMenuController menu;
     /// <summary>当前窗口加载的指南目录</summary>
     private GuideCatalogData catalog;
     /// <summary>当前页标题标签</summary>
@@ -33,6 +36,7 @@ public sealed class MenuGuideWindow : UIWindow
     protected override void Awake()
     {
         base.Awake();
+        replay.onClick.AddListener(Replay);
         catalog = GuideContentBuilder.LoadCatalog();
         pageTitle = transform.Find("SafeArea/Content/Text-Title").GetComponent<TMP_Text>();
         if (pages == null || catalog.pages == null)
@@ -48,11 +52,21 @@ public sealed class MenuGuideWindow : UIWindow
     #region 页面切换
 
     /// <summary>每次打开教程都从第一页开始。</summary>
-    /// <param name="data">当前窗口不使用额外打开参数。</param>
+    /// <param name="data">菜单传入控制器，局内保留原有关闭回调。</param>
     protected override void OnOpening(object data)
     {
+        menu = data as MainMenuController;
+        replay.gameObject.SetActive(menu != null);
         closed = data as System.Action;
         ShowPage(0);
+    }
+
+    /// <summary>先收起手册，避免教程与关闭动画重叠</summary>
+    private void Replay()
+    {
+        if (!menu || State != UIWindowState.Open) return;
+        closed = menu.ReplayTutorial;
+        CloseSelf();
     }
 
     /// <summary>显示上一页，保留窗口在原有栈位置。</summary>
@@ -110,6 +124,7 @@ public sealed class MenuGuideWindow : UIWindow
     {
         var callback = closed;
         closed = null;
+        menu = null;
         callback?.Invoke();
     }
 }

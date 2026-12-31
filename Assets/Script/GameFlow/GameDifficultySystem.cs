@@ -33,8 +33,8 @@ public class GameDifficultySystem : Singleton<GameDifficultySystem>
     [Tooltip("困难难度的战斗、道具和环境数值配置。")]
     [SerializeField] private GameDifficultyConfig hardConfig;
 
-    /// <summary>当前游戏难度，仅允许通过设置方法修改，默认使用普通难度。</summary>
-    public GameDifficultyLevel CurrentDifficulty { get; private set; } = GameDifficultyLevel.Normal; //(外部只可读)
+    /// <summary>空位预览普通难度，正式难度来自已提交的当前档。</summary>
+    public GameDifficultyLevel CurrentDifficulty => GameProgress.Current.Difficulty;
 
     /// <summary>当前难度对应的数值配置；场景未绑定配置时抛出明确错误。</summary>
     public GameDifficultyConfig CurrentConfig => ConfigFor(
@@ -59,15 +59,6 @@ public class GameDifficultySystem : Singleton<GameDifficultySystem>
 
     /// <summary>是否在切换场景时保留当前单例对象。</summary>
     protected override bool PersistAcrossScenes => true;
-
-    /// <summary>
-    /// 记录当前难度，供后续初始化读取；不会主动重新计算已生成对象的属性。
-    /// </summary>
-    /// <param name="level">要采用的游戏难度等级。</param>
-    public void SetDifficulty(GameDifficultyLevel level)
-    {
-        CurrentDifficulty = level;
-    }
 
     #endregion
 }

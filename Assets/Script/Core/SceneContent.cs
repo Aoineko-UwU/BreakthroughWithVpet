@@ -60,16 +60,21 @@ public sealed class SceneContent
         return theme is "Desert" or "Mountain" or "Winter" ? theme : "Forest";
     }
 
+    /// <summary>从目标位置预热营地，资源就绪前不改变当前存档</summary>
+    /// <param name="level">该位置最近到过的关卡</param>
+    /// <returns>对应主题的菜单清单</returns>
+    public static SceneContent ForMenu(string level)
+    {
+        string theme = ThemeOf(level);
+        return new SceneContent(Menu, theme, "", "Camp/" + theme + "/Vista", null, "MenuMusic");
+    }
+
     /// <summary>为菜单或教学准备实际资源，正式关卡重试时沿用上次清单</summary>
     /// <param name="target">目标场景名</param>
     /// <returns>本次切换需要的资源</returns>
     public static SceneContent ForScene(string target)
     {
-        if (target == Menu)
-        {
-            string theme = ThemeOf(GameProgress.Current.Data.level);
-            return new SceneContent(Menu, theme, "", "Camp/" + theme + "/Vista", null, "MenuMusic");
-        }
+        if (target == Menu) return ForMenu(GameProgress.Current.Level);
         if (target == TutorialProgress.SceneName)
             return new SceneContent(target, "Forest", "Tutorial", ForestShore, "Level/Tutorial/Grove", "GameMusic");
         var active = AddressableManager.Instance?.Active;

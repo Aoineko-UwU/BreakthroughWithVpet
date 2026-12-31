@@ -1,6 +1,130 @@
 {
   "entries": [
     {
+      "key": "enterCamp",
+      "value": "进入营地"
+    },
+    {
+      "key": "slotName",
+      "value": "存档 {0}"
+    },
+    {
+      "key": "slotSelect",
+      "value": "切换存档"
+    },
+    {
+      "key": "blankSlot",
+      "value": "新存档"
+    },
+    {
+      "key": "activeSlot",
+      "value": "当前"
+    },
+    {
+      "key": "slotSwitch",
+      "value": "切换"
+    },
+    {
+      "key": "slotRemove",
+      "value": "删除"
+    },
+    {
+      "key": "slotConfirm",
+      "value": "删除存档 {0}？"
+    },
+    {
+      "key": "slotWarning",
+      "value": "本档进度、饰品和金币将永久删除"
+    },
+    {
+      "key": "slotError",
+      "value": "无法读取"
+    },
+    {
+      "key": "saveError",
+      "value": "保存失败，请检查可用空间"
+    },
+    {
+      "key": "switchError",
+      "value": "切换失败，请重新选择"
+    },
+    {
+      "key": "campOnly",
+      "value": "营地"
+    },
+    {
+      "key": "backTitle",
+      "value": "返回标题"
+    },
+    {
+      "key": "goAdventure",
+      "value": "开始冒险"
+    },
+    {
+      "key": "campGear",
+      "value": "更换饰品"
+    },
+    {
+      "key": "campShop",
+      "value": "进入商店"
+    },
+    {
+      "key": "campWallet",
+      "value": "金币  {0}"
+    },
+    {
+      "key": "campEquip",
+      "value": "饰品  {0} / {1}"
+    },
+    {
+      "key": "campLock",
+      "value": "建档后无法更改难度"
+    },
+    {
+      "key": "startCamp",
+      "value": "确认建档"
+    },
+    {
+      "key": "campEasy",
+      "value": "阵亡不会损失金币"
+    },
+    {
+      "key": "campNormal",
+      "value": "阵亡损失本次未结算金币的一半"
+    },
+    {
+      "key": "campHard",
+      "value": "阵亡损失本次未结算的全部金币"
+    },
+    {
+      "key": "askTutorial",
+      "value": "要先试试新手教程吗？"
+    },
+    {
+      "key": "goTutorial",
+      "value": "进入教学"
+    },
+    {
+      "key": "noTutorial",
+      "value": "跳过"
+    },
+    {
+      "key": "campCancel",
+      "value": "取消"
+    },
+    {
+      "key": "campDelete",
+      "value": "确认删除"
+    },
+    {
+      "key": "campLevel",
+      "value": "关卡 {0}"
+    },
+    {
+      "key": "campChosen",
+      "value": "存档 {0}    {1}"
+    },
+    {
       "key": "start",
       "value": "开始游戏"
     },
@@ -267,14 +391,6 @@
     {
       "key": "random",
       "value": "随机模式"
-    },
-    {
-      "key": "firstRun",
-      "value": "推荐"
-    },
-    {
-      "key": "playing",
-      "value": "开始"
     },
     {
       "key": "building",

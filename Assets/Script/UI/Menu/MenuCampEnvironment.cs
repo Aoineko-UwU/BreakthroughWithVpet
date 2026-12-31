@@ -28,6 +28,9 @@ public sealed class MenuCampEnvironment : DayNightEnvironment
     private float startAngle, arcRadius;
     /// <summary>共用构图的入场计时，桌宠、帐篷和地面保持同一变换</summary>
     private float arrival;
+    /// <summary>营地镜头推进比例，零为标题，一为近景</summary>
+    public float Approach { get; set; }
+    private Vector3 restingOrigin;
     /// <summary>接收环境色的桌宠渲染器</summary>
     private SpriteRenderer petRenderer;
     /// <summary>复用的桌宠材质属性块</summary>
@@ -67,6 +70,7 @@ public sealed class MenuCampEnvironment : DayNightEnvironment
         if (manager.TryGetCached<Sprite>(plan.Trees, out var trees)) pines.sprite = trees;
         reflection.enabled = plan.Theme != "Desert";
         viewCamera = camera;
+        restingOrigin = transform.localPosition;
         menu = view;
         if (manager.TryGetCached<Sprite>(plan.DayBackground, out var vistaDay)) BindDayLayer(headlands, vistaDay);
         if (manager.TryGetCached<Sprite>(plan.DayLake, out var waterDay)) BindDayLayer(lake, waterDay);
@@ -91,7 +95,10 @@ public sealed class MenuCampEnvironment : DayNightEnvironment
     {
         float aspect = viewCamera.aspect;
         float remaining = 1 - Mathf.Clamp01(arrival / 1.48f);
-        float size = viewCamera.orthographicSize * 2 / Height * (1 + .055f * remaining * remaining * remaining);
+        float unit = viewCamera.orthographicSize * 2 / Height;
+        float size = unit * (1 + .055f * remaining * remaining * remaining + .205f * Approach);
+        // 单独移动整座营地，篝火、睡袋和影子始终落在同一条地面上。
+        transform.localPosition = restingOrigin + new Vector3(-27, 21, 0) * (unit * Approach);
         if (Mathf.Approximately(lastAspect, aspect) && Mathf.Approximately(transform.localScale.y, size))
             return;
         float stretch = aspect * Height / Width;
@@ -157,6 +164,8 @@ public sealed class MenuCampEnvironment : DayNightEnvironment
     private void Press(Vector2 point, int finger)
     {
         if (!GameViewport.Contains(point)) return;
+        var events = UnityEngine.EventSystems.EventSystem.current;
+        if (events && events.IsPointerOverGameObject(finger)) return;
         BeginDrag(point);
         if (dragging) dragFinger = finger;
         else if (HitsSleepingPet(point)) menu.ShowPetLine(viewCamera.WorldToScreenPoint(sleeper.position));

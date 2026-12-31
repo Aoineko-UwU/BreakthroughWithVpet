@@ -8,12 +8,10 @@ public static class TutorialProgress
 
     /// <summary>独立教学场景名</summary>
     public const string SceneName = "2_Tutorial";
-    /// <summary>真正进入教学后才取消推荐</summary>
+    /// <summary>教学加载完成后记录进入，也用于识别旧教学键</summary>
     public const string Visit = "Tutorial.Entered";
     /// <summary>到达终点旗的记录</summary>
     public const string Finish = "Tutorial.Completed";
-    /// <summary>玩家是否进过教学</summary>
-    public static bool Entered => GameProgress.Current.Data.entered;
 
     /// <summary>首次到达里程碑时落盘</summary>
     /// <param name="key">进入或完成标记</param>
@@ -21,10 +19,9 @@ public static class TutorialProgress
     {
         var save = GameProgress.Current;
         if (key != Visit && key != Finish) return;
-        if (key == Visit ? save.Data.entered : save.Data.completed) return;
-        save.Data.entered = true;
-        if (key == Finish) save.Data.completed = true;
-        save.Save();
+        // 直接在编辑器试跑教学不应替玩家建档。
+        if (save.Created && !save.MarkTutorial(true, key == Finish))
+            UnityEngine.Debug.LogWarning("教学进度未保存");
     }
 
     #endregion

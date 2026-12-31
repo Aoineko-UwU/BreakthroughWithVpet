@@ -44,7 +44,8 @@ public class InventoryManager : Singleton<InventoryManager>
     /// </summary>
     private void Start()
     {
-        if (!GetComponent<TutorialDirector>() && GameProgress.Current.Data.smallBag) EquipBag();
+        if (!GetComponent<TutorialDirector>() && GameProgress.Current.Created &&
+            GameProgress.Current.Data.equipped.Contains(PlayerProgress.Bag)) EquipBag();
         InitValueBasedDifficulty();
         RefreshUI();
     }
