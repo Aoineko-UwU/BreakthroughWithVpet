@@ -24,6 +24,8 @@ SceneTransit.Go(route);
 
 ## 存档、旧记录和背包
 
+本节记录当前单档实现及验证结果。[下一版存档设计](营地与存档.md#已确定的存档规则)改用三个独立存档位。切换格式时直接淘汰旧开发档，下面的单档迁移流程仅供维护旧版本时查阅。
+
 [GameProgress](../../Assets/Script/Core/GameProgress.cs) 默认使用 `Application.persistentDataPath/Saves/local/progress.json`。接入平台后在进入菜单前调用 `GameProgress.SelectAccount`，传入十进制平台 ID。平台不可用时保留 local。账号切换应先退出本局。账号选择目前是接口，未接入 Steam 登录。
 
 - 第 2 版记录账号、修订号、正文和 SHA-256 完整性摘要。校验用于识别意外损坏。正文只含教学进入与完成、正式关卡编号、永久小背包。画质、窗口、帧率和一次性重生记录仍在本机。

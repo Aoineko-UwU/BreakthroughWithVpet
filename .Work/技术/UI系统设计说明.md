@@ -78,6 +78,7 @@ UIMessageService.ShowToast("Saved", 2f);
 
 ## 新手教学与编辑器存档
 
-- 主菜单调用 `UIManager.OpenUI("Modes")`。可进入教学，另外两张模式卡禁用。首次推荐读取当前账号进度，教学真正加载后写入 `entered`，抵达终点写 `completed`。旧 PlayerPrefs 迁移到本机账号。难度面板留给后续正式模式。
+- 当前主菜单调用 `UIManager.OpenUI("Modes")`。可进入教学，另外两张模式卡禁用。首次推荐读取当前账号进度，教学真正加载后写入 `entered`，抵达终点写 `completed`。当前单档支持旧 PlayerPrefs 迁移。
+- 下一版按[标题与营地流程](营地与存档.md#在标题和营地之间切换)调整。难度面板用于新档首次确认，教学按档记录。营地沿用主菜单场景。
 - [教学场景](../../Assets/Scenes/2_Tutorial.unity)沿用 GameHUD。教学蒙层和临时背包分别用 `TutorialOverlay.prefab` 和 `TutorialBag.prefab`。运行时剧本在 [tutorial.json](../../Assets/Resources/UI/tutorial.json)，模式卡文案在 [words.json](../../Assets/Resources/UI/words.json)。Fusion Pixel 已开启多图集，避免首张图集写满后新汉字显示为空白。
 - 退出 Play 后选 **Tools → 暮色营地 → 清理存档**。立即清除当前账号的教学、关卡进度、永久饰品、存档备份及本机重生标记。保留画面、窗口和声音设置。使用前核对实际存档目录与账号，尤其注意 Windows 编辑器和同名独立游戏可能共用目录。
