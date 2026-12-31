@@ -175,7 +175,8 @@ function pixel(rows,colors,x,y,k){
  }
 }
 function cat(x,y,k,expression='normal'){
- draw('cat-'+expression,x,y,16*k);
+ const side=40*Math.max(1,Math.round(16*k/40));
+ draw('cat-'+expression,x+(16*k-side)/2,y+(16*k-side)/2,side);
 }
 function backpack(x,y,k){
  pixel(['.....#######.....','....#ggggggg#....','....#t#####t#....','..#############..',
