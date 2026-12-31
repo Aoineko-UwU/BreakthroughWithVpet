@@ -136,10 +136,31 @@ public static class CampAssetTools
         foreach (string guid in AssetDatabase.FindAssets("t:Prefab", new[] { "Assets/Prefabs/UI/System", "Assets/Resources/UI" }))
         {
             var path = AssetDatabase.GUIDToAssetPath(guid);
+            // 跳过无文案的资源，避免编辑器重写无关的序列化字段。
+            var source = AssetDatabase.LoadAssetAtPath<GameObject>(path);
+            if (!source.GetComponentInChildren<UiCaption>(true) && !source.GetComponent<GuideRow>() &&
+                !source.GetComponent<MenuGuideWindow>() && !source.GetComponent<MenuDifficultyWindow>() &&
+                !source.GetComponent<SceneTransit>()) continue;
             using var scope = new PrefabUtility.EditPrefabContentsScope(path);
             var root = scope.prefabContentsRoot;
             foreach (var caption in root.GetComponentsInChildren<UiCaption>(true))
                 caption.Refresh();
+            if (root.GetComponent<SceneTransit>())
+            {
+                root.transform.Find("SafeArea/Content/Heading").GetComponent<TMPro.TMP_Text>().text = GameWords.Get("loading");
+                root.transform.Find("SafeArea/Content/TravelTip/Tip").GetComponent<TMPro.TMP_Text>().text = GameWords.Get("tip0");
+            }
+            if (root.GetComponent<GuideRow>() is GuideRow row)
+            {
+                var entries = GuideContentBuilder.LoadCatalog().pages.FirstOrDefault()?.entries;
+                if (entries != null && entries.Length > 0) row.Bind(entries[0]);
+            }
+            if (root.GetComponent<MenuDifficultyWindow>())
+            {
+                var normal = AssetDatabase.LoadAssetAtPath<GameDifficultyConfig>("Assets/Script/GameFlow/DifficultyConfigs/Normal.asset");
+                if (normal) root.transform.Find("SafeArea/Content/Description").GetComponent<TMPro.TMP_Text>().text =
+                    MenuDifficultyWindow.FormatStats(normal);
+            }
             if (root.GetComponent<MenuGuideWindow>())
             {
                 var pages = GuideContentBuilder.LoadCatalog().pages;

@@ -2212,7 +2212,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u6454\u4E86\u4E00\u8DE4\uFF0C\u518D\u6765\u4E00\u6B21\u5427"
+  m_text: "\u841D\u8389\u4E1D\u6454\u5012\u4E86"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 7168a092ddada584d894b9cfa3339da6, type: 2}
   m_sharedMaterial: {fileID: 1972303339661732124, guid: 7168a092ddada584d894b9cfa3339da6, type: 2}

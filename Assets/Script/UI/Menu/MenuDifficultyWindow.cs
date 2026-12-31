@@ -95,19 +95,19 @@ public sealed class MenuDifficultyWindow : UIWindow
         description.text = GetDescription(difficulty);
     }
 
-    /// <summary>提供实际显示的难度说明，供窗口与编辑器字库预热共同使用。</summary>
-    /// <param name="difficulty">需要说明的难度。</param>
-    /// <returns>该难度的多行说明文本。</returns>
-    public static string GetDescription(GameDifficultyLevel difficulty)
-    {
-        return difficulty switch
-        {
-            GameDifficultyLevel.Easy => GameWords.Get("easyDesc"),
-            GameDifficultyLevel.Normal => GameWords.Get("normalDesc"),
-            GameDifficultyLevel.Hard => GameWords.Get("hardDesc"),
-            _ => throw new ArgumentOutOfRangeException(nameof(difficulty), difficulty, "未知的游戏难度。")
-        };
-    }
+    /// <summary>读取待选难度的数值，预览时不改动当前档位</summary>
+    /// <param name="difficulty">玩家准备选用的难度</param>
+    /// <returns>生命、攻击、补给和倍率对照</returns>
+    public static string GetDescription(GameDifficultyLevel difficulty) =>
+        FormatStats(GameDifficultySystem.Instance.ConfigFor(difficulty));
+
+    /// <summary>编辑器和游戏使用同一份格式及数据</summary>
+    /// <param name="config">选中档位的配置</param>
+    /// <returns>按游戏词典排列的数值</returns>
+    public static string FormatStats(GameDifficultyConfig config) =>
+        string.Format(System.Globalization.CultureInfo.InvariantCulture, GameWords.Get("difficultyStats"),
+            config.vpetMaxHealth, config.vpetAttackDamage, config.itemAddCooldown,
+            config.vpetRecoverMultiplier, config.enemyHealthMultiplier);
 
     #endregion
 }

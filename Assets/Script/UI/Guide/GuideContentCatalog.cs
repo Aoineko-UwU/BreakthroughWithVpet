@@ -1,5 +1,4 @@
 using System;
-using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -18,15 +17,13 @@ public sealed class GuideCatalogData
 
 /// <summary>
 /// 指南页面
-/// - 描述单页标题、导语和列表内容
+/// - 描述单页标题和列表内容
 /// </summary>
 [Serializable]
 public sealed class GuidePageData
 {
     /// <summary>页面标题</summary>
     public string title;
-    /// <summary>列表上方的简短引导</summary>
-    public string intro;
     /// <summary>当前页的条目</summary>
     public GuideEntryData[] entries;
 }
@@ -83,8 +80,6 @@ public static class GuideContentBuilder
     public static void BuildMenuPage(ScrollRect scroll, GuidePageData page)
     {
         var content = scroll.content;
-        var intro = content.Find("Intro").GetComponent<TMP_Text>();
-        intro.text = page.intro;
         int count = page.entries.Length;
         var rows = content.GetComponentsInChildren<GuideRow>(true);
         for (int i = 0; i < Mathf.Max(rows.Length, count); ++i)

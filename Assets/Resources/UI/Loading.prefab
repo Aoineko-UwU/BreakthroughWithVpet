@@ -1066,7 +1066,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u8E29\u4EAE\u91CD\u751F\u70B9\uFF0C\u4E0B\u6B21\u5C31\u80FD\u5C11\u8D70\u4E00\u6BB5\u8DEF"
+  m_text: "\u9047\u5230\u65AD\u6865\uFF0C\u6A2A\u653E\u6728\u5934\u5C31\u80FD\u642D\u6865"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 7168a092ddada584d894b9cfa3339da6, type: 2}
   m_sharedMaterial: {fileID: 1972303339661732124, guid: 7168a092ddada584d894b9cfa3339da6, type: 2}

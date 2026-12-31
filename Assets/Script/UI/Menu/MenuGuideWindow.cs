@@ -84,11 +84,18 @@ public sealed class MenuGuideWindow : UIWindow
         {
             pages[i].StopMovement();
             pages[i].gameObject.SetActive(i == index);
-            if (pages[i].verticalScrollbar) pages[i].verticalScrollbar.gameObject.SetActive(i == index);
+            if (i != index && pages[i].verticalScrollbar) pages[i].verticalScrollbar.gameObject.SetActive(false);
         }
 
         Canvas.ForceUpdateCanvases();
-        pages[index].verticalNormalizedPosition = 1f;
+        var current = pages[index];
+        current.verticalNormalizedPosition = 1f;
+        // 首帧先按实际高度判断，后续内容变化交给 ScrollRect 的自动隐藏。
+        if (current.verticalScrollbar)
+        {
+            var view = current.viewport ? current.viewport : (RectTransform)current.transform;
+            current.verticalScrollbar.gameObject.SetActive(current.content.rect.height > view.rect.height + 0.01f);
+        }
         previousButton.gameObject.SetActive(index > 0);
         nextButton.gameObject.SetActive(index + 1 < pages.Length);
         pageText.text = $"{index + 1} / {pages.Length}";

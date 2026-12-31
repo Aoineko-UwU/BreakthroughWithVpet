@@ -74,7 +74,7 @@
     },
     {
       "key": "aboutBody",
-      "value": "《虚拟桌宠模拟器》二周年同人作品\n献给和萝莉丝一起冒险的你\n\n角色与原作设定归原权利人所有\n仅供交流，禁止商用\n\nB 站  @葵猫猫neko\n2838116695@qq.com"
+      "value": "《虚拟桌宠模拟器》二周年同人游戏\n\n角色与设定归原权利人所有\n仅供交流，禁止商用\n\nB 站  @葵猫猫neko\n2838116695@qq.com"
     },
     {
       "key": "difficulty",
@@ -97,20 +97,8 @@
       "value": "困难"
     },
     {
-      "key": "easyDesc",
-      "value": "道具来得更快\n萝莉丝血量更厚，回血更快\n敌人更弱，陷阱伤害更低"
-    },
-    {
-      "key": "normalDesc",
-      "value": "道具按常规速度补充\n敌人和陷阱保持原有强度\n第一次玩可以从这里开始"
-    },
-    {
-      "key": "hardDesc",
-      "value": "补给变慢，敌人更强\n萝莉丝血量和攻击力降低\n小心脚下的陷阱"
-    },
-    {
-      "key": "difficultyNote",
-      "value": "难度只影响回血量，其他道具效果不变"
+      "key": "difficultyStats",
+      "value": "生命 {0}　攻击 {1}\n每 {2} 秒补充一件道具\n回血量 {3:0%}　敌人生命 {4:0%}"
     },
     {
       "key": "prev",
@@ -170,7 +158,7 @@
     },
     {
       "key": "win1",
-      "value": "呼，差一点就被追上了"
+      "value": "呼，差点被追上了"
     },
     {
       "key": "win2",
@@ -194,7 +182,7 @@
     },
     {
       "key": "lost",
-      "value": "摔了一跤，再来一次吧"
+      "value": "萝莉丝摔倒了"
     },
     {
       "key": "speedUp",
@@ -214,47 +202,47 @@
     },
     {
       "key": "loadFailed",
-      "value": "没能装好行囊，点一下重试，返回键回营地"
+      "value": "加载失败，点击重试，按 Esc 回营地"
+    },
+    {
+      "key": "loadFailedMobile",
+      "value": "加载失败，点按重试，按返回键回营地"
     },
     {
       "key": "toMenu",
       "value": "返回营地"
     },
     {
-      "key": "tipCaption",
-      "value": "旅途小记"
-    },
-    {
       "key": "tip0",
-      "value": "前面有断桥？试试把木头横过来"
+      "value": "遇到断桥，横放木头就能搭桥"
     },
     {
       "key": "tip1",
-      "value": "踩亮重生点，下次就能少走一段路"
+      "value": "经过小旗就能记下重生点"
     },
     {
       "key": "tip2",
-      "value": "在低洼处放个弹簧，帮萝莉丝跳出去"
+      "value": "把弹簧放在坑底，帮萝莉丝跳出去"
     },
     {
       "key": "tip3",
-      "value": "炸弹会引爆附近的炸弹，记得算好时机"
+      "value": "炸弹能引爆旁边的炸弹"
     },
     {
       "key": "tip4",
-      "value": "萝莉丝唱歌时会慢慢回血，还能挡住伤害"
+      "value": "萝莉丝唱歌时会回血，也不会受伤"
     },
     {
       "key": "tip5",
-      "value": "在营地拖动太阳，看看月亮从哪边升起"
+      "value": "拖动营地的太阳或月亮就能改变天色"
     },
     {
       "key": "tip6",
-      "value": "传送珍珠落在哪里，萝莉丝就会出现在哪里"
+      "value": "传送珍珠落在哪儿，萝莉丝就去哪儿"
     },
     {
       "key": "tip7",
-      "value": "金苹果能立刻回血，留一颗应急吧"
+      "value": "金苹果能立刻回血"
     },
     {
       "key": "rotate",
@@ -282,27 +270,15 @@
     },
     {
       "key": "firstRun",
-      "value": "首次游玩推荐"
+      "value": "推荐"
     },
     {
       "key": "playing",
-      "value": "开始教学"
+      "value": "开始"
     },
     {
       "key": "building",
       "value": "开发中"
-    },
-    {
-      "key": "tutorialDesc",
-      "value": "跟神秘猫学会照顾萝莉丝"
-    },
-    {
-      "key": "classicDesc",
-      "value": "陪萝莉丝穿过四季"
-    },
-    {
-      "key": "randomDesc",
-      "value": "用种子开启一段新旅程"
     }
   ]
 }

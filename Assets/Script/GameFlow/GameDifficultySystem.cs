@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
@@ -39,32 +37,24 @@ public class GameDifficultySystem : Singleton<GameDifficultySystem>
     public GameDifficultyLevel CurrentDifficulty { get; private set; } = GameDifficultyLevel.Normal; //(外部只可读)
 
     /// <summary>当前难度对应的数值配置；场景未绑定配置时抛出明确错误。</summary>
-    public GameDifficultyConfig CurrentConfig
+    public GameDifficultyConfig CurrentConfig => ConfigFor(
+        UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == TutorialProgress.SceneName
+            ? GameDifficultyLevel.Normal : CurrentDifficulty);
+
+    /// <summary>读取候选档位的真实数值，供玩家确认前比较，不改变已选难度</summary>
+    /// <param name="level">要预览的档位</param>
+    /// <returns>对应的游戏配置</returns>
+    public GameDifficultyConfig ConfigFor(GameDifficultyLevel level)
     {
-        get
+        var config = level switch
         {
-            GameDifficultyConfig config;
-            switch (UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == TutorialProgress.SceneName
-                ? GameDifficultyLevel.Normal : CurrentDifficulty)
-            {
-                case GameDifficultyLevel.Easy:
-                    config = easyConfig;
-                    break;
-                case GameDifficultyLevel.Normal:
-                    config = normalConfig;
-                    break;
-                case GameDifficultyLevel.Hard:
-                    config = hardConfig;
-                    break;
-                default:
-                    throw new System.ArgumentOutOfRangeException(nameof(CurrentDifficulty), CurrentDifficulty, "未知的游戏难度。");
-            }
-
-            if (config == null)
-                throw new System.InvalidOperationException($"难度 {CurrentDifficulty} 未绑定 GameDifficultyConfig。");
-
-            return config;
-        }
+            GameDifficultyLevel.Easy => easyConfig,
+            GameDifficultyLevel.Normal => normalConfig,
+            GameDifficultyLevel.Hard => hardConfig,
+            _ => throw new System.ArgumentOutOfRangeException(nameof(level), level, "未知的游戏难度。")
+        };
+        if (!config) throw new System.InvalidOperationException($"难度 {level} 未绑定 GameDifficultyConfig。");
+        return config;
     }
 
     /// <summary>是否在切换场景时保留当前单例对象。</summary>

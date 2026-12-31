@@ -2,105 +2,87 @@
   "pages": [
     {
       "title": "玩法指南",
-      "intro": "萝莉丝会自己往前跑，路上的难题就交给你了",
       "entries": [
         {
           "icon": "route",
-          "title": "放好第一件道具",
-          "summary": "按 A 或 D 缩放镜头，先看看前面的路",
-          "body": "左键选取和放置，滚轮旋转，右键取消，Esc 暂停",
+          "title": "放置道具",
+          "summary": "萝莉丝会自己前进，按 A 或 D 缩放视野",
+          "body": "左键选择或放置，滚轮旋转，右键取消，Esc 暂停",
           "stats": [],
-          "mobileSummary": "拖动缩放条，先看看前面的路",
-          "mobileBody": "点选道具后可旋转或取消，轻触地图放置，点齿轮暂停"
+          "mobileSummary": "萝莉丝会自己前进，拖动缩放条调整视野",
+          "mobileBody": "点选道具后可旋转或取消，点地图放置，点齿轮暂停"
         },
         {
           "icon": "flag",
-          "title": "点亮重生点",
-          "summary": "经过小旗就能记下位置",
-          "body": "失手后选「回到重生点」，从最近的小旗接着跑",
+          "title": "重生点",
+          "summary": "经过小旗后，倒下时可选「回到重生点」",
           "stats": []
         },
         {
           "icon": "bat",
-          "title": "别在原地等太久",
-          "summary": "被打倒的敌人还会回来",
-          "body": "提前搭好路，趁它们还没回来赶紧通过",
+          "title": "敌人会复活",
+          "summary": "趁敌人还没回来，赶快通过",
           "stats": []
         },
         {
           "icon": "rise",
-          "title": "掉进坑里了？",
-          "summary": "把弹簧放到脚下，借力跳出低洼处",
-          "body": "遇到断桥就横放木头，给萝莉丝铺条路",
-          "stats": []
-        },
-        {
-          "icon": "letter",
-          "title": "给营地寄封信",
-          "summary": "B 站  @葵猫猫neko",
-          "body": "邮箱  2838116695@qq.com",
+          "title": "过坑和断桥",
+          "summary": "在坑底放弹簧，遇到断桥就横放木头",
           "stats": []
         }
       ]
     },
     {
       "title": "道具图鉴",
-      "intro": "看好落点再出手，别把补给留在身后",
       "entries": [
         {
           "icon": "ico_bomb",
           "title": "炸弹",
-          "summary": "点燃后稍等片刻",
-          "body": "炸开障碍、伤害敌人，还会引爆附近的炸弹，萝莉丝不会受伤",
+          "summary": "引爆附近的炸弹，炸开障碍并伤害敌人",
+          "body": "点燃后会延迟爆炸，萝莉丝不会受伤",
           "stats": []
         },
         {
           "icon": "ico_brick",
           "title": "墙砖",
-          "summary": "结实的挡板",
-          "body": "能挡住一段路，时间久了也会碎",
+          "summary": "临时挡住去路，过一会儿会碎",
           "stats": []
         },
         {
           "icon": "ico_Golden_Apple",
           "title": "金苹果",
-          "summary": "立刻补充生命",
-          "body": "血量见底时吃一颗",
+          "summary": "立刻回血",
           "stats": []
         },
         {
           "icon": "ico_cola",
           "title": "可口可乐",
-          "summary": "短时间提升攻击力和攻速",
-          "body": "受击时也不会被击退",
+          "summary": "短时间内提高攻击力和攻速，受击时不会被击退",
           "stats": []
         },
         {
           "icon": "ico_sprite",
           "title": "雷碧",
-          "summary": "加快脚步和飘飞速度",
-          "body": "适合一口气冲过开阔地带",
+          "summary": "加快行走和飘飞速度",
           "stats": []
         },
         {
           "icon": "ico_log",
           "title": "木头",
-          "summary": "临时搭桥，也能拦住敌人",
-          "body": "木头不耐用，搭好后尽快通过",
+          "summary": "能搭桥，也能挡住敌人，用久了会断",
           "stats": []
         },
         {
           "icon": "ico_CD",
           "title": "萝莉丝唱片",
-          "summary": "停下唱歌，慢慢回血",
-          "body": "唱歌时无敌，还能持续伤害身边的敌人",
+          "summary": "唱歌时停下回血，伤害周围的敌人",
+          "body": "唱歌期间不会受伤",
           "stats": []
         },
         {
           "icon": "ico_Earth",
           "title": "地球",
           "summary": "吃下后随机触发一种效果",
-          "body": "也可能遇到危险，先看看概率",
           "stats": [
             {
               "label": "生命恢复",
@@ -142,8 +124,7 @@
         {
           "icon": "ico_Gacha",
           "title": "扭蛋",
-          "summary": "放下后等它打开",
-          "body": "掉出来的东西和数量都看运气",
+          "summary": "放下后自动打开，掉落物种类和数量随机",
           "stats": [
             {
               "label": "可拾取道具",
@@ -175,29 +156,26 @@
         {
           "icon": "ico_Pearl",
           "title": "传送珍珠",
-          "summary": "传送到珍珠落点",
-          "body": "会消耗少量生命，先瞄准再扔",
+          "summary": "传送到珍珠落点，消耗少量生命",
           "stats": []
         },
         {
           "icon": "ico_SleepingRedtea",
           "title": "昏睡红茶",
-          "summary": "小睡一会儿",
-          "body": "睡着时停在原地，慢慢恢复生命",
+          "summary": "停下来睡一觉，慢慢回血",
           "stats": []
         },
         {
           "icon": "ico_spring",
           "title": "弹簧",
-          "summary": "把踩上来的目标弹起来",
-          "body": "每次弹跳后要等一会儿，会随时间消失",
+          "summary": "弹开踩上来的目标，过一会儿会消失",
+          "body": "弹起后要等一会儿才能再次触发",
           "stats": []
         },
         {
           "icon": "ico_Shenbao",
           "title": "肾宝",
-          "summary": "强化下一次攻击",
-          "body": "打完就失效，多吃也不会叠加",
+          "summary": "强化下一次攻击，效果不叠加",
           "stats": []
         }
       ]

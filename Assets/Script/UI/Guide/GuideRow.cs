@@ -23,7 +23,9 @@ public sealed class GuideRow : MonoBehaviour
         heading.text = entry.title;
         bool mobile = DisplayOptions.Mobile;
         summary.text = mobile && !string.IsNullOrEmpty(entry.mobileSummary) ? entry.mobileSummary : entry.summary;
-        body.text = mobile && !string.IsNullOrEmpty(entry.mobileBody) ? entry.mobileBody : entry.body;
+        // 只有额外的操作或限制才占第二行，复用行时同时恢复可见性。
+        body.text = (mobile && !string.IsNullOrEmpty(entry.mobileBody) ? entry.mobileBody : entry.body) ?? string.Empty;
+        body.gameObject.SetActive(!string.IsNullOrWhiteSpace(body.text));
         var details = new StringBuilder();
         if (entry.stats != null)
         {

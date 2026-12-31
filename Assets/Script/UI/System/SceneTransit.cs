@@ -108,7 +108,7 @@ public sealed class SceneTransit : MonoBehaviour
         yield return prepare;
         while (manager.Prepared != plan || !HasRoute(manager, plan))
         {
-            tip.text = GameWords.Get("loadFailed");
+            tip.text = GameWords.Get(DisplayOptions.Mobile ? "loadFailedMobile" : "loadFailed");
             yield return null;
             while (!Input.GetMouseButtonDown(0) && !Input.GetKeyDown(KeyCode.Return)
                 && !Input.GetKeyDown(KeyCode.Escape) && !(Input.touchCount > 0 && Input.GetTouch(0).phase == TouchPhase.Began))
