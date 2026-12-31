@@ -1,15 +1,13 @@
 // 24 PPU。每段先定露岩与盘根的位置，表面线只从真实碰撞折线取样。
 const {Art,R}=require('./pixel.cjs');
-const {pen,ink,night,plum,wood,rust,coral,amber,leaves,honey}=require('./grove.cjs');
+const {pen,ink,leaves}=require('./grove.cjs');
 const {paint,grade}=require('./finish-grove.cjs');
-const {profiles}=require('./terrain.cjs');
+const {profiles,forestPadding:pad}=require('./terrain.cjs');
 const {studio}=require('./woodland.cjs');
 
 const shale=['19182e','201e36','29243e','382e4a','4a3a54','624a60','866269','ba8171'];
 const soil=['1c1a31','2a2036','3b2940','513346','684052','875362'];
 const turf=['192339','223844','254946','3c6450','597a4c','829847','acb75a','ddd073','ffdc85'];
-const palette=[...new Set([...grade,...shale,...soil,...turf])];
-const finish=a=>paint(a,palette);
 const pathY=(points,x)=>{
  let i=1;while(i<points.length-1&&x>=points[i][0])i++;
  const [u,v]=points[i-1],[p,q]=points[i];
@@ -42,46 +40,85 @@ function facet(a,x,y,w,h,angle,light=3,colors=shale){
    }
  }
 }
-// 苔从潮湿处下探。弧形的苔垫沿下缘搭住土层，草尖只长在有净空的地方。
-function grass(a,left,right,top,mode,tufts=false){
- const {line,shape}=pen(a);
- const n=a.rand(31);
- for(let x=left;x<=right;x++){
-   const t=top(x),w=x-left,z=w+n;
-   const shade=Math.sin(z*.08)+.52*Math.sin(z*.31)+.2*Math.cos(z*1.7);
-   const depth=R(7+1.6*Math.sin(z*.15)+Math.cos(z*.35)+a.rand(2));
-   const glow=shade>.38?1:0;
-   for(let j=depth+1;j>=0;j--){
-     const k=j>depth?0:j>depth-2?1:j>depth-4?2:j>2?3:j>0?4+glow:5+glow;
-     a.p(x,t+j,turf[shade<-.86&&j<3?k-1:k]);
+// 画布上下对称留白，碰撞原点、根节点和居中轴点均不动。草冠与草尖借用上侧空间。
+const moss=['1b2639','203840','2b4a45','355b49','47724e','658447','889c53','a3b85a','c2ca68','e0d878'];
+const humus=['261f34','33283c','42303f','533a43','684749','835a50','a47254'];
+const palette=[...new Set([...grade,...shale,...soil,...turf,...moss,...humus])];
+const finish=a=>paint(a,palette);
+const clamp=(x,lo,hi)=>Math.min(hi,Math.max(lo,x));
+// 连片苔垫以不对称的两段弧度交叠，受光面积跟坡向、朝向和遮挡变化。
+function grass(a,left,right,top,mode,ledge=false){
+ const damp=mode==='damp',dry=mode==='stone',span=right-left+1;
+ const lift=new Float32Array(span),depth=new Float32Array(span),sun=new Float32Array(span);
+ const shelves=[];
+ for(let at=-5+a.rand(12);at<span;){
+   const l=6+a.rand(12),r=5+a.rand(10),amplitude=a.rand(10)<(dry?4:3)?0:.7+a.rand(14)*.1;
+   const shade=a.rand(14)*.1-.71,drop=1+a.rand(damp?7:dry?3:5);
+   for(let i=Math.max(0,at-l);i<Math.min(span,at+r);i++){
+     const u=(i-at)/(i<at?l:r),p=(1-u*u)**2;
+     lift[i]=Math.max(lift[i],amplitude*p);
+     depth[i]+=drop*p;
+     sun[i]+=p*(shade+u*.67);
+   }
+   if(at>6&&at<span-7)shelves.push(at);
+   at+=r+2+a.rand(15);
+ }
+ const surface=x=>top(x)-R(lift[x-left]*Math.min(1,(x-left)/6,(right-x)/6));
+ const phase=a.rand(45),clip=n=>clamp(n,0,span-1);
+ for(let n=0;n<span;n++){
+   const x=left+n,t=surface(x),u=clip(n-4),v=clip(n+4);
+   const tilt=(surface(left+v)-surface(left+u))/(v-u);
+   const light=clamp(.54+tilt*.42+sun[n]*.53+.19*Math.sin((n+phase)*.106),.05,.98);
+   const lip=1.1+light+.46*Math.sin((phase+n)*.48);
+   const drop=R((dry?4.4:damp?6:5.3)+depth[n]+.6*Math.sin((n+phase)*.52));
+   for(let j=0;j<drop+2;j++){
+     const d=(j-lip)/(drop-lip);
+     const flicker=.19*Math.sin(n*1.41+j*.83)+.17*Math.sin(n*.78-j*1.8);
+     const gloss=light*2.25+flicker;
+     const k=d<0?R(5.1+gloss-Math.abs(j-.7)*.7):
+       R(3.55+gloss*.78-d*3.94+flicker);
+     a.p(x,t+j,moss[clamp(k,0,8)]);
    }
  }
- for(let x=left+3;x<right-4;){
-   const len=3+a.rand(11),sun=a.rand(4),high=Math.min(right-1,x+len);
-   const low=2+a.rand(4);
-   for(let i=x;i<=high;i++){
-     const v=top(i),h=R(Math.sin(Math.PI*(i-x)/len)*low);
-     if(sun){
-       a.box(i,v,1,1+R(h*.4),turf[sun===1?5:sun===2?6:7]);
-       if(sun>1&&i%5===1)a.box(i,v+1,2,2,turf[5]);
-       a.p(i,v+3+h,turf[2]);
-     }else a.box(i,v+1,1,h+1,turf[3]);
+ // 顶上只给朝阳的小叶片提亮。草丛保留间隔，阴影边垂下短碎叶。
+ for(const n of shelves){
+   const x=left+n,t=surface(x),warm=sun[n]>-.34,shade=warm?6:4;
+   const b=t+R(depth[n])+(dry?1:3);
+   if(a.rand(4)!==0){
+     const count=1+a.rand(3);
+     for(let i=0;i<count;i++){
+       const p=x-3+a.rand(7),d=a.rand(3),h=2+a.rand(3);
+       a.l(p,b-1,p-1,b+h,moss[1]);a.l(p,b-2,p+1,b+d,moss[3]);
+       if(d===1)a.p(p+1,b,moss[4]);
+     }
    }
-   if(tufts&&sun>0){
-     const y=top(x);
-     line(turf[4],x-2,y,x-3,y-2);line(turf[6],x,y,x+1,y-3);
-     if(sun>1)line(turf[7],x+1,y-1,x+3,y-2);
+   if(a.rand(10)<(dry?4:2))continue;
+   const count=2+a.rand(4);
+   for(let i=0;i<count;i++){
+     const p=x-4+a.rand(8),y=surface(p);
+     const h=Math.min(1+a.rand(3),pad-(top(p)-y)),lean=a.rand(5)-1;
+     const end=Math.max(top(p+lean)-pad,y-h);
+     a.l(p,y+1,p+lean,end,moss[shade+i%2]);
+     if(warm&&lean>0)a.p(p+lean,end,moss[8]);
    }
-   x=high+1+a.rand(9);
+   if(warm){
+     const q=x+1+a.rand(2);a.l(x,t+1,q,surface(q),moss[7]);
+     if(a.rand(2))a.box(q,surface(q),2,1,moss[8]);
+   }
  }
- const patches=mode==='damp'?14:mode==='stone'?37:24;
- for(let x=left+6+a.rand(9);x<right-6;){
-   const size=3+a.rand(5),h=2+a.rand(5),t=top(x)+5;
-   shape(turf[1],x-size,t-1,x+size,t-2,x+size-1,t+3,x+2,t+h,x,t+h+4,x-2,t+4,x-size+1,t+3);
-   shape(turf[2],x-size,t-1,x+size-1,t-2,x+3,t+2,x+1,t+h,x-2,t+2);
-   line(turf[3],x-3,t,x,t+1,x+2,t,x+3,t-2);
-   if(mode==='damp'||a.rand(2))line(turf[4],x-2,t-1,x,t+1,x+2,t-2);
-   x+=size+5+a.rand(patches);
+ // 让表土从草垫间露出，保留草根下的暖色过渡，深处回到冷色暗面。
+ if(!ledge){
+   for(let x=left+6+a.rand(14);x<right-14;){
+     const r=4+a.rand(8),h=2+a.rand(4);
+     for(let j=-r;j<=r;j++){
+       const p=x+j;
+       if(p<=left)continue;
+       const y=top(p),t=R(6+depth[p-left]+Math.abs(j)*.1),m=R((1-(j/r)**2)*h);
+       for(let k=0;k<m;k++)a.p(p,y+t+k,humus[clamp(R(2+j/r+.81*Math.sin(.46*j)-k*.25),1,4)]);
+       if(m>2&&j>0&&a.rand(4)===0)a.p(p,y+t+1,humus[4]);
+     }
+     x+=r+15+a.rand(24);
+   }
  }
 }
 function tendril(a,x,y,len,light=2,tilt=0){
@@ -114,10 +151,10 @@ const flats={Meadow:[[0,0],[10,0]],Bank:[[0,0],[9,0]]};
 function profile(name){return profiles[name]||flats[name]||(name.startsWith('Glade')?profiles.Glade:flats.Meadow)}
 function ground(name){
  const points=profile(name),w=points.at(-1)[0]*24,peak=Math.max(...points.map(q=>q[1])),low=Math.min(...points.map(q=>q[1]));
- const ridge=points.map(([x,y])=>[24*x,24*(peak-y)]);
- const a=new Art(w,(peak-low+10)*24,87+Object.keys(designs).indexOf(name)*5119);
+ const ridge=points.map(([x,y])=>[24*x,pad+24*(peak-y)]);
+ const a=new Art(w,(peak-low+10)*24+pad*2,87+Object.keys(designs).indexOf(name)*5119);
  const [mode,beds,roots]=designs[name],top=x=>pathY(ridge,x+.5);
- const {shape,line}=pen(a),{limb}=studio(a);
+ const {line}=pen(a),{limb}=studio(a);
  for(let x=0;x<w;x++){
    const y=top(x);
    a.box(x,y,1,240,ink);
@@ -138,6 +175,26 @@ function ground(name){
      facet(a,n,top(n)+R(d+h*.85)+a.rand(10),5+a.rand(10),3+a.rand(4),a.rand(5)-2,2);
    }
  }
+ const rootSeed=a.seed;
+ // 草底下改用小块暖灰腐殖层，岩块的锐利棱角只在露岩处出现。
+ const layer=mode==='stone'?6:mode==='sun'?11:14;
+ const phase=a.rand(80);
+ for(let x=0;x<w;x++){
+   const y=top(x),thick=R(layer+Math.sin((x+phase)*.17)*2.8+Math.sin(x*.31)*1.3);
+   a.box(x,0,1,y,0);
+   a.box(x,y,1,thick,humus[2]);
+   for(let d=0;d<5;d++){
+     if(d<2||a.rand(5)>d)a.p(x,y+thick+d,humus[1]);
+   }
+ }
+ for(let i=0;i<w/9;i++){
+   const x=6+a.rand(w-12),y=top(x)+layer+a.rand(10)-3;
+   a.oval(x,y,1+a.rand(4),1+a.rand(2),humus[1+a.rand(3)]);
+   if(a.rand(4)===1)a.box(x+1,y,1+a.rand(3),1,humus[4]);
+ }
+ // 将原有根系叠在土层上，草垫最后盖住根部。土壤的随机细节不改变根系分叉。
+ const bladeSeed=a.seed;
+ a.seed=rootSeed;
  for(const [x,reach,h] of roots){
    const y=top(x)+3,s=Math.sign(reach),u=x+R(reach*.19),v=y+R(h*.43);
    const tip=x+reach,end=y+h,b=R(reach*.54)+x,drop=R(h*(.51+a.rand(26)*.01))+y;
@@ -147,12 +204,13 @@ function ground(name){
    else limb(soil,3,b,drop,2,b+7*s,drop+1,2,b+14*s,drop-3,1);
    line(soil[4],u-s*twist,v-4,u,v,b,drop);
  }
+ a.seed=bladeSeed;
  grass(a,0,w-1,top,mode);
  // 两端只约束交界像素。岩层沿接口接入相邻稀疏阴影，走面逐列落在碰撞折线上。
- const edge=j=>j<1?turf[6]:j<3?turf[4]:j<5?turf[3]:j<8?turf[1]:j<13?soil[2]:j<24?shale[2]:j<37?shale[1]:ink;
+ const edge=j=>j<2?moss[6]:j<4?moss[4]:j<6?moss[2]:j<8?moss[1]:j<13?humus[2]:j<24?shale[2]:j<37?shale[1]:ink;
  for(let x=0;x<w;x++){
    const y=top(x),u=Math.min(x,w-1-x);
-   if(y)a.box(x,0,1,y,0);
+   a.box(x,y+240,1,a.h-y-240,0);
    if(u<12){
      const shift=R((x<12?1:-1)*u*.29);
      for(let j=0;j<63;j++){
@@ -165,4 +223,4 @@ function ground(name){
  for(let j=0;j<240;j++)for(const x of [0,w-1])out.p(x,top(x)+j,edge(j));
  return out;
 }
-module.exports={ground,designs,profile,facet,grass,tendril,finish,pathY,shale,turf,soil,palette};
+module.exports={pad,ground,designs,profile,facet,grass,tendril,finish,pathY,shale,turf,soil,palette};

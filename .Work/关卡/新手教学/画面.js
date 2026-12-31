@@ -77,10 +77,11 @@ function scenery(){
   draw('fire'+Math.floor(clock*9)%12,X(1.24),Y(1.22),s*1.3,s*1.3);
  }
  // 按美术原图逐列采样路面，壁面和高台保留完整侧边。
+ const rim=(images.soil.height-240)/2;
  for(let dx=0;dx<960;dx+=2){
   const x=m.cam+(dx-480)/s,y=Math.round(Y(ground(x)));
   const u=(Math.floor(x*24)%288+288)%288;
-  c.drawImage(images.soil,u,0,1,240,dx,y,2,s*10);
+  c.drawImage(images.soil,u,0,1,240+rim,dx,y-s*rim/24,2,s*(240+rim)/24);
  }
  if(m.cam>69&&m.cam<106){
   const xx=X(81),top=Y(3.6),w=s*.66;

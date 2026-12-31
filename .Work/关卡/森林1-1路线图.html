@@ -120,9 +120,10 @@ function draw(at){
  [[-4,'oak',71],[12,'stump',18],[21,'caps',12],[36,'pine',38],[42,'bush',20],[57,'birch',34],[71,'log',28],[83,'alder',38],[107,'willow',45],[114,'fern',12],[134,'moss',20],[146,'pine',28],[156,'bush',22],[173,'oak',65],[182,'caps',11],[198,'stump',15],[222,'alder',33],[233,'fern',22],[242,'pine',37],[253,'stone',14],[275,'birch',43],[296,'flag',25],[303,'pine',36]]:
  [[-3,'oak',58],[6,'stump',13],[12,'caps',12],[26,'birch',37],[35,'alder',34],[43,'bush',18],[47,'pine',36],[56,'fern',16],[68,'willow',52],[76,'moss',14],[88,'bush',18],[95,'birch',33],[108,'flag',25]];
  for(const p of props)plant(...p);
+ const rim=(art[2].height-240)/2;
  for(let i=0;i<640;i++){
   const y=sy((i-24)*route.end/592);
-  ctx.drawImage(art[2],(i*3)%288,0,3,222,i,y,1,74);
+  ctx.drawImage(art[2],(i*3)%288,0,3,222+rim,i,y-rim/3,1,74+rim/3);
  }
  for(const x of story?[94,192]:[]){
   const px=sx(x),y=sy(x);

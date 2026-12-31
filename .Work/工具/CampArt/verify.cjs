@@ -2,7 +2,7 @@
 const fs = require('node:fs');
 const assert = require('node:assert/strict');
 const { read, themes, folder, slices } = require('./pixel.cjs');
-const { profiles } = require('./terrain.cjs');
+const { profiles, forestPadding } = require('./terrain.cjs');
 const text = path => fs.readFileSync(path, 'utf8').replaceAll('\r', '');
 const point = s => s.match(/-?\d+(?:\.\d+)?/g).map(Number);
 
@@ -25,12 +25,17 @@ function inspect(i, profile, line, base = profile) {
     return vector(transform, 'm_LocalPosition');
   };
   const ppu=i===0?24:16;
+  const pad=i===0?forestPadding:0;
   const [width, end] = line.at(-1);
   const highest = Math.max(...line.map(p => p[1]));
   check(local('Entry'), [0, 0, 0], 'entry');
   check(local('Exit'), [width, end, 0], 'exit');
-  check(local('Surface'), [width / 2, highest - art.h / (ppu*2), 0], 'visual pivot');
+  check(local('Surface'), [width / 2, highest - (art.h-2*pad) / (ppu*2), 0], 'visual pivot');
   check(art.w, width * ppu, 'width');
+  if(i===0){
+    check(art.h,ppu*(10+highest-Math.min(...line.map(p=>p[1])))+2*pad,'对称留白');
+    assert(meta.includes('alignment: 0\n')&&meta.includes('spriteMode: 1\n'),id+' 居中轴点');
+  }
   const spriteID = meta.match(/^guid: (\w+)/m)[1];
   if(profile===base){
     check(part('SpriteRenderer', 'm_Sprite:').match(/m_Sprite: .*guid: (\w+)/)[1], spriteID, 'texture reference');
@@ -52,17 +57,28 @@ function inspect(i, profile, line, base = profile) {
     const vertices = [...paths.matchAll(/\{x: [^}]+\}/g)].map(m => point(m[0]));
     check(vertices, line.concat(line.toReversed().map(([x,y]) => [x, y-10])), 'manual collider');
   }
-  // Sample the top row of the filled contour in every column, including fractional slopes.
+  // 草尖允许高于路面，不能以草尖代替实体支撑。坡面仍在每列中心取样。
+  let lifted=0;
   for (let j = 1; j < line.length; j++) {
     const [x,y] = line[j-1], [u,v] = line[j];
     for (let k = x*ppu; k < u*ppu; k++) {
       const edge = ppu*(highest-y) - (k+.5-x*ppu)*(v-y)/(u-x);
       let first = 0;
       while (first < art.h && !(art.get(k, first) & 255)) first++;
-      assert(Math.abs(first-edge) <= .5, id + ' column ' + k);
+      if(i!==0){
+        assert(Math.abs(first-edge)<=.5,id+' column '+k);
+        continue;
+      }
+      const floor=pad+Math.round(edge);
+      assert(first<=floor&&floor-first<=pad,id+' 草尖越界 '+k);
+      if(first<floor)lifted++;
+      if(k===0||k===art.w-1)check(first,floor,'端点露草');
+      for(let y=floor;y<floor+ppu*10;y++)assert.equal(art.get(k,y)&255,255,id+' 实体缺口 '+k+','+y);
+      for(let y=floor+ppu*10;y<art.h;y++)assert.equal(art.get(k,y)&255,0,id+' 底边越界 '+k+','+y);
     }
   }
-  const side = (x, y) => Array.from({ length: ppu*10 }, (_, j) => art.get(x, j + ppu*(highest-y)));
+  if(i===0)assert(lifted>0&&lifted<art.w-2,id+' 缺少自然起伏或平缓落脚区');
+  const side = (x, y) => Array.from({ length: ppu*10+2*pad }, (_, j) => art.get(x, j + ppu*(highest-y)));
   return { id, entry: side(0,0), exit: side(art.w-1,end) };
 }
 
@@ -185,9 +201,16 @@ for (let i = 0; i < themes.length; i++) {
     const arch=read(modules+'Hollow.png');
     for(let i=1;i<top.length;i++){
       const [x,y]=top[i-1],[u,v]=top[i];
-      for(let j=x;j<u;j++)assert(arch.get(j,Math.round(arch.h-y-(v-y)*(j-x)/(u-x)))&255,'洞顶 '+j);
+      for(let j=x;j<u;j++)assert(arch.get(j,Math.round(arch.h-y-(v-y)*(j-x)/(u-x)))&255,'桥顶 '+j);
     }
-    console.log('Forest 4 组昼夜轮廓、4 种样板拼接、洞顶和平台通过');
+    // 仅石拱顶部有实体。桥下可见真实远景，不能再画一条向纵深的道路。
+    for(let y=42;y<arch.h;y++)for(let x=96;x<133;x++)assert.equal(arch.get(x,y)&255,0,'石拱透景 '+x+','+y);
+    const hill=text(modules+'Forest_MossHill.prefab');
+    assert(hill.includes('21300000, guid: '+guid(modules+'MossHill.png')),'苔山精灵');
+    assert(!/Collider2D:|Rigidbody2D:/.test(hill),'布景山不应阻挡角色');
+    const bend=text(modules+'Sections/Forest_LanternBend.prefab');
+    assert(bend.includes(guid(modules+'Forest_MossHill.prefab')),'灯树小径未放置苔山');
+    console.log('Forest 草尖、实心地面、4 组昼夜轮廓、4 种样板拼接、桥拱透景、苔山和平台通过');
   }
   for (const left of units) for (const right of units) {
     assert.deepEqual(left.exit, right.entry, left.id + ' -> ' + right.id);

@@ -1,6 +1,6 @@
 # Forest 美术制作
 
-[浏览 28 个切片、洞口和平台](森林小样/评审.html)　｜　[打开教学预览](森林小样/森林教学一览.png)　｜　[小样试验记录](森林小样/说明.md)
+[浏览 28 个切片、石桥和平台](森林小样/评审.html)　｜　[打开教学预览](森林小样/森林教学一览.png)　｜　[小样试验记录](森林小样/说明.md)
 
 ![营地、林坡、梯子和终点](森林小样/森林教学一览.png)
 
@@ -17,10 +17,20 @@
 | 观察依据 | 本轮处理和复核方式 |
 | --- | --- |
 | SLYNYRD [侧视地形](https://www.slynyrd.com/blog/2020/5/21/pixelblog-28-side-view-tiles)和[岩石刻面](https://www.slynyrd.com/blog/2019/1/22/pixelblog-13-rocks) | 大块面先定走势，断角顺受力方向，草根从表土绕石下探。Glade 有 5 种，Meadow 有 2 种。试铺连续 3 段看裸岩位置、亮带长度和根系间隔，再叠树木 |
-| 美国国家公园管理局的[洞穴形成](https://www.nps.gov/subjects/caves/solution-caves.htm)和 [Wood Database 木纹](https://www.wood-database.com/wood-grain-texture/) | 洞壁沿裂隙退进，洞内阶梯借远处天光拉出纵深。大小台各有独立重心。木梯和台面沿材质走向画年轮、节疤和绑扎处暗面 |
+| 美国国家公园管理局的[天然拱形成](https://www.nps.gov/arch/learn/nature/geologicformations.htm)和 [Wood Database 木纹](https://www.wood-database.com/wood-grain-texture/) | 岩体沿裂隙风化，桥腹留出透景区，两端岩脚承重。大小台各有独立重心。木梯和台面沿材质走向画年轮、节疤和绑扎处暗面 |
 | SLYNYRD [风景分层](https://www.slynyrd.com/blog/2018/11/16/pixelblog-11-landscape-pixeling)和[水面倒影](https://www.slynyrd.com/blog/2018/10/12/pixelblog-10-water-in-motion) | 两侧峰高错开，远层压低反差。波纹按水深切断山影。日月和反光独立，只让亮纹落在两岸之间 |
 
 白天从浅青天顶 `#52BDD3` 过渡到浅金地平线 `#FFF2BB`，以雾绿 `#96C8A2`、松绿 `#34614D` 和碧水 `#74C7BE` 承接原版暖色帐篷、草地金边和树干。黄昏与夜间保留暖灰山脉和蓝紫背光。四对远景逐像素复核透明遮罩，避免日照过渡重影。近景不套全屏色滤镜。微光的 41 × 41 软遮罩保留 32 档透明度，其余硬边稿只允许全透明或实色。
+
+### 草土与石桥
+
+[石拱改前与改后](森林小样/石拱对照.png)　[桥下与桥顶](森林小样/桥上下层.png)　[苔山预制体](../../Assets/Prefabs/Map/Modules/Forest/Forest_MossHill.prefab)
+
+- 参考[澳大利亚国家植物园的苔藓生长形态](https://www.anbg.gov.au/bryophyte/what-is-moss.html)和上表的侧视地形。苔藓成片聚成软垫，先画大小不一的弧面，再画几片草尖。光从右上方来，按坡向、植被密度和遮挡分配亮度。低处从 `#355B49` 的苔根过渡到 `#42303F` 的腐殖土，湿岸留更厚的暗部。先铺土，后画根，最后盖住根部。保留原来的岩块和木构硬边。
+- 11 款正式地表按 24 PPU 绘制。画布上下各加 4 像素，图心、原点和实体折线保持原位。草垫高 0 至 2 像素，少量叶尖最高 4 像素。原生平地高度从 240 变为 248，坡面按高差另算。两端回到原高，检查整列颜色及 240 像素连续实心区域。样板地表和浮台使用原有留白。
+- `Hollow.png` 仍是 `Forest_Arch` 的桥拱精灵。去掉了朝纵深的台阶和假出口，桥腹直接显示实际的湖岸和昼夜背景。只保留顶部原有碰撞。`Forest_Hollow` 另指下凹地形，二者不要混用。
+- `MossHill.png` 用固定种子 9415 画出三道错开的岩脊，顶部以暗绿灌丛打破轮廓。`Forest_MossHill` 为独立布景，底部中心落地，使用 EnvAtlas 层、排序 −8。灯树小径用半尺寸实例，其余关卡可按视距等比缩放。
+- 对照基线为 `d9b20af`。源稿沿用下文的 Xprite 和 fast-pixelizer 流程，按原尺寸和整数倍检查。Unity 静帧使用同一行走帧，在桥下、桥顶分别摆放作比例参考。走面由隔离的 2D 胶囊模拟复核。
 
 ## 画法和色板
 
@@ -59,7 +69,7 @@
 | [Forest 原图](../../Assets/Textures/Map/01%20Forest) | 512 × 512 透明图集，28 个紧凑切片，沿用原切片 ID。另有小灌木、480 × 300 湖岸、木梯、木板和长台 |
 | [环境预制体](../../Assets/Prefabs/Map/EnvAtlas/Forest) | 28 种摆件，各有普通与镜像版。02 已换成 TrailFlag。旗杆和苔石固定，树叶和蕨类使用植被材质 |
 | [连续路面](../../Assets/Prefabs/Map/Modules) | Glade、Meadow、Bank 分别长 12、10、9。Rise 升 3，Hollow 下凹 1.5，Descent 降 3。入口原点对齐上一段出口，根缩放 1 |
-| [洞口与平台](../../Assets/Prefabs/Map/Modules/Forest) | Arch 是石拱洞顶，洞下另配平地。Step、Ledge 是大小单向落脚面。Canopy 是 11.5 宽的树梢木台。Ladder 提供梯子触发器。LanternGrove 保留定稿样板 |
+| [石桥与平台](../../Assets/Prefabs/Map/Modules/Forest) | Arch 仅有桥顶，桥下另配平地。MossHill 是无碰撞苔山。Step、Ledge 是大小单向落脚面。Canopy 是 11.5 宽的树梢木台。Ladder 提供梯子触发器。LanternGrove 保留定稿样板 |
 | [教学布景](../../Assets/Prefabs/Map/TutorialGrove.prefab) | 72 个环境实例与 12 段地面。槽位、教学道具、梯台触发器、相机、帐篷和火留在教学场景。编辑时把预制体临时拖到原点对位，勿把副本保存回场景 |
 | [校验工具](../工具/CampArt/verify.cjs) | 四主题 23 款路面，Forest 11 × 11 加另三主题各 4 × 4，共 169 种同主题拼接。另测两种样板地表的 4 种接法 |
 
@@ -67,7 +77,7 @@
 
 ## 只更新地貌
 
-[地貌入口](../工具/CampArt/landforms.cjs)统一调用 [岩土](../工具/CampArt/strata.cjs)、[洞口与平台](../工具/CampArt/outcrops.cjs)、[木构](../工具/CampArt/joinery.cjs)、[湖岸与日照](../工具/CampArt/lake.cjs)和[挂灯树](../工具/CampArt/alder.cjs)。原生稿经 Xprite 0.2.3 清理离群像素并对齐色板，再用 fast-pixelizer 1.5.0 分析。固定的地表构图与种子在 `designs` 里，新增款式追加到末尾，以免改动原有种子序号。菜单背景与教学共用 [Environment](../../Assets/Textures/Map/01%20Forest/Environment)，湖面和前岸分层存放。
+[地貌入口](../工具/CampArt/landforms.cjs)统一调用 [岩土](../工具/CampArt/strata.cjs)、[石桥与平台](../工具/CampArt/outcrops.cjs)、[木构](../工具/CampArt/joinery.cjs)、[湖岸与日照](../工具/CampArt/lake.cjs)和[挂灯树](../工具/CampArt/alder.cjs)。原生稿经 Xprite 0.2.3 清理离群像素并对齐色板，再用 fast-pixelizer 1.5.0 分析。固定的地表构图与种子在 `designs` 里，新增款式追加到末尾，以免改动原有种子序号。菜单背景与教学共用 [Environment](../../Assets/Textures/Map/01%20Forest/Environment)，湖面和前岸分层存放。
 
 ```powershell
 node .Work/工具/CampArt/landforms.cjs --preview .codex-work/ForestPreview

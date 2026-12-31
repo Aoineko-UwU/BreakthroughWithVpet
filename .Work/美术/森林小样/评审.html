@@ -33,12 +33,14 @@ figure img,svg{display:block;width:100%;height:auto}svg{position:absolute;inset:
 #panorama{width:100%;height:auto;border-radius:6px;margin:14px 0 24px}hr{border:0;border-top:1px solid #54445f;margin:34px 0}
 </style>
 <main>
-<header><div><small>FOREST　/　24 PPU</small><h1>森林教学</h1></div><nav><a href="#review">28 个环境切片</a>　<a href="#sample">洞口与平台</a>　<a href="../Forest美术制作.md">制作规范</a></nav></header>
+<header><div><small>FOREST　/　24 PPU</small><h1>森林教学</h1></div><nav><a href="#review">28 个环境切片</a>　<a href="#sample">石桥与平台</a>　<a href="../Forest美术制作.md">制作规范</a></nav></header>
 <nav id="scenes" aria-label="场景对照">
 <button id="teaching" aria-pressed="true">教学沿途</button>
 <button id="times" aria-pressed="false">营地与关卡</button>
 <button id="joined" aria-pressed="false">连续拼接</button>
 <button id="materials" aria-pressed="false">地貌前后</button>
+<button id="beforeBridge" aria-pressed="false">石拱前后</button>
+<button id="bridge" aria-pressed="false">石桥上下层</button>
 </nav>
 <p id="sceneText" aria-live="polite">从营地出发，经过林坡与树梢长台，抵达猫脸旗</p>
 <img src="森林教学一览.png" id="panorama" alt="营地、林坡、爬梯、终点旗">
@@ -52,7 +54,7 @@ figure img,svg{display:block;width:100%;height:auto}svg{position:absolute;inset:
 <nav aria-label="场景"><button id="plain" aria-pressed="true">林间小路</button><button id="floating" aria-pressed="false">大小平台</button><button id="outline" aria-pressed="false">显示碰撞</button></nav>
 </header>
 <figure>
-<img id="scene" width="1440" height="810" src="林灯湖岸.png" alt="萝莉丝走过湖岸，左边是挂灯的赤杨，右边是覆苔的石拱洞口">
+<img id="scene" width="1440" height="810" src="林灯湖岸.png" alt="萝莉丝走过湖岸，左边是挂灯的赤杨，右边是覆苔的石拱桥">
 <svg id="physics" viewBox="0 0 480 270" hidden aria-label="碰撞区域">
  <g stroke="#90ffdb" fill="#46cdad" fill-opacity=".22" stroke-width=".85">
   <path d="M0 215H480V287H0Z M240 215v72"/>
@@ -75,7 +77,9 @@ const $=id=>document.getElementById(id);
 const scenery={
  teaching:['森林教学一览','从营地出发，经过林坡与树梢长台，抵达猫脸旗'],
  times:['森林昼夜','左边是菜单营地，右边是教学起点。从上到下为白天、傍晚、夜间'],
- joined:['组合模块','上排对照挂灯树和石拱洞。下排沿路向右，检查岩层、苔面与林线'],
+ joined:['组合模块','上排对照灯树、苔山与石拱桥。下排沿路向右，检查岩层、苔面与林线'],
+ beforeBridge:['石拱对照','左侧为原稿，右侧为修订稿。桥下能看见场景中的远山与林线'],
+ bridge:['桥上下层','左侧为桥下通行，右侧为桥顶落脚。角色使用同一行走帧作比例参考'],
  materials:['地貌对照','上方旧稿，下方新稿。地面连续铺三段，按原生像素对照']
 };
 for(const [id,[file,caption]] of Object.entries(scenery)){
@@ -123,7 +127,7 @@ function preview(){
  pressed('plain',!platforms);pressed('floating',platforms);pressed('outline',overlay);
  $('scene').src=platforms?'双层平台.png':'林灯湖岸.png';
  show('physics',overlay);show('ledges',platforms);
- $('guide').textContent=overlay?'薄荷绿为实体碰撞，粉色为萝莉丝的胶囊轮廓'+(platforms?'，金色为可从下方穿过的单向平台':'，树干和洞口两侧的根须属于装饰'):
+ $('guide').textContent=overlay?'薄荷绿为实体碰撞，粉色为萝莉丝的胶囊轮廓'+(platforms?'，金色为可从下方穿过的单向平台':'，树干和桥脚两侧的根须属于装饰'):
  platforms?'上层平台和小平台可分别放置，本图用于比较尺寸和遮挡':'远景沿用暮色营地的湖面、山林与天空，树荫下的灯笼照亮小路，石拱中央嵌着一枚日轮';
 }
 $('plain').onclick=()=>{platforms=false;preview()};
@@ -131,7 +135,8 @@ $('floating').onclick=()=>{platforms=true;preview()};
 $('outline').onclick=()=>{overlay=!overlay;preview()};
 const parts=[
  ['Alder','赤杨',232,218,'树冠右侧受光，树根落在草面，枝头的灯是独立于日光的暖色光源'],
- ['Hollow','石拱洞',216,89,'洞顶可以落脚，洞下最小净高 2.25，地面由独立模块承托'],
+ ['Hollow','石拱桥',216,89,'桥顶可以落脚，桥下最小净高 2.25，地面由独立模块承托'],
+ ['MossHill','苔山',168,78,'独立布景，无碰撞。灯树小径中的实例缩放为一半'],
  ['Step','小平台',72,34,'单向落脚面宽 2.75 个世界单位'],
  ['Ledge','大平台',156,48,'单向落脚面宽 6.25 个世界单位'],
  ['Shore','岸边',480,216,'远岸林线、围栏、落叶和右侧枝条共用同一层'],

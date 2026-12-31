@@ -92,4 +92,6 @@ function modules(i,write){
   sprite(a,dir+themes[i]+'_'+name+'.png',write)
  }
 }
-module.exports=Object.assign(modules,{profiles,paint,sprite});
+// 森林路面上下各多留 4 像素，中心与碰撞均不随草尖高度变化。
+const forestPadding=4;
+module.exports=Object.assign(modules,{profiles,paint,sprite,forestPadding});
