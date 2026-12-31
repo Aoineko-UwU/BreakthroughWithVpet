@@ -65,7 +65,7 @@ function paint(mask,i,seed=265){
  return a;
 }
 function sprite(a,file,write){
- write(a,file,'Assets/Textures/Map/Trail/spikes.png');
+ write(a,file,'Assets/Textures/Map/Briar.png');
  let f=file+'.meta',src=fs.readFileSync(f,'utf8');
  let m=src.replace(/spritePixelsToUnits: .*/,'spritePixelsToUnits: 16').replace('spriteMeshType: 1','spriteMeshType: 0')
  .replace('spriteGenerateFallbackPhysicsShape: 1','spriteGenerateFallbackPhysicsShape: 0');
