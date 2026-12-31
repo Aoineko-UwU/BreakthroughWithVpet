@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>林灯湖岸 | 森林素材浏览</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#ffd597;--dim:#b9b3c9;--edge:#4d435e}
+body{margin:0;background:linear-gradient(#292339,#16141f 75%);color:#fff0d9;font:16px/1.6 "Microsoft YaHei",sans-serif}
+main{max-width:1442px;width:94%;margin:auto;padding:26px 0 45px}
+header,nav,.tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.tools{justify-content:space-between;margin-bottom:16px}
+h1,h2,p{margin:0}h1{font-size:28px;letter-spacing:.08em}h2{font-size:20px}
+small,p{color:var(--dim);font-size:14px}
+button{font:inherit;border:1px solid var(--edge);border-radius:5px;padding:7px 14px;background:#29243b;color:#e4dced;cursor:pointer}
+button:hover,button:focus-visible{border-color:var(--gold)}
+button[aria-pressed=true]{color:#392836;background:var(--gold);border-color:var(--gold)}
+figure{margin:0 auto;position:relative;border:1px solid #78637d;overflow:hidden;border-radius:7px;background:#231e33}
+figure img,svg{display:block;width:100%;height:auto}svg{position:absolute;inset:0}
+[hidden]{display:none}img{image-rendering:pixelated}
+#guide{margin:10px 0 28px;min-height:1.6em}#canvas{display:grid;place-items:center;background:#221e30;min-height:200px;padding:16px;border-radius:7px;overflow:auto;box-shadow:inset 0 0 0 1px #453953}
+#canvas.light{background:#ffe8be}#canvas img{max-width:none}
+#spec{margin:10px 0}a{color:var(--gold)}
+@media(max-width:650px){main{padding-top:14px}button{padding:6px 9px;font-size:14px}nav{gap:5px}h1{font-size:22px}#guide{margin-bottom:12px}#canvas{place-items:safe center}}
+#gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(124px,1fr));gap:8px;margin-top:12px}
+#gallery button{display:grid;place-content:center;justify-items:center;grid-template-rows:96px auto;align-items:center;font-size:14px;padding:8px 0}
+#gallery span,#crop{display:block;overflow:hidden;flex-shrink:0}
+#review{margin:36px 0 15px}#closeup{display:flex;align-items:center;justify-content:safe center;overflow:auto;min-height:190px;border:1px solid #54445f;border-radius:8px;margin-top:12px;padding:16px;background-color:#211d2d}
+#closeup.light{background:#ffdec3}#caption{margin-top:8px}
+#panorama{width:100%;height:auto;border-radius:6px;margin:14px 0 24px}hr{border:0;border-top:1px solid #54445f;margin:34px 0}
+</style>
+<main>
+<header><div><small>FOREST　/　24 PPU</small><h1>森林教学</h1></div><nav><a href="#review">28 个环境切片</a>　<a href="#sample">洞口与平台</a>　<a href="../Forest美术制作.md">制作规范</a></nav></header>
+<p>从营火出发，经过林坡与树梢长台，最后抵达猫脸旗。四张图由 Unity 关卡预览渲染，使用行走帧核对尺度</p>
+<img src="森林教学一览.png" id="panorama" alt="营地、林坡、爬梯、终点旗">
+<div id="review" class="tools"><h2>环境图集</h2><nav><button id="atlasZoom">放大 3×</button><button id="contrast" aria-pressed="false">浅色底</button></nav></div>
+<div id="closeup"><span id="crop"></span></div>
+<p id="caption" aria-live="polite"></p>
+<div id="gallery"></div>
+<hr id="sample">
+<header>
+<div><small>FOREST　/　02　　Unity 场景小样</small><h1>林灯湖岸</h1></div>
+<nav aria-label="场景"><button id="plain" aria-pressed="true">林间小路</button><button id="floating" aria-pressed="false">大小平台</button><button id="outline" aria-pressed="false">显示碰撞</button></nav>
+</header>
+<figure>
+<img id="scene" width="1440" height="810" src="林灯湖岸.png" alt="萝莉丝走过湖岸，左边是挂灯的赤杨，右边是覆苔的石拱洞口">
+<svg id="physics" viewBox="0 0 480 270" hidden aria-label="碰撞区域">
+ <g stroke="#90ffdb" fill="#46cdad" fill-opacity=".22" stroke-width=".85">
+  <path d="M0 215H480V287H0Z M240 215v72"/>
+  <polygon transform="translate(254 215) scale(1 -1)" points="70,54 80,61 94,70 137,71 147,81 166,81 174,76 188,54 155,54 118,58 98,58 82,54"/>
+ </g>
+ <path id="ledges" hidden stroke="#ffe58e" fill="#ffba39" fill-opacity=".48" stroke-width=".85" d="M195 149h66v5h-66Z M303 64h150v5H303Z"/>
+ <rect x="175.192" y="170.84" width="17.616" height="44.16" rx="8.808" stroke="#ff9dbc" stroke-width=".9" fill="#f59cbc" fill-opacity=".18"/>
+</svg>
+</figure>
+<p id="guide" aria-live="polite"></p>
+<div class="tools"><h2>查看单个精灵</h2><nav id="parts" aria-label="精灵"></nav>
+<nav aria-label="像素检查"><button id="size">放大 2×</button><button id="bg" aria-pressed="false">浅色底</button></nav></div>
+<div id="canvas"><img id="sprite" alt=""></div>
+<p id="spec"></p>
+<p>单图按屏幕物理像素放大，窄屏可以滑动查看　/　萝莉丝仅供比例参考　<a href="说明.md">制作与测试记录</a></p>
+</main>
+<script src="切片.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const pressed=(id,yes)=>$(id).setAttribute('aria-pressed',String(yes));
+const show=(id,yes)=>$(id).toggleAttribute('hidden',!yes);
+const labels='挂灯树 终点旗 苔岩 山蕨 幼树 空心桩 红菇 倒木 花灌木 木箱 荆刺 垂根 白桦 柳树 冷杉 树洞橡木 琥珀菇 三联菇 加固箱 低蕨 树桩 卵石 双桦 溪边赤杨 蕨丛 枯枝 蜜菇 裂石'.split(' ');
+let selected=1, mag=3;
+function cut(holder,i,scale){
+ const [name,x,y,w,h]=forestRects[i];
+ const img=document.createElement('img');
+ img.src='../../../Assets/Textures/Map/01 Forest/EnvAtlas_Forest.png';
+ img.alt=labels[i];
+ img.style.cssText='display:block;width:'+512*scale+'px;height:'+512*scale+'px;max-width:none;margin-left:'+(-x*scale)+'px;margin-top:'+(-y*scale)+'px';
+ holder.style.width=w*scale+'px';holder.style.height=h*scale+'px';
+ holder.replaceChildren(img);
+}
+function choose(i){
+ selected=i;
+ cut($('crop'),i,mag/(window.devicePixelRatio||1));
+ const [name,x,y,w,h]=forestRects[i];
+ $('caption').textContent=labels[i]+'　'+name+'　'+w+' × '+h+' px';
+ Array.from($('gallery').children).forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)));
+ $('atlasZoom').textContent='放大 '+mag+'×';
+}
+forestRects.forEach(([key,x,y,w,h],i)=>{
+ const b=document.createElement('button'),c=document.createElement('span');
+ cut(c,i,Math.min(2,108/w,90/h));b.append(c,document.createTextNode(labels[i]));b.onclick=()=>choose(i);
+ $('gallery').append(b);
+});
+$('atlasZoom').onclick=()=>{mag=({1:2,2:3,3:4,4:1})[mag];choose(selected)};
+$('contrast').onclick=()=>pressed('contrast',$('closeup').classList.toggle('light'));
+let platforms=false, overlay=false;
+function preview(){
+ pressed('plain',!platforms);pressed('floating',platforms);pressed('outline',overlay);
+ $('scene').src=platforms?'双层平台.png':'林灯湖岸.png';
+ show('physics',overlay);show('ledges',platforms);
+ $('guide').textContent=overlay?'薄荷绿为实体碰撞，粉色为萝莉丝的胶囊轮廓'+(platforms?'，金色为可从下方穿过的单向平台':'，树干和洞口两侧的根须属于装饰'):
+ platforms?'上层平台和小平台可分别放置，本图用于比较尺寸和遮挡':'远景沿用暮色营地的湖面、山林与天空，树荫下的灯笼照亮小路，石拱中央嵌着一枚日轮';
+}
+$('plain').onclick=()=>{platforms=false;preview()};
+$('floating').onclick=()=>{platforms=true;preview()};
+$('outline').onclick=()=>{overlay=!overlay;preview()};
+const parts=[
+ ['Alder','赤杨',232,218,'树冠右侧受光，树根落在草面，枝头的灯是独立于日光的暖色光源'],
+ ['Hollow','石拱洞',216,89,'洞顶可以落脚，洞下最小净高 2.25，地面由独立模块承托'],
+ ['Step','小平台',72,34,'单向落脚面宽 2.75 个世界单位'],
+ ['Ledge','大平台',156,48,'单向落脚面宽 6.25 个世界单位'],
+ ['Shore','岸边',480,216,'远岸林线、围栏、落叶和右侧枝条共用同一层'],
+ ['Loam','湖岸地表',240,78,'两端逐行对齐，场景里连续摆放了两段']
+];
+let current=0, zoom=2;
+function focusPart(index){
+ current=index;
+ const [key,label,w,h,note]=parts[index];
+ $('sprite').src='../../../Assets/Prefabs/Map/Modules/Forest/'+key+'.png';
+ const ratio=window.devicePixelRatio||1;
+ $('sprite').style.width=w*zoom/ratio+'px';
+ $('sprite').style.height=h*zoom/ratio+'px';
+ $('sprite').alt=label;
+ $('spec').textContent=label+'　'+w+' × '+h+' px　'+note;
+ Array.from($('parts').children).forEach((button,i)=>button.setAttribute('aria-pressed',String(index===i)));
+ $('size').textContent='放大 '+zoom+'×';
+}
+parts.forEach((part,i)=>{const btn=document.createElement('button');btn.textContent=part[1];btn.onclick=()=>focusPart(i);$('parts').append(btn)});
+$('size').onclick=()=>{zoom=zoom===4?1:zoom*2;focusPart(current)};
+$('bg').onclick=()=>pressed('bg',$('canvas').classList.toggle('light'));
+function layout(){
+ const ratio=window.devicePixelRatio||1;
+ const space=document.querySelector('main').clientWidth-2;
+ const scale=Math.min(3,Math.floor(space*ratio/480));
+ document.querySelector('figure').style.width=(scale?scale*480/ratio:space)+2+'px';
+ focusPart(current);choose(selected);
+}
+window.addEventListener('resize',layout);
+preview();layout();
+</script>
+</html>

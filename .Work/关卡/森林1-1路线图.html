@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>森林篇路线推演</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#ffdc91;--paper:#fff0dc;--dim:#c3b4c9;--rose:#ffabb2;--line:#4b3e59}
+body{margin:0;background:#191624;color:var(--paper);font:16px/1.6 "Microsoft YaHei UI","PingFang SC",sans-serif}
+main{max-width:1272px;padding:32px 36px 20px;margin:auto}
+header,nav,.row,footer{display:flex;align-items:center;gap:14px;justify-content:space-between}
+header{margin-bottom:20px;flex-wrap:wrap}
+button{font:inherit;cursor:pointer;background:transparent;color:inherit;border:none}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+nav{background:#271f36;padding:4px;gap:2px;border:1px solid var(--line);border-radius:8px}
+nav button{border-radius:5px;padding:7px 18px;color:var(--dim);font-weight:600}
+nav button[aria-pressed=true]{background:var(--rose);color:#322033}
+button:hover{color:var(--gold)}
+h1,h2,p{margin:0}
+h1{font-size:31px;line-height:1.3;margin-top:5px}
+h2{font-size:23px}
+small,.mono,output{font:600 14px/1.45 Consolas,monospace;letter-spacing:.035em;color:var(--gold)}
+small{letter-spacing:.12em;font-size:13px}
+section{border:1px solid #59475b;background:#261f32;border-radius:10px;overflow:hidden}
+.map{position:relative;background:linear-gradient(#443b6e,#d17a76 55%,#f6aa80)}
+canvas{display:block;width:100%;image-rendering:pixelated;cursor:crosshair}
+#pin{position:absolute;top:12px;transform:translateX(-50%);padding:3px 10px;border-radius:4px;background:#211c31ed;border:1px solid #ffce86;color:#ffdd99;white-space:nowrap;pointer-events:none}
+#pin:after{content:"";position:absolute;top:100%;width:1px;background:#ffdc91aa;height:var(--height);left:calc(50% + var(--offset))}
+.row{background:#231e30;padding:0 3.75% 14px}
+input{margin:0;width:100%;height:30px;cursor:pointer;accent-color:var(--gold)}
+#segments{display:grid;grid-template-columns:repeat(var(--n),1fr);border-top:1px solid var(--line)}
+#segments button{text-align:left;padding:15px 18px;border-right:1px solid var(--line);border-top:3px solid transparent;font-size:18px;font-weight:700}
+#segments button:last-child{border-right:0}
+#segments button[aria-pressed=true]{border-top-color:var(--gold);background:#443344;color:var(--gold)}
+#segments span{display:block;font:14px/1.7 Consolas,monospace;color:var(--dim)}
+article{min-height:176px;display:grid;grid-template-columns:1.25fr 1fr;gap:48px;padding:26px 32px 28px;background:#2b233a;border-top:1px solid var(--line)}
+article p{color:#e3d7dd;margin-top:6px}
+#signal{color:var(--rose);margin-bottom:4px}
+footer a{color:var(--gold)}footer{color:var(--dim);font-size:14px;flex-wrap:wrap;margin-top:16px}
+#meta{color:var(--dim);margin-top:5px;font-size:15px}
+@media(max-width:850px){main{padding:18px 14px}h1{font-size:25px}h2{font-size:19px}
+#segments{grid-template-columns:repeat(var(--m),1fr)}
+#segments button{padding:9px;font-size:15px;border-bottom:1px solid var(--line)}
+#segments span{font-size:12px}
+article{grid-template-columns:1fr;gap:18px;padding:18px}
+nav button{font-size:15px;padding:6px 12px}
+header,footer{gap:9px}#pin{display:none}.row{padding-bottom:6px}}
+</style>
+<main>
+<header><div><small>森林篇　/　关卡设计草案</small><h1 id="heading">溪边的断桥</h1><p id="meta"></p></div>
+<nav aria-label="查看路线"><button id="intro">独立教学</button><button id="story">森林 1-1</button></nav></header>
+<section>
+<div class="map"><canvas id="map" width="640" height="160" aria-label="森林路线示意图，可点击查看路段"></canvas><output id="pin" for="position"></output></div>
+<div class="row"><input aria-label="模拟沿路线前进" type="range" id="position" min="0" step="1" value="120"></div>
+<div id="segments"></div>
+<article aria-live="polite">
+<div><small id="signal"></small><h2 id="goal"></h2><p id="play"></p></div>
+<div><small>错过操作时</small><p id="rescue"></p></div>
+</article>
+</section>
+<footer><a href="新手教学/分镜.html">试播神秘猫的教学 ↗</a><span>点选路段或拖动滑块查看操作设计</span><span>横轴为位置示意，点击与冻结引导用时因人而异</span></footer>
+</main>
+<script>
+'use strict';
+const byId=id=>document.getElementById(id);
+const routes = {
+story:{title:'溪边的断桥',summary:'随机补给　/　两面旗　/　自选难度',end:296,total:180,focus:120,
+steps:[
+[0,0,'林口','先把镜头拉远','出生后走到 X 4，拾取地上的小背包就能永久拥有。A 拉远，D 拉近，手机用缩放条。','不论有没有玩过教学都能拿到。永久获得后不再重复生成。'],
+[44,24,'倒木林','试试选取和取消','选中任意一件道具，观察落点预览。先取消一次，等看清用途再放。','不要求消耗道具。抽到地球、扭蛋或传送珍珠时只提示查看图鉴。'],
+[92,50,'浅滩断桥','把木头横放在两岸之间','过旗后看桥桩。手里有木头就提前四秒放下，让两端搭在岸上。','没木头就走浅滩，沿缓坡绕回主路，只多花几秒。'],
+[146,84,'树根梯','跟着梯子上去','从浅滩回到林中，萝莉丝碰梯自动爬上树台。留意落脚处，等站稳再放道具。','梯顶设宽平台，滑落时从低处回到梯脚。攀爬期间不安排敌人。'],
+[192,112,'蛙鸣坡','看血量，再决定要不要喂','过第二面旗后遇见一只青蛙。萝莉丝会自动还击，受伤后可把金苹果放在她面前。','没抽到回血道具也有一段空路。战败从第二面旗重来，不重走前半程。'],
+[240,146,'林间终点旗','自己选一条路到旗杆下','最后一处断口不再弹操作提示。木头铺上路，弹簧借低处跳起，看到猫脸旗就到终点了。','下层保留能走通的缓坡。最后十二个单位不放敌人，留出看清终点的时间。']
+]},
+intro:{title:'神秘猫的临时课堂',summary:'按剧情发放　/　自由练习　/　结算后回营地',end:108,total:122,focus:18,
+steps:[
+[0,0,'营地开场','神秘猫接手讲解','先聚焦萝莉丝再稍稍拉远。点击推进前十句，依次聚焦道具栏、图鉴和缩放条。木头在讲解道具栏时出现。','任何位置都能继续。高亮只做展示，不会误开图鉴或把木头用掉。'],
+[7,25,'追上她','等一下，她跑了！','镜头停住，等萝莉丝走出画面才说追赶台词。两句话结束后用三秒追上她，此时她正被墙边的弹簧反复弹回。','弹簧固定朝左，持续工作到斜坡就位。先看清至少一次弹回，再冻结操作。'],
+[16,42,'搭斜坡','让木头右端翘起','选木头，向上转一格，沿虚线放成斜坡。墙面弹簧让开，萝莉丝沿木头走到上层。','角度或位置不合适就保留预览。等她走上平台再进入下一段。'],
+[29,60,'雷击与投喂','把金苹果放到她头顶','闪电扣掉一半生命。等神秘猫说完三句，暂停并给金苹果。选中后在她头顶放下，等实际进食回血。','掉偏可重试。金苹果按普通难度回复十点，血量由十五变为二十五。'],
+[39,77,'小背包','把炸弹存起来','获得一格小背包，点击收下后把道具栏里的炸弹拖进背包。最后一句结束，六种道具开始随机补给。','落在背包外不消耗炸弹，练习存放期间不会点燃。'],
+[47,91,'自由练习','过蛙群，爬梯子，飘向终点','从斜坡走到平地，遇到两只青蛙。之后登梯上空中平台，离开平台飘落，抵达终点旗。结算后点击返回主菜单。','神秘猫不再插话。可以取出炸弹对付青蛙，也能让萝莉丝自己反击。']
+]}};
+const canvas=byId('map'),ctx=canvas.getContext('2d'),slider=byId('position');
+ctx.imageSmoothingEnabled=false;
+const base='../../Assets/Textures/Map/01 Forest/';
+const paths=[base+'BG_Forest.png',base+'EnvAtlas_Forest.png',base+'Surfaces/Forest_Glade.png',
+ '../../Assets/Textures/UI/Camp/Flame04.png',
+ '../../Assets/ExtraPackages/SunnyLand Artwork/Sprites/Enemies/frog/idle/frog-idle-1.png'];
+const art=paths.map(src=>{const img=new Image();img.src=src;return img});
+const parts={"oak":[347,4,116,130],"flag":[222,166,66,110],"stone":[113,301,49,29],"stump":[236,301,33,26],"caps":[186,349,21,17],"log":[61,301,46,30],"bush":[275,301,56,25],"pine":[149,4,92,154],"willow":[99,166,117,127],"birch":[247,4,94,147],"fern":[371,301,48,22],"alder":[294,166,90,104],"moss":[145,349,35,18]};
+const storyLine=[[0,111],[22,111],[32,99],[58,99],[66,105],[78,105],[86,99],[118,99],[119,117],[123,117],[127,99],[143,99],[153,111],[165,111],[166,87],[182,87],[190,99],[226,99],[236,111],[258,111],[260,125],[265,125],[272,111],[296,111]];
+const introLine=[[0,111],[20,111],[20.01,96],[49,96],[58,109],[108,109]];
+let route,story,line,ready=false;
+const sx=x=>Math.round(24+x*592/route.end);
+function sy(x){
+ let a=line[0];
+ for(const b of line.slice(1)){
+  if(x<=b[0])return Math.round(a[1]+(b[1]-a[1])*Math.max(0,(x-a[0])/(b[0]-a[0])));
+  a=b;
+ }
+ return a[1];
+}
+const box=(x,y,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(x,y,w,h)};
+function draw(at){
+ if(!ready)return;
+ ctx.clearRect(0,0,640,160);
+ for(let i=0;i<2;i++)ctx.drawImage(art[0],i*320,-22,320,200);
+ box(0,0,640,160,'#28193b22');
+ box(0,134,640,26,'#231e30');
+ function plant(x,name,w){
+  const crop=parts[name],h=Math.round(w*crop[3]/crop[2]);
+  ctx.drawImage(art[1],...crop,sx(x)-Math.round(w/2),sy(x)-h+2,w,h);
+ }
+ const props=story?
+ [[-4,'oak',71],[12,'stump',18],[21,'caps',12],[36,'pine',38],[42,'bush',20],[57,'birch',34],[71,'log',28],[83,'alder',38],[107,'willow',45],[114,'fern',12],[134,'moss',20],[146,'pine',28],[156,'bush',22],[173,'oak',65],[182,'caps',11],[198,'stump',15],[222,'alder',33],[233,'fern',22],[242,'pine',37],[253,'stone',14],[275,'birch',43],[296,'flag',25],[303,'pine',36]]:
+ [[-3,'oak',58],[6,'stump',13],[12,'caps',12],[26,'birch',37],[35,'alder',34],[43,'bush',18],[47,'pine',36],[56,'fern',16],[68,'willow',52],[76,'moss',14],[88,'bush',18],[95,'birch',33],[108,'flag',25]];
+ for(const p of props)plant(...p);
+ for(let i=0;i<640;i++){
+  const y=sy((i-24)*route.end/592);
+  ctx.drawImage(art[2],(i*3)%288,0,3,222,i,y,1,74);
+ }
+ for(const x of story?[94,192]:[]){
+  const px=sx(x),y=sy(x);
+  box(px-1,y-24,2,24,'#ffdc91');box(px-1,y-24,13,8,'#ff9b92');box(px+9,y-22,4,6,'#c85f75');
+ }
+ for(const x of story?[120,262]:[]){
+  const px=sx(x),y=sy(x-3);
+  const span=story?6:12;
+  box(px-span+2,y+9,2*span-4,4,'#86c6c8');
+  box(px-span+2,y+8,2*span-4,1,'#cdedf1');
+  for(const off of [-span-2,span]){
+   box(px+off,y-7,3,9,'#552d39');box(px+off,y-7,2,7,'#be6e4a');
+   box(px+off,y-7,3,1,'#ffe297');
+  }
+  if(x<route.end*.6)for(let i=-span;i<span;i+=4)box(px+i,y-2,3,1,'#fff6b1');
+ }
+ if(story){
+  const px=sx(4),py=sy(4);
+  box(px-5,py-11,11,11,'#4d2235');box(px-4,py-10,9,7,'#ed885f');
+  box(px-2,py-13,5,3,'#60334a');box(px-1,py-8,3,3,'#ffec75');
+  box(px,py-20,1,5,'#ffec75');box(px-2,py-18,5,1,'#ffec75');
+ }else{
+  const wall=sx(20);
+  box(wall-7,103,7,5,'#ee6c5e');box(wall-9,101,3,9,'#f9c076');
+  for(let j=0;j<32;j++)box(wall-31+j,109-Math.floor(j*.47),2,3,'#ffce80');
+  for(let i=0;i<12;i++)box(sx(30)+Math.floor((i%6)*-.8),62+i*2,i===6?7:3,3,'#fff7ab');
+  box(sx(81),74,sx(92)-sx(81),5,'#83465a');
+  box(sx(81),73,sx(92)-sx(81),2,'#c4d26e');
+ }
+ const ladder=sx(story?165:81),top=story?83:72;
+ for(const n of [0,7])box(ladder-7+n,top,2,110-top,'#c8794d');
+ for(let i=top+2;i<110;i+=5)box(ladder-7,i,9,2,'#ffd289');
+ for(const frog of story?[212]:[63,72])ctx.drawImage(art[4],sx(frog)-8,sy(frog)-16,16,16);
+ ctx.drawImage(art[3],21,sy(0)-18,18,18);
+ for(const [x] of route.steps){
+  box(sx(x),137,1,8,'#826783');
+ }
+ const x=sx(at);
+ let y=sy(at);
+ if(!story){
+  if(at>=14&&at<=20)y=Math.round(111-15*(at-14)/6);
+  if(at>=81&&at<=92)y=73;
+  if(at>92&&at<97)y=Math.round(73+7.2*(at-92));
+ }
+ box(x-4,y-4,9,9,'#251830');box(x-3,y-3,7,7,'#fff1c6');box(x-2,y-2,5,5,'#ff967b');
+ box(x-1,y+6,3,150-y,'#ffdc91');
+}
+const stamp=t=>Math.floor(t/60)+':'+String(t%60).padStart(2,'0');
+function seek(value){
+ slider.value=value;
+ const x=Number(slider.value);
+ let i=route.steps.length-1;
+ while(i>0 && route.steps[i][0]>x)i--;
+ const [from,start,title,goal,play,rescue]=route.steps[i];
+ const [to,end]=route.steps[i+1]||[route.end,route.total];
+ const time=stamp(Math.round(start+(x-from)*(end-start)/(to-from)));
+ const pin=byId('pin');
+ pin.textContent=time+'  /  X '+x;
+ const label=Math.min(92,Math.max(8,sx(x)/6.4));
+ pin.style.left=label+'%';
+ pin.style.setProperty('--offset',((sx(x)/6.4-label)*canvas.clientWidth/100)+'px');
+ const height=canvas.clientWidth*sy(x)/640;
+ pin.style.setProperty('--height',Math.max(0,height-42)+'px');
+ slider.setAttribute('aria-valuetext',time+' '+title);
+ byId('signal').textContent=title+'　X '+from+'–'+to+'　/　'+stamp(start)+'–'+stamp(end);
+ byId('goal').textContent=goal;byId('play').textContent=play;byId('rescue').textContent=rescue;
+ [...byId('segments').children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+ draw(x);
+}
+function openRoute(key){
+ story=key==='story';route=routes[key];line=story?storyLine:introLine;
+ byId('heading').textContent=(story?'1-1　':'教学　')+route.title;
+ byId('meta').textContent='约 '+stamp(route.total)+'　/　'+route.summary;
+ for(const k of Object.keys(routes))byId(k).setAttribute('aria-pressed',key===k);
+ const list=byId('segments');list.replaceChildren();
+ list.style.setProperty('--n',route.steps.length);list.style.setProperty('--m',route.steps.length/2);
+ route.steps.forEach(([start,time,name],i)=>{
+  const b=document.createElement('button'),label=document.createElement('span');
+  label.textContent=stamp(time)+' – '+stamp(route.steps[i+1]?.[1]??route.total);
+  b.append(label,name);b.onclick=()=>seek(start);list.append(b);
+ });
+ slider.max=route.end;seek(route.focus);
+}
+slider.oninput=()=>seek(slider.value);
+canvas.onclick=e=>seek(Math.round((e.offsetX*640/canvas.clientWidth-24)*route.end/592));
+for(const k of Object.keys(routes))byId(k).onclick=()=>openRoute(k);
+window.onresize=()=>seek(slider.value);
+openRoute(location.hash==='#intro'?'intro':'story');
+Promise.all(art.map(a=>a.decode())).then(()=>{ready=true;seek(slider.value)}).catch(()=>{
+ byId('meta').textContent='请在项目 .Work/关卡 目录中打开，地图需要读取同仓库的 Assets 贴图';
+});
+</script>
+</html>

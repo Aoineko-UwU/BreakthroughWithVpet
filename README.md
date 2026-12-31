@@ -1,6 +1,8 @@
 **本作品为Steam《虚拟桌宠模拟器》二周年同人游戏，禁止无端转载与商用，转载需注明作者。**
 
-**项目使用UnityEditor(2022.3.60f1c1) + C# 开发；项目中与虚拟桌宠本体形象有关美术资源皆为《虚拟桌宠模拟器》所有**
+**项目使用UnityEditor(2022.3.62f3c1) + C# 开发；项目中与虚拟桌宠本体形象有关美术资源皆为《虚拟桌宠模拟器》所有**
+
+[开发工作区](.Work/README.md)　[任务看板](.Work/任务看板.md)　[换机与协作](.Work/协作约定.md)
 
 ## 作品相关：
 
@@ -40,6 +42,4 @@
 | Audio | 音频加载与播放 |
 | VisualEffects | 飘字、粒子生命周期、闪光、暗区和背景表现 |
 
-主要入口：[游戏流程](Assets/Script/GameFlow/GameManager.cs)、[菜单流程](Assets/Script/GameFlow/MenuManager.cs)、[桌宠行为](Assets/Script/Characters/Vpet/VpetAction.cs)、[物品栏](Assets/Script/Inventory/InventoryManager.cs)、[音频](Assets/Script/Audio/AudioManager.cs)。
-
-后续桌宠运动控制器和状态机归入 Characters/Vpet，待实现时再创建 Movement、States 等子目录。RandomSelector 目前属于道具业务，通用工具目录待实际提取独立算法时再建立。
+主要入口：[游戏流程](Assets/Script/GameFlow/GameManager.cs)、[菜单流程](Assets/Script/UI/Menu/MainMenuController.cs)、[桌宠行为](Assets/Script/Characters/Vpet/VpetAction.cs)、[桌宠状态机](Assets/Script/Characters/Vpet/VpetStateMachine.cs)、[物品栏](Assets/Script/Inventory/InventoryManager.cs)、[音频](Assets/Script/Audio/AudioManager.cs)。

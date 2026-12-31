@@ -1,0 +1,9 @@
+{
+  "name": "camp-art",
+  "private": true,
+  "description": "Forest 与神秘猫定稿导出工具",
+  "dependencies": {
+    "@xprite/pixelate": "0.2.3",
+    "fast-pixelizer": "1.5.0"
+  }
+}
