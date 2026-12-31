@@ -23,7 +23,8 @@ public sealed class SmallBagPickup : MonoBehaviour
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (!other.CompareTag("Vpet") || !InventoryManager.Instance || !AddressableManager.Instance) return;
-        if (!GameProgress.Current.CollectBag(AddressableManager.Instance.Active?.Level)) return;
+        var game = GameManager.Instance;
+        if (!game || !game.Accessories.ClaimBag(AddressableManager.Instance.Active?.Level)) return;
         InventoryManager.Instance.EquipBag();
         gameObject.SetActive(false);
     }

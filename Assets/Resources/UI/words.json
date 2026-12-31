@@ -1,6 +1,74 @@
 {
   "entries": [
     {
+      "key": "gearTitle",
+      "value": "饰品仓库"
+    },
+    {
+      "key": "gearWorn",
+      "value": "已装备"
+    },
+    {
+      "key": "gearPickSlot",
+      "value": "换下哪件？"
+    },
+    {
+      "key": "gearCollection",
+      "value": "收藏"
+    },
+    {
+      "key": "gearOff",
+      "value": "卸下"
+    },
+    {
+      "key": "gearOn",
+      "value": "装备"
+    },
+    {
+      "key": "gearReplace",
+      "value": "替换"
+    },
+    {
+      "key": "gearHidden",
+      "value": "未获得"
+    },
+    {
+      "key": "gearBag",
+      "value": "小背包"
+    },
+    {
+      "key": "gearBagEffect",
+      "value": "储物格 +1\n拾取道具优先放入背包"
+    },
+    {
+      "key": "gearBagClue",
+      "value": "森林 1-1 的起点"
+    },
+    {
+      "key": "gearReactor",
+      "value": "核反应"
+    },
+    {
+      "key": "gearReactorEffect",
+      "value": "炸弹伤害 {0} → {1}\n对敌半径 {2} → {3}"
+    },
+    {
+      "key": "gearReactorClue",
+      "value": "炸弹的好搭档\n暂未开放"
+    },
+    {
+      "key": "gearIce",
+      "value": "冰淇淋"
+    },
+    {
+      "key": "gearIceEffect",
+      "value": "{0} 秒未受伤，回复 1 点生命\n之后每 {1} 秒回复 1 点"
+    },
+    {
+      "key": "gearIceClue",
+      "value": "受伤了？吃口凉的\n暂未开放"
+    },
+    {
       "key": "enterCamp",
       "value": "进入营地"
     },

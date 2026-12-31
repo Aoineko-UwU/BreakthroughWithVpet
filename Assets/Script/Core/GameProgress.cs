@@ -182,6 +182,12 @@ public static class GameProgress
     }
 
 #if UNITY_EDITOR
+    /// <summary>结束试装时丢弃临时引用，下一次访问才按本机最近选择读档</summary>
+    public static void EndEditorTrial()
+    {
+        if (!Application.isPlaying) Reset();
+    }
+
     /// <summary>编辑器清除当前账号所有位置及最近选择，不影响设备偏好</summary>
     public static void ClearAllSlots()
     {

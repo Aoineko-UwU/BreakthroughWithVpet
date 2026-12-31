@@ -285,6 +285,8 @@ public class DragController : Singleton<DragController>
                 var prefab = source.TryGetComponent<IPoolLifecycle>(out _)
                     ? ObjectPoolManager.GetOrCreate().Spawn(source, previewItem.transform.position, itemRotation)
                     : Instantiate(source, previewItem.transform.position, itemRotation);
+                if (prefab.TryGetComponent<Item_Block_bomb>(out var bomb) && GameManager.Instance)
+                    bomb.BindAccessories(GameManager.Instance.Accessories);
                 prefab.transform.localScale = new Vector2(currentItemData.entityScale, currentItemData.entityScale);    //更新缩放值
                                                                                                                         //执行物品栏删除并清除预览实例
                 inv.RemoveAt(itemIndex);

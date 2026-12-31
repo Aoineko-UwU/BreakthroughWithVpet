@@ -241,6 +241,34 @@ public sealed class ProgressFile
         return Commit(body);
     }
 
+    /// <summary>普通饰品只入库一次，小背包由森林首关单独发放</summary>
+    /// <param name="id">目录内的稳定编号</param>
+    /// <returns>本次确实新增了一件收藏</returns>
+    public bool UnlockAccessory(string id)
+    {
+        if (!Created || id == PlayerProgress.Bag || data.owned.Contains(id) ||
+            AccessoryCatalog.Current.Find(id) == null) return false;
+        var body = Data;
+        body.owned.Add(id);
+        return Commit(body);
+    }
+
+    /// <summary>营地装备、替换或卸下。目标格与仓库共用一次写盘，拒绝过期操作</summary>
+    /// <param name="revision">玩家看到的存档修订</param>
+    /// <param name="slot">从零开始的装备格</param>
+    /// <param name="id">目标饰品编号，空字符串表示卸下</param>
+    /// <returns>变更已保存</returns>
+    public bool ChangeAccessory(string revision, int slot, string id)
+    {
+        if (!Created || revision != RevisionId || slot < 0 || slot >= data.equipped.Count ||
+            data.equipped[slot] == id || id == null) return false;
+        if (id != "" && (!data.owned.Contains(id) || data.equipped.Contains(id) ||
+            AccessoryCatalog.Current.Find(id) == null)) return false;
+        var body = Data;
+        body.equipped[slot] = id;
+        return TrySave(revision, body);
+    }
+
     /// <summary>森林首关的永久领取与首次自动装备一起提交</summary>
     /// <param name="level">本次进入的关卡</param>
     /// <returns>此档已拥有小背包</returns>

@@ -18,7 +18,7 @@ public sealed class MainMenuController : MonoBehaviour
     private MainMenuView mainMenuView;
     /// <summary>是否已开始出发流程，用于阻止重复提交</summary>
     private bool startingGame, inCamp, switching;
-    private static readonly string[] Modals = { "Settings", "Guide", "About", "Modes", "Difficulty", "Saves" };
+    private static readonly string[] Modals = { "Settings", "Guide", "About", "Modes", "Difficulty", "Saves", "Accessories" };
     /// <summary>弹窗显示时背景不接收拖动或其他操作</summary>
     public bool HasModal
     {
@@ -79,7 +79,8 @@ public sealed class MainMenuController : MonoBehaviour
         {
             var window = UIManager.GetOpenUI(key);
             if (!window) continue;
-            if (window.State == UIWindowState.Open && !(window is MenuSaveWindow saves && saves.CancelDelete()))
+            if (window.State == UIWindowState.Open && !(window is MenuSaveWindow saves && saves.CancelDelete()) &&
+                !(window is MenuAccessoryWindow wardrobe && wardrobe.CancelSwap()))
                 UIManager.CloseUI(key);
             return;
         }

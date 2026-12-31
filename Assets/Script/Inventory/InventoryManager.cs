@@ -44,8 +44,10 @@ public class InventoryManager : Singleton<InventoryManager>
     /// </summary>
     private void Start()
     {
-        if (!GetComponent<TutorialDirector>() && GameProgress.Current.Created &&
-            GameProgress.Current.Data.equipped.Contains(PlayerProgress.Bag)) EquipBag();
+        if (GameManager.Instance && GameManager.Instance.Accessories.Bag) EquipBag();
+        else if (!GetComponent<TutorialDirector>())
+            foreach (var slot in slotUIs)
+                if (slot && slot.index == totalSlotCount) slot.gameObject.SetActive(false);
         InitValueBasedDifficulty();
         RefreshUI();
     }

@@ -37,6 +37,12 @@ MonoBehaviour:
     instanceMode: 0
     cacheInstance: 1
     closeOnSceneChange: 1
+  - key: Accessories
+    prefab: {fileID: 501917679876967675, guid: daea3e5428f591348a1bbea832b7d63a, type: 3}
+    layer: 10
+    instanceMode: 0
+    cacheInstance: 1
+    closeOnSceneChange: 1
   - key: Saves
     prefab: {fileID: 8816463029888351608, guid: a5f7ba50c18c08d4cb66d50919eb91b6, type: 3}
     layer: 10

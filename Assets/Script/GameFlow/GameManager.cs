@@ -80,6 +80,8 @@ public class GameManager : Singleton<GameManager>
     public bool isAllowPlayerControl = true;
     /// <summary>由教学场景接管开场、暂停恢复和结算</summary>
     private TutorialDirector tutorial;
+    /// <summary>当前场景的饰品快照，换关与死亡重建后重新读取</summary>
+    public AdventureAccessories Accessories { get; private set; }
 
     #endregion
 
@@ -95,6 +97,7 @@ public class GameManager : Singleton<GameManager>
             return;
 
         tutorial = GetComponent<TutorialDirector>();
+        Accessories = new AdventureAccessories(tutorial ? null : GameProgress.Current);
         if (tutorial) isAllowPlayerControl = false;
         vpet = GameObject.FindGameObjectWithTag("Vpet");
         var assets = AddressableManager.Instance;

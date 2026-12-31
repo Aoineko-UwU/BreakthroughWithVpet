@@ -17,6 +17,8 @@ public class VpetHealthSystem : MonoBehaviour, IDamageable
     private Rigidbody2D body;
     /// <summary>接收死亡通知的状态协调器</summary>
     private VpetAction action;
+    /// <summary>跳过扣血当帧已经过的时间</summary>
+    private int hurtFrame = -1;
     /// <summary>该角色在当前场景持有的全部增益</summary>
     public VpetEffect Effects { get; } = new();
     /// <summary>当前生命值</summary>
@@ -51,7 +53,13 @@ public class VpetHealthSystem : MonoBehaviour, IDamageable
     public void TakeDamage(DamageInfo damage)
     {
         if (isVpetInvincible || isVpetDead) return;
+        float before = CurrentHealth;
         CurrentHealth = Mathf.Max(0, CurrentHealth - damage.Amount);
+        if (CurrentHealth < before && GameManager.Instance)
+        {
+            hurtFrame = Time.frameCount;
+            GameManager.Instance.Accessories.Hurt();
+        }
         if (CurrentHealth <= 0)
         {
             isVpetDead = true;
@@ -73,6 +81,24 @@ public class VpetHealthSystem : MonoBehaviour, IDamageable
         float previous = CurrentHealth;
         CurrentHealth = Mathf.Min(MaxHealth, CurrentHealth + amount);
         if (CurrentHealth != previous) OnHealthChanged?.Invoke(CurrentHealth, MaxHealth);
+        OnFigure?.Invoke(amount, false);
+    }
+
+    #endregion
+
+    #region 饰品恢复
+
+    /// <summary>战斗暂停、演出、结算和教学期间不推进正式饰品计时</summary>
+    private void Update()
+    {
+        var game = GameManager.Instance;
+        if (!game || isVpetDead || !game.isAllowPlayerControl || SceneTransit.Busy ||
+            hurtFrame == Time.frameCount || !game.Accessories.IceCream) return;
+        float amount = game.Accessories.Tick(Time.deltaTime, MaxHealth - CurrentHealth);
+        if (amount <= 0) return;
+        // 饰品每次固定回复一点，食物和难度加成只参与常规治疗。
+        CurrentHealth += amount;
+        OnHealthChanged?.Invoke(CurrentHealth, MaxHealth);
         OnFigure?.Invoke(amount, false);
     }
 

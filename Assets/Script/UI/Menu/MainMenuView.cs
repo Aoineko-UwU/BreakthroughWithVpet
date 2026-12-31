@@ -48,6 +48,8 @@ public sealed class MainMenuView : MonoBehaviour
     private float entranceOffset, entranceScale, barDrop, idle;
     /// <summary>入场是否结束并允许输入</summary>
     private bool ready, inside;
+    [SerializeField, Tooltip("有永久收藏后开放的饰品入口")] private Button accessories;
+    [SerializeField, Tooltip("尚未开放的商店入口")] private RectTransform shop;
     private RectTransform dock;
     private Vector2 dockHome;
     /// <summary>标题与营地均使用同一输入锁</summary>
@@ -81,8 +83,19 @@ public sealed class MainMenuView : MonoBehaviour
         campGroup.gameObject.SetActive(false);
         slotButton.onClick.AddListener(() => controller.OpenSlots());
         adventure.onClick.AddListener(() => controller.OpenModes());
+        accessories.onClick.AddListener(OpenAccessories);
         backTitle.onClick.AddListener(() => controller.BackToTitle());
         campGuide.onClick.AddListener(() => controller.OnClickBtn_OpenGuidePanel());
+    }
+
+    /// <summary>只从已入营且拥有收藏的存档打开仓库</summary>
+    private void OpenAccessories()
+    {
+        if (!inside || !AcceptsSkyInput || SceneTransit.Busy || !GameProgress.Current.Created ||
+            GameProgress.Current.Data.owned.Count == 0) return;
+        speech.Hide();
+        AudioManager.Instance.PlaySound("button_click");
+        UIManager.OpenUI("Accessories", this);
     }
 
     /// <summary>底部菜单栏的矩形变换</summary>
@@ -191,6 +204,16 @@ public sealed class MainMenuView : MonoBehaviour
         campName.text = string.Format(GameWords.Get("campChosen"), file.Slot,
             file.Created ? GameWords.Get(body.difficulty) : "");
         coins.text = string.Format(GameWords.Get("campWallet"), body.coins);
+        // 新档收拢菜单，首次拿到饰品时再显示入口和佩戴数量。
+        bool show = body.owned.Count > 0;
+        accessories.gameObject.SetActive(show);
+        gear.gameObject.SetActive(show);
+        dock.sizeDelta = new Vector2(show ? 1348 : 926, 146);
+        ((RectTransform)adventure.transform).anchoredPosition = new Vector2(show ? -422 : -211, 0);
+        shop.anchoredPosition = new Vector2(show ? 437 : 240, 0);
+        ((RectTransform)campName.transform.parent).sizeDelta = new Vector2(show ? 818 : 584, 94);
+        campName.rectTransform.anchoredPosition = new Vector2(show ? -241 : -121, 0);
+        coins.rectTransform.anchoredPosition = new Vector2(show ? 41 : 149, 0);
         gear.text = string.Format(GameWords.Get("campEquip"), body.equipped.FindAll(id => !string.IsNullOrEmpty(id)).Count,
             body.equipped.Count);
     }

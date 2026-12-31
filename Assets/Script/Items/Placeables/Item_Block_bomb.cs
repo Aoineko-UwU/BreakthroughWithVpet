@@ -58,6 +58,7 @@ public class Item_Block_bomb : MonoBehaviour, IDamageable, IPoolLifecycle
     /// <summary>恢复本次生命、刚体、画布与引信，重新播放闪烁和音效</summary>
     public void OnRent()
     {
+        accessories = null;
         armed = true;
         detonated = false;
         if (TryGetComponent<Rigidbody2D>(out var body))
@@ -78,6 +79,7 @@ public class Item_Block_bomb : MonoBehaviour, IDamageable, IPoolLifecycle
     public void OnReturn()
     {
         StopAllCoroutines();
+        accessories = null;
         armed = isInstanctlyExplode = false;
         figureCanvas = null;
         GetComponent<SpriteRenderer>().color = Color.white;
@@ -130,7 +132,7 @@ public class Item_Block_bomb : MonoBehaviour, IDamageable, IPoolLifecycle
     public bool isInstanctlyExplode = false;
 
     /// <summary>爆炸半径。</summary>
-    private float explosionRadius = 2.5f;
+    public const float BaseRadius = 2.5f;
 
     /// <summary>爆炸力。</summary>
     private float explosionForce = 11f;
@@ -139,7 +141,13 @@ public class Item_Block_bomb : MonoBehaviour, IDamageable, IPoolLifecycle
     private float explosionDamageToBlock = 999f;
 
     /// <summary>对敌人爆炸伤害。</summary>
-    private float explosionDamageToEnemy = 40f;
+    public const float BaseDamage = 40f;
+    /// <summary>仅玩家从道具栏或背包放置的炸弹绑定，扭蛋和食物事件不继承</summary>
+    private AdventureAccessories accessories;
+
+    /// <summary>保留本局引用，首次背包替换掉核反应时已点燃的炸弹也会更新</summary>
+    /// <param name="active">本次冒险的饰品</param>
+    public void BindAccessories(AdventureAccessories active) => accessories = active;
 
     /// <summary>
     /// 播放爆炸表现，对范围内刚体施加距离衰减冲量，并对方块及敌人请求伤害后销毁自身。
@@ -152,16 +160,27 @@ public class Item_Block_bomb : MonoBehaviour, IDamageable, IPoolLifecycle
         AudioManager.Instance.PlaySound("bomb_explode");                        //播放音效
         ObjectPoolManager.GetOrCreate().Spawn(particlePrefab, transform.position, Quaternion.identity); //生成粒子
         // 检测爆炸范围内的所有物体
-        Collider2D[] colliders = Physics2D.OverlapCircleAll(transform.position, explosionRadius);
+        float radius = accessories?.Radius ?? BaseRadius;
+        float damageToEnemy = accessories?.Damage ?? BaseDamage;
+        var colliders = Physics2D.OverlapCircleAll(transform.position, Mathf.Max(BaseRadius, radius));
+        var hit = new System.Collections.Generic.HashSet<EnemyHealthSystem>();
 
         foreach (Collider2D collider in colliders)
         {
+            float edge = (collider.ClosestPoint(transform.position) - (Vector2)transform.position).sqrMagnitude;
+            var enemy = collider.GetComponentInParent<EnemyHealthSystem>();
+            if (enemy && edge <= radius * radius && hit.Add(enemy))
+                enemy.TakeDamage(DamageInfo.FromSource(damageToEnemy, DamageSourceType.Bomb,
+                    transform.position, enemy.transform.position, 25f));
+
+            // 外圈只扩大对敌判定，不影响玩家、地形和相邻炸弹。
+            if (edge > BaseRadius * BaseRadius) continue;
             // 计算爆炸力的方向
             Vector2 direction = collider.transform.position - transform.position;   //方向
             float distance = direction.magnitude;                                   //规格化
 
             // 计算施加的爆炸力，距离越近，施加的力越大
-            float forceMagnitude = Mathf.Lerp(explosionForce, 0, distance / explosionRadius);
+            float forceMagnitude = Mathf.Lerp(explosionForce, 0, distance / BaseRadius);
             Rigidbody2D rb = collider.GetComponent<Rigidbody2D>();
 
             if (rb != null)
@@ -181,10 +200,6 @@ public class Item_Block_bomb : MonoBehaviour, IDamageable, IPoolLifecycle
                 bomb.TakeDamage(new DamageInfo(explosionDamageToBlock, DamageSourceType.Bomb,
                     collider.transform.position, Vector2.zero));
 
-            EnemyHealthSystem enemy = collider.GetComponent<EnemyHealthSystem>();
-            if (enemy != null)
-                enemy.TakeDamage(DamageInfo.FromSource(explosionDamageToEnemy, DamageSourceType.Bomb,
-                    transform.position, enemy.transform.position, 25f));
         }
 
         if (!ObjectPoolManager.TryRelease(gameObject)) Destroy(gameObject);
